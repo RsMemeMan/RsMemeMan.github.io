@@ -278,13 +278,21 @@ button{background:linear-gradient(145deg,#2369e9,#3749c8);border:1px solid #ffff
 @keyframes ttBounce{from{transform:translateY(0);}to{transform:translateY(-4px);}}
 @media(prefers-reduced-motion:reduce){.chaos-banner.nightmare-banner,.tt-emoji,.tt-swipe{animation:none;}.tt-reels{animation-timing-function:steps(1,end);}}
 </style>
+<style>
+#end-screen.language-result .menu-card{border-color:#fb923c;box-shadow:0 22px 95px #0009,0 0 75px #fb923c35}
+#end-screen.banned-result{background:radial-gradient(ellipse at 50% 35%,#450a0a 0%,#190d20 48%,#070a13 85%)}
+#end-screen.banned-result .menu-card{border-color:#f43f5e;box-shadow:0 22px 95px #0009,0 0 80px #e11d4850}
+#end-screen.banned-result .menu-logo,#end-screen.banned-result #end-final-score{color:#fda4af!important}
+#end-screen.banned-result .award{color:#fda4af;letter-spacing:1px}
+#end-screen.banned-result .play-big-btn{background:linear-gradient(90deg,#9f1239,#dc2626)}
+</style>
 </head>
 <body>
 <div id="start-menu">
   <div class="menu-card">
     <div class="menu-kicker">CLASSROOM SURVIVAL • FULL EDITION</div>
     <div class="menu-logo">🛡️ LineWize Simulator <span class="beta-tag">FULL EDITION</span></div>
-    <div class="menu-sub">Survive a 2-minute class period! Your role and difficulty are locked once the period starts. Return to Menu to change them. Every screen lock lasts 10 seconds; three locks send a student to the office. Teachers are fired after 3 unfair locks. Each office referral disables all screen locks for 30 seconds.</div>
+    <div class="menu-sub">Survive a 2-minute class period! Your role and difficulty are locked once the period starts. Return to Menu to change them. Every screen lock lasts 10 seconds; three locks send a student to the office. Teachers are fired after 3 unfair locks. Each office referral disables all screen locks for 30 seconds. Student text is monitored: swearing means an immediate office referral; typing PH means lifetime expulsion.</div>
     
     <div class="menu-section-label">1. Choose Your Role</div>
     <div class="menu-grid">
@@ -643,12 +651,12 @@ function updateTimerDisplay() {
   document.getElementById("round-progress").classList.toggle("low", timeLeft<=20);
 }
 
-function finishRound(sentToOffice=false,fired=false){
+function finishRound(sentToOffice=false,fired=false,violation=""){
   if(!running)return;
   clearInterval(timerLoop);clearInterval(gameLoop);stopLockClock();
   running=false;roundId++;stopMusic();resetReaction();unlockStudentScreen();
-  showRoundResults(!fired);
-  const end=document.getElementById('end-screen');end.classList.toggle('office-result',sentToOffice);end.classList.toggle('fired-result',fired);
+  showRoundResults(!fired&&!violation);
+  const end=document.getElementById('end-screen');end.classList.toggle('office-result',sentToOffice);end.classList.toggle('fired-result',fired);end.classList.toggle('language-result',violation==='language');end.classList.toggle('banned-result',violation==='ph');
   document.getElementById('end-title').textContent=fired?'🚨 YOU ARE FIRED!':sentToOffice?'🚪 SENT TO THE OFFICE!':'🔔 CLASS BELL RANG!';
   document.getElementById('end-final-score').textContent='Final Score: '+score;
   document.getElementById('end-summary').textContent=fired?'The principal fired you after 3 unfair screen locks on students who were doing their work. Your round is over.':sentToOffice
@@ -656,6 +664,15 @@ function finishRound(sentToOffice=false,fired=false){
     : mode==='teacher'?'You managed the class for the entire 2-minute period! '+students.filter(s=>s.office).length+' student(s) sent to the office.'
     :'You survived the 2-minute period in Student Mode!';
   if(fired){document.getElementById('end-award').textContent='EMPLOYMENT TERMINATED · 3/3 UNFAIR LOCKS';document.getElementById('end-extra-label').firstChild.textContent='UNFAIR LOCKS';document.getElementById('end-extra').textContent=unfairLocks+'/'+MAX_UNFAIR_LOCKS;playBeep(110,'sawtooth',.5);}else if(sentToOffice){document.getElementById('end-award').textContent='GAME OVER · 3/3 STRIKES';playBeep(160,'triangle',.4);}else playBeep(440,'triangle',.4);
+  if(violation){
+    const banned=violation==='ph';
+    document.getElementById('end-title').textContent=banned?'🚫 BANNED FROM SCHOOL FOR LIFE!':'🚪 SENT TO THE OFFICE!';
+    document.getElementById('end-summary').textContent=banned?'The school detected PH in your typed text. The principal has permanently expelled your character. Your round is over.':'The school detected inappropriate language in your typed text. You were immediately sent to the principal’s office, regardless of your strike count.';
+    document.getElementById('end-award').textContent=banned?'GAME OVER · LIFETIME EXPULSION':'GAME OVER · LANGUAGE VIOLATION';
+    document.getElementById('end-extra-label').firstChild.textContent='DISCIPLINARY ACTION';
+    document.getElementById('end-extra').textContent=banned?'EXPELLED':'OFFICE';
+    playBeep(banned?85:160,'sawtooth',.45);
+  }
   end.style.display='flex';
 }
 function startClassTimer() {
@@ -936,6 +953,7 @@ function sendPlayerChat() {
   const input = document.getElementById("chat-input");
   const text = input.value.trim();
   if (!text || !studentActive("chat")) return;
+  if(checkStudentLanguage(text,true))return;
   const currentRound=roundId, chatTab=activeTab;
   chatHistory[activeTab].push({ sender: "You", text: text, me: true });
   input.value = "";
@@ -1128,6 +1146,56 @@ function clearPaint(){if(!studentActive('paint'))return;snapshot();paintCtx.clea
 // Round lifecycle: no late alerts, sounds, or score changes after leaving.
 const initialChats=JSON.parse(JSON.stringify(chatHistory));
 function resetRound(){teacherLockCooldownUntil=0;updateTeacherCooldown();unfairLocks=0;updateTeacherConduct();roundActions=0;teacherCatches=0;playerLockUntil=0;updatePlayerStrikes();document.getElementById('student-view').inert=false;stopMusic();resetReaction();reactBest=Infinity;$('reaction-best').textContent='Best: —';$('reaction-result').textContent='Test your reflexes!';panelHidden=false;teacherWatching=false;studentLocked=false;$('locked-overlay').style.display='none';$('distraction-panel').classList.remove('hidden-panel');$('teacher-alert').style.display='none';$('stealth-status').textContent='✅ Teacher is looking away';$('stealth-status').style.color='#16a34a';$('toast-area').replaceChildren();miniGameScore=0;pongHits=0;paddleX=160;ballX=200;ballY=100;ballDX=3;ballDY=-3;$('minigame-score').textContent='Stars: 0';$('pong-score').textContent='Hits: 0';resetSnake();typingCleared=0;$('typing-count').textContent='Cleared: 0';nextTyping();resetPaint();feedIndex=0;$('feed-posts').replaceChildren();appendFeed();appendFeed();appendFeed();Object.keys(chatHistory).forEach(k=>chatHistory[k]=JSON.parse(JSON.stringify(initialChats[k])));activeTab='general';switchTab('general');switchApp('chat');switchMiniGame('star');essay.value='';$('essay-words').textContent='0 words';$('chat-input').value='';trackIndex=0;$('music-title').textContent=tracks[0].name;document.querySelectorAll('.track').forEach((e,j)=>e.classList.toggle('active',j===0));}
+// Student conduct monitor: fictional, local-only, and never stores what the player types.
+const forbiddenLanguage=new Set([
+  'fuck','fucks','fucked','fucking','fucker','fuckers','motherfucker','motherfuckers','motherfucking',
+  'shit','shits','shitty','shitting','bullshit','horseshit','shithead','shitheads','dipshit','dipshits',
+  'bitch','bitches','bitching','bastard','bastards','ass','asses','asshole','assholes','dumbass','jackass','badass',
+  'damn','dammit','goddamn','goddammit','hell','crap','piss','pissed','pissing','dick','dicks','dickhead',
+  'cock','cocks','cunt','cunts','twat','twats','wanker','wankers','whore','whores','slut','sluts'
+]);
+const monitoredTextFields=new Set(['chat-input','essay-box','typing-entry']);
+const languageTimers=new Map();
+function checkStudentLanguage(value,includeTrailing=true){
+  if(!running||mode!=='student'||studentLocked)return false;
+  let normalized=String(value).normalize('NFKC').toLowerCase();
+  if(!includeTrailing)normalized=normalized.replace(/[\p{L}\p{N}_]+$/u,'');
+  const words=normalized.match(/[\p{L}\p{N}_]+/gu)||[];
+  const violation=words.includes('ph')?'ph':words.some(word=>forbiddenLanguage.has(word))?'language':'';
+  if(!violation)return false;
+  for(const timer of languageTimers.values())clearTimeout(timer);
+  languageTimers.clear();
+  finishRound(violation==='language',false,violation);
+  return true;
+}
+function clearLanguageTimer(field){clearTimeout(languageTimers.get(field));languageTimers.delete(field);}
+function monitorStudentText(event){
+  const field=event.target;
+  if(!monitoredTextFields.has(field.id)||!running||mode!=='student'||studentLocked||event.isComposing)return;
+  clearLanguageTimer(field);
+  // Pasted text and completed words are checked immediately. A short pause lets
+  // a player finish ordinary words such as "phone" before checking the final token.
+  if(checkStudentLanguage(field.value,event.inputType==='insertFromPaste'))return;
+  const currentRound=roundId;
+  const currentValue=field.value;
+  languageTimers.set(field,setTimeout(()=>{
+    languageTimers.delete(field);
+    if(currentRound===roundId&&field.value===currentValue)checkStudentLanguage(field.value,true);
+  },700));
+}
+document.addEventListener('input',monitorStudentText,true);
+document.addEventListener('compositionend',monitorStudentText,true);
+document.addEventListener('keydown',event=>{
+  const field=event.target;
+  if(event.key==='Enter'&&!event.isComposing&&monitoredTextFields.has(field.id)){
+    clearLanguageTimer(field);
+    if(checkStudentLanguage(field.value,true)){event.preventDefault();event.stopImmediatePropagation();}
+  }
+},true);
+document.addEventListener('focusout',event=>{
+  const field=event.target;
+  if(monitoredTextFields.has(field.id)){clearLanguageTimer(field);checkStudentLanguage(field.value,true);}
+},true);
 resetSnake();nextTyping();resetPaint();appendFeed();appendFeed();appendFeed();
 
 initStudents();
