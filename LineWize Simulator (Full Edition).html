@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LineWize Simulator (Full Edition)</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body { margin: 0; background: #0f172a; color: #e2e8f0; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+  header { background: linear-gradient(90deg, #1e293b, #0f172a); padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #334155; box-shadow: 0 4px 15px rgba(0,0,0,0.4); z-index: 10; }
+  .title { font-size: 1.3rem; font-weight: 800; color: #38bdf8; letter-spacing: 0.5px; text-shadow: 0 0 10px rgba(56,189,248,0.4); }
+  .beta-tag { background: #7c3aed; color: white; font-size: 0.7rem; padding: 2px 7px; border-radius: 6px; vertical-align: middle; margin-left: 6px; }
+  .controls { display: flex; gap: 8px; align-items: center; }
+  button { background: #2563eb; color: white; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-weight: 700; transition: transform 0.12s, background 0.15s; }
+  button:hover { background: #1d4ed8; transform: translateY(-2px); }
+  button:active { transform: scale(0.95); }
+  button.danger { background: #dc2626; }
+  button.danger:hover { background: #b91c1c; }
+  button.warn { background: #d97706; }
+  button.warn:hover { background: #b45309; }
+  button.msg-btn { background: #0284c7; }
+  button.msg-btn:hover { background: #0369a1; }
+  button.mode-btn { background: #7c3aed; }
+  button.mode-btn:hover { background: #6d28d9; }
+  .diff-badge { background: #0f172a; color: #38bdf8; font-weight: 800; padding: 7px 11px; border-radius: 8px; border: 2px solid #334155; font-size: 0.85rem; }
+  .stats { display: flex; gap: 16px; font-weight: 800; font-size: 1rem; align-items: center; }
+  .timer-pill { background: #0f172a; border: 2px solid #38bdf8; padding: 4px 12px; border-radius: 20px; color: #38bdf8; }
+  .timer-pill.low { border-color: #ef4444; color: #f87171; animation: flashBanner 0.5s infinite alternate; }
+  .score-pop { animation: scoreBounce 0.35s ease; color: #4ade80; }
+  #main { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; position: relative; }
+
+  #start-menu, #end-screen { position: fixed; inset: 0; background: radial-gradient(circle, #1e293b 0%, #090d16 100%); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  #end-screen { display: none; z-index: 250; }
+  .menu-card { background: #1e293b; border: 2px solid #38bdf8; border-radius: 18px; padding: 30px; max-width: 520px; width: 100%; text-align: center; box-shadow: 0 0 40px rgba(56,189,248,0.25); }
+  .menu-logo { font-size: 2.1rem; font-weight: 900; color: #38bdf8; margin-bottom: 6px; }
+  .menu-sub { color: #94a3b8; font-size: 0.95rem; margin-bottom: 20px; }
+  .menu-section-label { font-size: 0.8rem; font-weight: 800; color: #cbd5e1; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; text-align: left; }
+  .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+  .menu-diff-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 22px; }
+  .choice-btn { background: #0f172a; border: 2px solid #334155; color: #cbd5e1; padding: 12px 8px; border-radius: 10px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+  .choice-btn:hover { border-color: #38bdf8; }
+  .choice-btn.selected { background: #1d4ed8; border-color: #60a5fa; color: white; }
+  .choice-btn.chaos-sel.selected { background: #dc2626; border-color: #f87171; }
+  .play-big-btn { width: 100%; padding: 14px; font-size: 1.15rem; background: linear-gradient(90deg, #2563eb, #7c3aed); border-radius: 12px; }
+</style>
+<style>
+  #teacher-view { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+  .card { background: #1e293b; border: 2px solid #334155; border-radius: 12px; padding: 11px; transition: 0.25s; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+  .card:hover { transform: translateY(-3px); border-color: #475569; }
+  .card.off-task { border-color: #ef4444; animation: alarmShake 0.45s infinite, redGlow 1s infinite alternate; }
+  .card.warned { border-color: #facc15; box-shadow: 0 0 14px rgba(250,204,21,0.5); }
+  .card.locked { border-color: #38bdf8; opacity: 0.85; }
+  .monitor { background: #090d16; height: 115px; border-radius: 8px; margin: 8px 0; border: 2px solid #0f172a; overflow: hidden; display: flex; flex-direction: column; position: relative; }
+  .monitor-bar { background: #1e293b; padding: 3px 8px; font-size: 0.68rem; color: #94a3b8; display: flex; align-items: center; gap: 5px; border-bottom: 1px solid #334155; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+  .monitor-body { flex: 1; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px; }
+  .monitor-label { background: rgba(0,0,0,0.78); font-size: 0.72rem; padding: 3px 6px; text-align: center; color: #e2e8f0; font-weight: 700; z-index: 2; }
+  .warn-popup { position: absolute; inset: 8px; background: rgba(234,179,8,0.95); color: #0f172a; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; font-size: 0.78rem; text-align: center; padding: 6px; z-index: 5; animation: popIn 0.2s ease; }
+
+  .scr-doc { background: #f8fafc; width: 100%; height: 100%; padding: 8px; display: flex; flex-direction: column; gap: 5px; align-items: flex-start; }
+  .doc-line { height: 6px; background: #94a3b8; border-radius: 3px; animation: typeLine 1.8s infinite alternate; }
+  .scr-slope { background: radial-gradient(circle, #064e3b, #022c22); width: 100%; height: 100%; position: relative; }
+  .slope-ball { width: 15px; height: 15px; background: #4ade80; border-radius: 50%; box-shadow: 0 0 10px #4ade80; position: absolute; top: 14px; left: 20%; animation: bounceBall 0.85s infinite alternate; }
+  .slope-grid { position: absolute; bottom: 0; width: 100%; height: 20px; background: repeating-linear-gradient(90deg, #10b981 0 12px, #047857 12px 24px); animation: scrollTrack 0.5s infinite linear; }
+  .scr-yt { background: #18181b; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
+  .yt-play-icon { font-size: 1.7rem; animation: ytBounce 0.6s infinite alternate; }
+  .yt-mini-bar { position: absolute; bottom: 0; left: 0; height: 4px; background: #ef4444; animation: ytProgress 4s infinite linear; }
+  .scr-chat { background: #1e1b4b; width: 100%; height: 100%; padding: 6px; display: flex; flex-direction: column; gap: 4px; justify-content: center; }
+  .mini-bubble { background: #4f46e5; color: white; font-size: 0.66rem; padding: 3px 7px; border-radius: 6px; width: 72%; animation: popIn 1.1s infinite alternate; }
+  .mini-bubble.right { background: #0284c7; align-self: flex-end; animation-delay: 0.5s; }
+  .scr-shop { background: #3b0764; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1.45rem; }
+  .shop-item { animation: spinPulse 1.5s infinite linear; }
+  .scr-football { background: #14532d; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; border-top: 2px dashed #86efac; border-bottom: 2px dashed #86efac; }
+  .fb-ball { font-size: 1.4rem; animation: passBall 1.1s infinite alternate; }
+  .scr-netflix { background: #09090b; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #ef4444; font-weight: 900; letter-spacing: 2px; }
+  .nf-pop { font-size: 1.5rem; animation: ytBounce 0.7s infinite alternate; }
+  .scr-ai { background: #042f2e; width: 100%; height: 100%; padding: 7px; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+  .ai-bar { height: 5px; background: #2dd4bf; border-radius: 3px; box-shadow: 0 0 6px #2dd4bf; animation: typeLine 0.7s infinite alternate; }
+  .scr-arcade { background: #311042; width: 100%; height: 100%; display: flex; align-items: center; justify-content: space-around; font-size: 1.4rem; }
+  .arc-ship { animation: bounceBall 0.7s infinite alternate; }
+  .scr-locked { background: #082f49; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #38bdf8; font-weight: 800; font-size: 0.85rem; }
+  .card-btns { display: flex; gap: 5px; }
+  .card-btns button { flex: 1; padding: 6px 4px; font-size: 0.74rem; }
+</style>
+<style>
+  #student-view { display: none; flex: 1; gap: 15px; height: 100%; }
+  .fake-work { flex: 1; background: #f8fafc; color: #0f172a; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
+  .fake-work textarea { flex: 1; width: 100%; margin-top: 10px; padding: 14px; font-size: 1rem; border: 2px solid #cbd5e1; border-radius: 8px; resize: none; }
+  .distraction-panel { width: 470px; background: #1e293b; border-radius: 12px; display: flex; flex-direction: column; border: 2px solid #334155; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.4); transition: 0.25s; }
+  .distraction-panel.hidden-panel { transform: translateX(110%) scale(0.9); opacity: 0; pointer-events: none; position: absolute; right: 15px; top: 15px; bottom: 15px; }
+  .main-apps { display: flex; background: #090d16; border-bottom: 2px solid #334155; }
+  .app-btn { flex: 1; padding: 11px 6px; text-align: center; cursor: pointer; font-size: 0.88rem; font-weight: 800; color: #94a3b8; border-bottom: 3px solid transparent; }
+  .app-btn.active { color: #38bdf8; border-bottom-color: #38bdf8; background: #1e293b; }
+  .app-section { display: none; flex: 1; flex-direction: column; overflow: hidden; }
+  .app-section.active { display: flex; }
+  .chat-tabs, .game-tabs { display: flex; background: #0f172a; border-bottom: 1px solid #334155; }
+  .tab, .gtab { flex: 1; padding: 8px 4px; text-align: center; cursor: pointer; font-size: 0.78rem; font-weight: bold; color: #94a3b8; }
+  .tab.active, .gtab.active { color: #a78bfa; background: #1e293b; }
+  .chat-messages { flex: 1; padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+  .msg { background: #334155; padding: 8px 12px; border-radius: 10px; font-size: 0.88rem; max-width: 85%; align-self: flex-start; animation: popIn 0.22s ease; }
+  .msg.me { background: #2563eb; align-self: flex-end; }
+  .msg .sender { font-size: 0.72rem; font-weight: bold; color: #93c5fd; margin-bottom: 2px; }
+  .msg.me .sender { color: #dbeafe; text-align: right; }
+  .chat-input-box { display: flex; padding: 10px; background: #0f172a; gap: 8px; }
+  .chat-input-box input { flex: 1; padding: 8px 12px; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: white; outline: none; }
+
+  .game-box { flex: 1; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 14px; background: #090d16; }
+  .game-box.active { display: flex; }
+  #game-arena { width: 100%; height: 220px; background: linear-gradient(180deg, #0f172a, #1e1b4b); border: 2px solid #4f46e5; border-radius: 10px; position: relative; overflow: hidden; cursor: crosshair; }
+  #game-target { width: 42px; height: 42px; background: radial-gradient(circle, #facc15, #ea580c); border-radius: 50%; position: absolute; top: 85px; left: 150px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; cursor: pointer; box-shadow: 0 0 15px #f59e0b; transition: top 0.22s, left 0.22s; }
+  #pong-canvas { background: #020617; border: 2px solid #22c55e; border-radius: 10px; cursor: none; }
+  .mem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; max-width: 300px; }
+  .mem-card { height: 52px; background: #1e293b; border: 2px solid #38bdf8; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; cursor: pointer; font-weight: bold; }
+  .mem-card.matched { background: #065f46; border-color: #34d399; }
+
+  .yt-box { flex: 1; display: flex; flex-direction: column; padding: 12px; background: #0f0f0f; gap: 10px; }
+  .yt-screen { height: 200px; border-radius: 10px; background: #000; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid #27272a; }
+  .yt-visual { font-size: 3.5rem; animation: ytBounce 0.8s infinite alternate; }
+  .yt-bar { position: absolute; bottom: 0; left: 0; right: 0; height: 5px; background: #3f3f46; }
+  .yt-progress { height: 100%; width: 35%; background: #ef4444; animation: ytProgress 12s infinite linear; }
+  .yt-list { display: flex; flex-direction: column; gap: 6px; overflow-y: auto; }
+  .yt-item { background: #18181b; padding: 8px 10px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; display: flex; justify-content: space-between; align-items: center; border: 1px solid #27272a; }
+  .yt-item:hover { background: #27272a; border-color: #ef4444; }
+  .teacher-alert { background: #dc2626; color: white; padding: 9px; text-align: center; font-weight: 800; display: none; animation: flashBanner 0.4s infinite alternate; }
+  .locked-overlay { position: fixed; inset: 0; background: rgba(8, 47, 73, 0.96); z-index: 99; display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .chaos-banner { background: linear-gradient(90deg, #991b1b, #ea580c, #991b1b); color: white; text-align: center; font-weight: 900; padding: 5px; font-size: 0.85rem; display: none; letter-spacing: 1px; animation: flashBanner 0.6s infinite alternate; }
+
+  @keyframes alarmShake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-4px)} 75%{transform:translateX(4px)} }
+  @keyframes redGlow { from{box-shadow:0 0 6px rgba(239,68,68,0.4)} to{box-shadow:0 0 18px rgba(239,68,68,0.9)} }
+  @keyframes popIn { from{transform:scale(0.85);opacity:0.4} to{transform:scale(1);opacity:1} }
+  @keyframes scoreBounce { 0%,100%{transform:scale(1)} 50%{transform:scale(1.3)} }
+  @keyframes flashBanner { from{background:#dc2626} to{background:#7f1d1d} }
+  @keyframes spinPulse { 0%{transform:rotate(0deg)} 100%{transform:rotate(360deg)} }
+  @keyframes ytBounce { from{transform:translateY(-5px)} to{transform:translateY(5px)} }
+  @keyframes ytProgress { from{width:0%} to{width:100%} }
+  @keyframes typeLine { from{width:25%} to{width:92%} }
+  @keyframes bounceBall { from{transform:translate(0,0)} to{transform:translate(85px,32px)} }
+  @keyframes passBall { from{transform:translateX(-45px)} to{transform:translateX(45px)} }
+  @keyframes scrollTrack { from{background-position:0 0} to{background-position:-24px 0} }
+</style>
+<style>
+  .simulator-footer { position: fixed; bottom: 0; left: 0; right: 0; z-index: 300; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 14px; padding: 9px 12px; background: #0f172a; border-top: 1px solid #334155; color: #94a3b8; font-size: 0.8rem; font-weight: 700; text-align: center; }
+  .simulator-footer .creator { color: #38bdf8; }
+  .role-locked-badge { background: #312e81; color: #ddd6fe; border: 1px solid #7c3aed; padding: 8px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: 800; white-space: nowrap; }
+  body { padding-bottom: 36px; }
+  #start-menu, #end-screen, .locked-overlay { bottom: 36px; }
+  @media (max-width: 380px) { body { padding-bottom: 58px; } #start-menu, #end-screen, .locked-overlay { bottom: 58px; } }
+</style>
+<style>
+:root{--ink:#070b16;--panel:#111c30;--line:#293c57;--cyan:#52d9ff;--violet:#a78bfa;--muted:#9aabc5;--green:#51e7ac}
+body{background:radial-gradient(ellipse at 80% 0%,#1b234b 0%,transparent 50%),radial-gradient(ellipse at 0% 95%,#12354b 0%,transparent 40%),var(--ink);color:#eef5ff}
+header{gap:14px;flex-wrap:wrap;background:rgba(12,20,37,.96);border-bottom:1px solid #314766;box-shadow:0 8px 28px #0005;padding:12px 20px;flex-shrink:0}
+.title{letter-spacing:-.5px;color:#eaf7ff;font-size:1.15rem;text-shadow:none}.beta-tag{background:#263b65;color:#b8d9ff;border:1px solid #46628f;letter-spacing:1px;font-size:.64rem}
+.stats{gap:10px;font-size:.88rem}.timer-pill,.diff-badge,.role-locked-badge{background:#121e32;border:1px solid #38516e;color:#9ae5ff}.role-locked-badge{color:#d6c8ff;border-color:#5a497e}
+button{background:linear-gradient(145deg,#2369e9,#3749c8);border:1px solid #ffffff18;box-shadow:0 3px 8px #0002;transition:transform .16s,filter .16s,box-shadow .16s}button:hover{filter:brightness(1.18);box-shadow:0 5px 20px #3785ff33}button:focus-visible,.choice-btn:focus-visible{outline:2px solid #a5edff;outline-offset:3px}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+#main{min-height:0;padding:18px;gap:12px;overflow-x:hidden}.round-track{height:4px;background:#172237;flex-shrink:0;overflow:hidden}.round-track>div{height:100%;width:100%;background:linear-gradient(90deg,#9a78ff,#42e5fa);transition:width .7s linear;box-shadow:0 0 14px #42e5fa}.round-track>div.low{background:#ff557d}
+#start-menu,#end-screen{overflow:auto;isolation:isolate;background:radial-gradient(ellipse at 50% 35%,#23345b 0%,#101a32 46%,#070a13 85%);padding:20px;align-items:center}
+#start-menu:before,#end-screen:before{content:'';position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#76a9ff0b 1px,transparent 1px),linear-gradient(90deg,#76a9ff0b 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(transparent,#000);animation:gridDrift 14s linear infinite;pointer-events:none}
+#start-menu:after,#end-screen:after{content:'';position:absolute;z-index:-1;inset:5%;background:radial-gradient(ellipse at 25% 35%,#3475ff22,transparent 55%),radial-gradient(ellipse at 80% 70%,#a855f722,transparent 50%);animation:ambient 6s ease-in-out infinite alternate;pointer-events:none}
+@keyframes gridDrift{to{background-position:42px 42px}}@keyframes ambient{to{transform:scale(1.08) translateY(-8px);opacity:.55}}@keyframes enterUp{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes slideToast{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}@keyframes breathe{50%{box-shadow:0 0 22px #51d7ff55}}
+.menu-card{position:relative;max-width:610px;background:linear-gradient(150deg,#182641f5,#101a2df5);border:1px solid #5879b2;box-shadow:0 22px 95px #0009,0 0 70px #486ef320;border-radius:24px;padding:30px;animation:enterUp .45s ease both;max-height:100%;overflow:auto}.menu-logo{color:#eff8ff;letter-spacing:-1px;font-size:clamp(1.7rem,4vw,2.45rem);text-shadow:0 0 24px #4ab3ff55}.menu-sub{line-height:1.55;max-width:480px;margin:8px auto 22px}.menu-kicker{color:#7de4ff;letter-spacing:3px;font-weight:800;font-size:.68rem;margin-bottom:10px}.menu-section-label{color:#9fb7d7;letter-spacing:1.5px}.choice-btn{background:#0c1629;border:1px solid #344969;padding:16px 8px;transition:.2s;line-height:1.45}.choice-btn:hover{transform:translateY(-3px);background:#1a2e4d}.choice-btn.selected{background:linear-gradient(135deg,#214a83,#223060);border-color:#78d8ff;box-shadow:inset 0 0 20px #438cff22,0 0 16px #4b9eff22}.choice-btn.chaos-sel.selected{background:linear-gradient(130deg,#8a2442,#54243b);border-color:#ff7d94}.play-big-btn{background:linear-gradient(105deg,#1269dc,#6558e9,#8a4bdc);box-shadow:0 8px 24px #4949dc44;border:1px solid #a3adff66;animation:breathe 3s infinite}.menu-bottom{font-size:.75rem;color:#8fa7c6;margin-top:15px}.simulator-footer{background:#090e1bea;border-top:1px solid #263952;letter-spacing:1px;font-size:.67rem}.simulator-footer .creator{color:#76e3ff;text-shadow:0 0 14px #38bdf866}
+#teacher-dashboard{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.metric{background:linear-gradient(145deg,#15243a,#101b2e);border:1px solid #2d425f;border-radius:10px;padding:9px 14px;color:#adc1dd;font-size:.75rem;font-weight:700;min-width:112px}.metric b{display:block;font-size:1.25rem;color:#eff8ff;line-height:1.3}.metric.good b{color:#51e7ac}.metric.bad b{color:#ff7890}.metric.locked b{color:#69d6ff}.dash-label{margin-right:auto}.dash-label b{display:block;font-size:1.1rem}.dash-label small{color:#8fa7c6}
+#teacher-view{grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:12px;align-content:start}.card{background:linear-gradient(145deg,#19283e,#101b2d);border:1px solid #334965;border-radius:14px;padding:11px;box-shadow:0 7px 16px #0003;transition:transform .2s,border-color .2s,box-shadow .2s}.card.off-task{border-color:#ff557d;animation:redGlow 1.6s infinite alternate;background:linear-gradient(145deg,#302037,#162035)}.card.warned{border-color:#facc15}.card.locked{border-color:#38bdf8}.card:hover{border-color:#79b8f5}.card .status-tag{font-size:.67rem;letter-spacing:.3px;color:#5de9b0}.card.off-task .status-tag{color:#ff8398}.card.warned .status-tag{color:#ffe07e}.card.locked .status-tag{color:#83ddff}.monitor{border:1px solid #3a4a65;background:#070c16;height:120px}.monitor-bar{background:#142035}.monitor-body{padding:4px}.monitor-label{font-size:.67rem;line-height:1.3}.card-btns button{border-radius:6px;font-size:.72rem}.screen-extra{width:100%;height:100%;border-radius:4px;display:flex;align-items:center;justify-content:center;gap:7px;flex-direction:column;font-weight:800;font-size:.68rem;overflow:hidden}.screen-extra .big{font-size:1.7rem;animation:ytBounce 1.3s infinite alternate}.screen-extra.music{background:#12332c;color:#6af5bc}.screen-extra.feed{background:#31235a;color:#e5baff}.screen-extra.paint{background:#f3e8ff;color:#6b21a8}.screen-extra.snake{background:#06251f;color:#81f9a6}.screen-extra.reaction{background:#26234e;color:#b8aaff}.screen-extra.typing{background:#152b4d;color:#9de1ff}.mini-eq{display:flex;align-items:center;justify-content:center;gap:4px;height:25px}.mini-eq i{display:block;width:5px;height:100%;background:#61efb1;border-radius:5px;animation:equalize .7s infinite alternate ease-in-out}.mini-eq i:nth-child(2n){animation-delay:-.4s}.mini-eq i:nth-child(3n){animation-delay:-.65s}@keyframes equalize{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+#student-view{min-height:0;align-items:stretch;gap:16px}.fake-work{min-width:0;background:linear-gradient(155deg,#f6f9ff,#dce8fa);border:1px solid #a3b8d8;border-radius:18px;padding:22px;overflow:auto}.fake-work h2{font-size:1.3rem;letter-spacing:-.5px;margin:8px 0 14px}.doc-topline{display:flex;justify-content:space-between;color:#566987;letter-spacing:1px;font-size:.7rem;font-weight:800}.essay-meta{display:flex;gap:12px;justify-content:space-between;color:#526685;font-size:.78rem;margin-top:8px}.fake-work textarea{min-height:130px;background:#fff;border-color:#b9cce4;box-shadow:0 4px 20px #244b8b0c;line-height:1.7}.distraction-panel{width:54%;max-width:740px;min-width:340px;border:1px solid #3a5273;border-radius:18px;background:#101a2d;box-shadow:0 12px 36px #0005;min-height:0}.main-apps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-bottom:1px solid #354768;background:#0a1424}.app-btn{padding:12px 4px;font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:.2s}.app-btn:hover,.gtab:hover{background:#263b59;color:#e4f4ff}.app-btn.active{background:linear-gradient(#263654,#1a2a43);color:#7ae1ff;border-bottom-color:#70d8ff}.app-section.active{animation:enterUp .22s ease;min-height:0}.game-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#0b1424}.gtab{padding:9px 4px;font-size:.72rem;border:1px solid #1c2a40;transition:.2s}.game-box{min-height:0;overflow:auto;justify-content:flex-start;gap:10px;background:radial-gradient(ellipse at 50% 0%,#162846,#080f1d 75%);padding:14px}.game-box canvas{max-width:100%;height:auto;object-fit:contain;flex-shrink:0}.mem-card{transition:transform .2s,background .2s}.mem-card:hover{transform:scale(1.06)}.mem-card.matched{animation:popIn .3s ease}.msg{background:#243652}.msg.me{background:#285acb}.chat-input-box input{min-width:0}.yt-box{min-height:0;overflow:auto}.yt-screen{min-height:160px;background:radial-gradient(ellipse,#302741,#09090d 65%)}.yt-visual{filter:drop-shadow(0 0 18px #ffffff44)}.yt-item{transition:.16s}.yt-item:hover{transform:translateX(3px)}
+.app-content{overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px;min-height:0}.app-content h3{margin:0;font-size:1.05rem}.app-content p{color:#a2b5d2;font-size:.8rem;line-height:1.45;margin:0}.app-toolbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.app-toolbar button{font-size:.78rem}.app-toolbar input[type=color]{width:38px;height:31px;background:#253b5b;border:1px solid #58769c;border-radius:6px}.mini-hud{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:.85rem;color:#a6daff}.mini-note{font-size:.73rem;color:#9db3ce;text-align:center;margin:0}.reaction-pad{width:100%;min-height:126px;background:#34416b;border:1px solid #7688bb;font-size:1.2rem;transition:background .12s;box-shadow:none}.reaction-pad.wait{background:#762e46}.reaction-pad.go{background:#087b54;box-shadow:0 0 24px #32ffa852}.typing-text{border:1px solid #3b5579;border-radius:10px;padding:16px;line-height:1.7;background:#0a1326;width:100%;color:#bdd4fa;font-family:monospace}.typing-text .correct{color:#5ef0a8}.typing-text .wrong{color:#ff8299;background:#6b243f}.type-entry{width:100%;border:1px solid #4a6590;border-radius:8px;background:#182842;color:white;padding:11px;font-size:.95rem}.music-art{height:110px;background:radial-gradient(circle at 30% 35%,#2cb393,#164150 45%,#1a1d42 80%);border:1px solid #437e7e;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:20px;overflow:hidden}.record{width:74px;height:74px;border-radius:50%;background:repeating-radial-gradient(circle,#101623 0 4px,#29324b 5px 7px);display:grid;place-items:center;border:1px solid #66849b;box-shadow:0 5px 18px #0007}.record:after{content:'✦';background:#50d8b2;color:#12332e;width:27px;height:27px;display:grid;place-items:center;border-radius:50%}.music-art.playing .record{animation:spinPulse 3s linear infinite}.music-art:not(.playing) .mini-eq i{animation-play-state:paused;transform:scaleY(.15)}.track{width:100%;text-align:left;background:#1d304b;display:flex;justify-content:space-between;align-items:center;gap:8px}.track.active{border-color:#4ce8ae;color:#81f7cb}.track small{color:#a4b7d3;font-weight:400}.feed-post{background:#1a2942;border:1px solid #344867;border-radius:12px;padding:13px;animation:enterUp .25s ease}.feed-post .poster{font-size:.75rem;color:#8cc8ff;font-weight:800}.feed-art{font-size:2rem;text-align:center;padding:13px;background:linear-gradient(135deg,#2a3f68,#422d66);border-radius:9px;margin:9px 0}.feed-post .app-toolbar{margin-top:9px}.feed-post button{background:#2b4060}.feed-post button.liked{background:#862e61;color:#ffe5f3}.paint-canvas{width:100%;height:auto;aspect-ratio:480/270;touch-action:none;background:#f8fbff;border-radius:10px;border:2px solid #506b90;cursor:crosshair}.paint-note{color:#a9c0db;font-size:.75rem}
+#toast-area{position:fixed;right:16px;bottom:52px;z-index:290;display:flex;flex-direction:column;gap:7px;pointer-events:none;max-width:300px}.game-toast{padding:11px 15px;background:#172842;border:1px solid #45628a;border-radius:10px;color:#e4f4ff;box-shadow:0 6px 24px #0007;font-size:.82rem;animation:slideToast .22s ease}.game-toast.good{border-color:#35dba0}.game-toast.bad{border-color:#ff6686}.locked-overlay{background:radial-gradient(ellipse,#172f50,#07111f 75%);padding:20px}.locked-overlay h1{font-size:clamp(1.6rem,4vw,3rem)!important}.locked-overlay>button{animation:breathe 2s infinite}.end-details{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 20px}.end-details>div{background:#0c172a;border:1px solid #344c6f;padding:12px;border-radius:11px;color:#a4bddb;font-size:.75rem}.end-details b{display:block;color:#eaf5ff;font-size:1.25rem}.award{color:#f9d977;font-size:.9rem;font-weight:800;margin:0 0 13px}
+@media(max-width:850px){header{padding:9px 12px;gap:8px}.stats,.controls{gap:6px}.distraction-panel{width:100%;max-width:none;min-width:0;min-height:430px}#student-view{flex-direction:column;height:auto;flex:none}.fake-work{min-height:300px;flex:none}.distraction-panel.hidden-panel{display:none}.fake-work>div:last-child{flex-wrap:wrap;gap:8px}#teacher-dashboard .dash-label{flex-basis:100%}.metric{min-width:90px;flex:1}#main{padding:12px}}
+@media(max-width:500px){.menu-card{padding:18px}.menu-grid,.menu-diff-grid{gap:5px}.choice-btn{font-size:.8rem;padding:9px 4px}.stats{flex-wrap:wrap}.title{width:100%}.main-apps{grid-template-columns:repeat(3,1fr)}.distraction-panel{min-height:500px}.simulator-footer{letter-spacing:.4px}#teacher-view{grid-template-columns:1fr}.menu-bottom{font-size:.68rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;transition-duration:.001ms!important;animation-iteration-count:1!important}}
+</style>
+<style>
+.metric.office b{color:#ffad70}.card.office{border-color:#fb923c;background:linear-gradient(145deg,#342237,#172034);opacity:.88}.card.office .status-tag{color:#ffba83}.scr-office{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;background:radial-gradient(ellipse,#492819,#21152a);color:#ffd0a5;font-weight:800;gap:3px}.scr-office .office-icon{font-size:1.8rem}.strike-row{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:.7rem;font-weight:800;color:#a4b6d0}.strike-dot{display:inline-flex;width:10px;height:10px;border:1px solid #627b9e;border-radius:50%;background:#18263c}.strike-dot.used{background:#fb923c;border-color:#fdba74;box-shadow:0 0 8px #fb923c77}.strike-row .strike-label{margin-left:auto}.lock-clock{font-variant-numeric:tabular-nums;font-size:1.4rem;color:#a5edff;line-height:1}.lock-progress{height:5px;width:72%;background:#183550;border-radius:8px;overflow:hidden;margin-top:4px}.lock-progress>i{display:block;background:#52d9ff;height:100%;transition:width .2s linear}.student-strikes{display:flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid #6a4c40;background:#302337;border-radius:9px;color:#ffd0a5;font-size:.75rem;font-weight:800;white-space:nowrap}.student-strikes .strike-dot{width:11px;height:11px}.locked-overlay{z-index:195}.lock-card{width:min(510px,100%);padding:30px 24px;background:linear-gradient(155deg,#192b47,#101b30);border:1px solid #5888b8;border-radius:22px;box-shadow:0 0 65px #38bdf826;animation:enterUp .3s ease both;display:flex;align-items:center;flex-direction:column;gap:13px}.lock-card h1{font-size:clamp(1.4rem,4vw,2.1rem)!important;line-height:1.2}.lock-card p{margin:0;color:#b8d1ec}.lock-card #player-lock-countdown{font-size:clamp(3rem,10vw,5rem);font-weight:900;color:#78e4ff;font-variant-numeric:tabular-nums;text-shadow:0 0 24px #38bdf855;line-height:1.1}.lock-card .lock-progress{width:100%;height:9px}.lock-card .strike-row{justify-content:center;font-size:.85rem;margin:0}.lock-card #lock-next{font-size:.85rem;color:#abc3df}.lock-card.final-lock{border-color:#fb923c;box-shadow:0 0 65px #fb923c28}.lock-card.final-lock #player-lock-countdown{color:#ffbd87;text-shadow:0 0 24px #fb923c55}.lock-card.final-lock .lock-progress>i{background:#fb923c}#end-screen.office-result .menu-card{border-color:#fb923c;box-shadow:0 22px 95px #0009,0 0 70px #fb923c25}#end-screen.office-result .menu-logo{color:#ffd0a5}#end-screen.office-result #end-final-score{color:#ffad70!important}
+@media(max-height:480px){.lock-card{padding:14px;gap:7px}.lock-card #player-lock-countdown{font-size:2.5rem}}
+</style>
+<style>
+/* Principal oversight: teacher misconduct system */
+#teacher-conduct{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(120deg,#17283a,#122031);border:1px solid #34546c;border-radius:13px;padding:11px 15px;flex-shrink:0;margin-bottom:12px;transition:background .25s,border-color .25s}
+.conduct-info{flex:1;min-width:220px}.conduct-info b{display:block;font-size:.8rem;letter-spacing:.8px;color:#9be6c7}.conduct-info small{display:block;color:#a6bbd2;font-size:.75rem;margin-top:4px;line-height:1.35}.conduct-meter{display:flex;align-items:center;gap:9px}.conduct-segments{display:flex;gap:5px}.conduct-segments i{display:block;width:28px;height:9px;border-radius:4px;background:#293f53;border:1px solid #3b5a72;transition:background .25s,box-shadow .25s}.conduct-segments i.used{background:#fb7185;border-color:#ff8fa2;box-shadow:0 0 10px #fb718566}.conduct-count{font-weight:900;font-variant-numeric:tabular-nums;color:#dceafa;white-space:nowrap}.conduct-status{font-size:.7rem;font-weight:900;letter-spacing:.6px;color:#74e5b5}.conduct-warning{border-color:#d97706!important;background:linear-gradient(120deg,#392a23,#202436)!important}.conduct-warning .conduct-status,.conduct-warning .conduct-info b{color:#ffd08a}.conduct-danger{border-color:#fb7185!important;background:linear-gradient(120deg,#411e32,#202436)!important}.conduct-danger .conduct-status,.conduct-danger .conduct-info b{color:#ff9eae}.conduct-pulse{animation:conductAlert .5s ease 2}@keyframes conductAlert{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+#end-screen.fired-result .menu-card{border-color:#fb7185;box-shadow:0 22px 95px #0009,0 0 80px #e11d4838;animation:enterUp .35s ease both}#end-screen.fired-result .menu-logo{color:#ff9eae}#end-screen.fired-result #end-final-score{color:#ff718c!important}#end-screen.fired-result .award{color:#ffb1bf}#end-screen.fired-result .play-big-btn{background:linear-gradient(90deg,#9f1239,#dc2626)}
+@media(prefers-reduced-motion:reduce){.conduct-pulse{animation:none}}
+</style>
+<style>
+/* Office referral: classroom-wide lock cooldown */
+.metric.cooldown { min-width:156px; transition:background .25s,border-color .25s; }
+.metric.cooldown b { color:#51e7ac; font-variant-numeric:tabular-nums; }
+.metric.cooldown.active { background:linear-gradient(145deg,#3d2c2a,#231f35); border-color:#fb923c; }
+.metric.cooldown.active b { color:#ffbf86; }
+.cooldown-track { height:4px; border-radius:5px; overflow:hidden; margin-top:5px; background:#263b53; }
+.cooldown-track i { display:block; height:100%; width:0; background:#fb923c; transition:width .1s linear; }
+#lock-class-btn:disabled,.card-btns button.cooldown-disabled { background:#374151; color:#cbd5e1; opacity:.75; filter:none; box-shadow:none; transform:none; }
+</style>
+<style>
+/* Animated, fictional game previews for the teacher dashboard. */
+.game-preview { position:relative; width:100%; height:100%; min-height:0; overflow:hidden; isolation:isolate; border-radius:4px; font-size:9px; }
+.preview-hud { position:absolute; z-index:5; top:3px; left:4px; right:4px; display:flex; align-items:center; justify-content:space-between; gap:5px; color:#fff; font-size:8px; font-weight:900; text-shadow:0 1px 3px #000; white-space:nowrap; }
+.preview-hud span:last-child { font-size:7px; font-weight:700; background:#101827b8; padding:2px 4px; border-radius:3px; }
+.preview-roadblox { background:linear-gradient(#65c6ff 0 48%,#8ad15e 48% 100%); }
+.rb-cloud { position:absolute; width:46px; height:8px; border-radius:8px; left:22%; top:20%; background:#fff9; box-shadow:12px -5px 0 #fff8; animation:rbCloud 8s linear infinite alternate; }
+.rb-track { position:absolute; width:75%; height:80%; bottom:-45%; left:13%; background:#536073; border:4px solid #e6e5d9; transform:perspective(75px) rotateX(26deg); }
+.rb-track:after { content:''; position:absolute; top:0; left:48%; width:4px; height:100%; background:repeating-linear-gradient(to bottom,#fff 0 9px,transparent 9px 17px); }
+.rb-obstacle { position:absolute; bottom:24%; width:24px; height:10px; background:#ef4444; border:2px solid #fca5a5; box-shadow:0 4px #9f1239; }
+.rb-obstacle.one { left:12%; }.rb-obstacle.two{right:14%; bottom:35%;background:#eab308;border-color:#fef08a;box-shadow:0 4px #a16207;}
+.rb-player { position:absolute; z-index:3; bottom:13%; left:20%; width:24px; height:24px; animation:rbJump 2.4s ease-in-out infinite alternate; }
+.rb-player:before { content:''; position:absolute; top:0; left:7px; width:10px; height:9px; background:#facc15; box-shadow:0 0 0 1px #92400e44; }
+.rb-player:after { content:''; position:absolute; top:10px; left:6px; width:12px; height:10px; background:#2563eb; box-shadow:-5px 1px #facc15,5px 1px #facc15,-3px 10px #1f2937,3px 10px #1f2937; }
+@keyframes rbJump { 0%{left:17%;transform:translateY(0) rotate(-5deg)} 45%{transform:translateY(-19px) rotate(5deg)} 100%{left:70%;transform:translateY(0)} }
+@keyframes rbCloud { to{transform:translateX(55px)} }
+.preview-bloxcraft { background:linear-gradient(#75bfff 0 46%,#8fcb54 46% 100%); }
+.bc-land { position:absolute; inset:46% 0 0; background:repeating-linear-gradient(90deg,#7abf4c 0 18px,#84c850 18px 36px); border-top:3px solid #42792e; }
+.bc-block { position:absolute; width:23px; height:23px; background:#9d7043; border-top:6px solid #69b545; border-right:5px solid #6b4429; box-shadow:inset 3px -3px #ffffff1f,2px 2px #1c2b1b38; }
+.bc-block.a { left:7%;bottom:0; }.bc-block.b{left:calc(7% + 23px);bottom:0}.bc-block.c{left:7%;bottom:23px}.bc-block.d{right:13%;bottom:0}.bc-block.e{right:13%;bottom:23px;animation:bcPlace 2s infinite;}
+.bc-tree { position:absolute; bottom:15%; right:29%; width:9px; height:27px; background:#795033; }
+.bc-tree:before { content:''; position:absolute; bottom:16px; left:-9px; width:27px; height:21px; background:#398745; box-shadow:4px 5px #226a36,inset 3px 3px #55a651; }
+.bc-tool { position:absolute; z-index:4; font-size:23px; bottom:6px; right:2px; transform-origin:bottom right; animation:bcMine .8s ease-in-out infinite alternate; }
+.bc-crosshair { position:absolute; left:50%; top:47%; color:white; font-weight:900; font-size:15px; text-shadow:0 1px 3px #000; transform:translate(-50%,-50%); }
+@keyframes bcMine { to{transform:rotate(-35deg) translate(-3px,-3px)} }@keyframes bcPlace { 0%,20%{opacity:0;transform:translateY(-8px)} 35%,85%{opacity:1;transform:translateY(0)} 100%{opacity:0} }
+.preview-of { background:radial-gradient(ellipse at 50% 20%,#472b83,#11152d 75%); }
+.of-floor { position:absolute; width:150%; left:-25%; height:70%; bottom:-28%; background:repeating-linear-gradient(0deg,transparent 0 13px,#8674ff55 13px 14px),repeating-linear-gradient(90deg,transparent 0 20px,#8674ff55 20px 21px); transform:perspective(65px) rotateX(40deg); animation:ofScroll .65s linear infinite; }
+.of-ring { position:absolute; left:50%;top:34%;width:22px;height:22px;border:3px solid #ffb84c;border-radius:50%;box-shadow:0 0 13px #ffb84c,inset 0 0 8px #ffb84c;animation:ofRing 1.6s ease-out infinite; }
+.of-ring.second { animation-delay:-.8s; }
+.of-runner { position:absolute; left:42%; bottom:8%; width:15%; height:15px; background:linear-gradient(#8bf2ff,#4474fa); clip-path:polygon(50% 0,100% 100%,50% 75%,0 100%); filter:drop-shadow(0 0 4px #8bf2ff); animation:ofDodge 1.8s ease-in-out infinite alternate; }
+@keyframes ofScroll { to{background-position:0 14px,0 0} }@keyframes ofRing { from{transform:translate(-50%,-50%) scale(.3);opacity:.5} to{transform:translate(-50%,10%) scale(3);opacity:.05} }@keyframes ofDodge { from{left:23%;transform:rotate(-12deg)} to{left:62%;transform:rotate(12deg)} }
+/* Blue LuaTools puzzle and orange PH platformer previews. */
+.preview-luatools { background:radial-gradient(ellipse at 50% 20%,#1759b0,#071c45 85%); }
+.lt-grid { position:absolute;inset:18px 0 0;background:linear-gradient(#60a5fa22 1px,transparent 1px),linear-gradient(90deg,#60a5fa22 1px,transparent 1px);background-size:15px 15px;animation:ltScroll 2s linear infinite; }
+.lt-panel { position:absolute;left:8%;top:30%;width:39%;height:54%;padding:5px;background:#071d42e8;border:1px solid #60a5fa;border-radius:4px;color:#bfdbfe;font:700 7px monospace;overflow:hidden; }
+.lt-line { display:block;height:3px;margin:4px 0;background:#60a5fa;border-radius:2px;animation:ltType 1.8s ease-in-out infinite alternate;transform-origin:left; }
+.lt-line:nth-child(2){width:65%;animation-delay:-.8s}.lt-line:nth-child(3){width:82%;animation-delay:-.4s}
+.lt-orb { position:absolute;left:67%;top:43%;width:20px;height:20px;background:radial-gradient(circle,#dbeafe,#3b82f6 55%,#1d4ed8);border:1px solid #93c5fd;border-radius:5px;box-shadow:0 0 16px #38bdf8;animation:ltOrb 1.5s ease-in-out infinite alternate; }
+.lt-goal { position:absolute;right:9%;bottom:12%;width:15px;height:15px;border:2px solid #7dd3fc;border-radius:50%;box-shadow:0 0 10px #60a5fa;animation:ltPulse 1s infinite alternate; }
+@keyframes ltScroll{to{background-position:15px 15px,15px 15px}}@keyframes ltType{from{transform:scaleX(.2)}to{transform:scaleX(1)}}@keyframes ltOrb{from{transform:translate(-12px,8px) rotate(0)}to{transform:translate(8px,-5px) rotate(90deg)}}@keyframes ltPulse{to{opacity:.4;transform:scale(.8)}}
+.preview-ph { background:linear-gradient(#7c2d12,#ea580c 55%,#431407); }
+.ph-sun{position:absolute;right:16%;top:24%;width:27px;height:27px;background:#fdba74;border-radius:50%;box-shadow:0 0 18px #fb923c;}
+.ph-floor{position:absolute;bottom:0;width:100%;height:17%;background:repeating-linear-gradient(90deg,#9a3412 0 17px,#c2410c 17px 19px);border-top:3px solid #fdba74;animation:phScroll .7s linear infinite;}
+.ph-platform{position:absolute;bottom:32%;left:12%;width:28%;height:8px;background:#ff9c34;border:1px solid #ffedd5;box-shadow:0 3px #9a3412;}.ph-platform.second{left:64%;bottom:45%;width:25%;}
+.ph-player{position:absolute;left:18%;bottom:18%;width:15px;height:15px;background:#ffedd5;border:2px solid #fb923c;border-radius:3px;box-shadow:0 0 10px #ffb35e;animation:phHop 2s ease-in-out infinite;}
+.ph-coin{position:absolute;left:69%;bottom:60%;width:9px;height:11px;border-radius:50%;background:#facc15;box-shadow:0 0 8px #fde68a;animation:phCoin .8s ease-in-out infinite alternate;}
+@keyframes phScroll{to{background-position:-19px 0}}@keyframes phHop{0%{left:18%;bottom:18%;transform:rotate(0)}30%{bottom:60%;transform:rotate(90deg)}60%{left:70%;bottom:48%;transform:rotate(180deg)}83%{bottom:18%;transform:rotate(270deg)}100%{left:18%;bottom:18%;transform:rotate(360deg)}}@keyframes phCoin{to{transform:translateY(-4px) scaleX(.5)}}
+/* Five Nights at Tung Tungs — fictional animated security-camera preview. */
+.preview-tung { background:radial-gradient(ellipse at 50% 38%,#515047,#242824 42%,#080b0b 83%); }
+.tung-hall { position:absolute;inset:0;background:linear-gradient(112deg,#181c1b 0 25%,transparent 25.5%),linear-gradient(248deg,#181c1b 0 25%,transparent 25.5%); }
+.tung-door { position:absolute;left:36%;top:22%;width:28%;height:60%;border:3px solid #5a5b4d;border-bottom:0;background:linear-gradient(90deg,#080b0a,#151b18 50%,#080b0a);box-shadow:0 0 16px #000,inset 0 0 10px #000; }
+.tung-floor { position:absolute;left:-25%;bottom:-32%;width:150%;height:64%;background:conic-gradient(#474b43 25%,#171d1a 0 50%,#474b43 0 75%,#171d1a 0) 0 0/24px 24px;transform:perspective(65px) rotateX(48deg); }
+.tung-light { position:absolute;left:36%;top:18%;width:28%;height:3px;background:#fef3c7;box-shadow:0 0 20px 5px #fef3c75e;animation:tungFlicker 1.2s steps(1,end) infinite; }
+.tung-creature { position:absolute;z-index:2;left:44%;bottom:17%;width:12%;height:42%;background:linear-gradient(90deg,#5c3927,#a37c4c 48%,#563321);border-radius:45% 45% 12% 12%;box-shadow:0 0 6px #000;animation:tungMove 3.2s ease-in-out infinite alternate; }
+.tung-creature:before { content:'';position:absolute;top:20%;left:22%;width:20%;height:12%;border-radius:50%;background:#fff7d9;box-shadow:9px 0 #fff7d9,0 0 6px #fef3c7,9px 0 6px #fef3c7;animation:tungEyes 1.1s steps(1,end) infinite; }
+.tung-creature:after { content:'';position:absolute;left:30%;right:25%;top:48%;height:10%;border-radius:0 0 50% 50%;background:#251813; }
+.tung-static { position:absolute;z-index:4;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#d9f5e20e 0 1px,transparent 1px 4px);animation:tungScan .3s linear infinite; }
+.tung-rec { position:absolute;bottom:4px;left:5px;z-index:5;font-size:7px;color:#fca5a5;font-weight:900;text-shadow:0 1px 3px #000; }
+.tung-rec:before { content:'';display:inline-block;width:5px;height:5px;margin-right:3px;border-radius:50%;background:#ef4444;animation:tungEyes .7s steps(1,end) infinite; }
+.tung-power { position:absolute;right:5px;bottom:4px;z-index:5;color:#d9f99d;font-size:7px;font-weight:800;background:#101810cc;padding:2px 4px;border-radius:3px; }
+@keyframes tungFlicker { 0%,55%,70%,100%{opacity:1} 56%,65%,85%{opacity:.2} }
+@keyframes tungMove { from{transform:translateX(-6px) scale(.65);opacity:.6} to{transform:translateX(5px) scale(1.12);opacity:1} }
+@keyframes tungEyes { 0%,85%,100%{opacity:1} 86%,95%{opacity:.1} }
+@keyframes tungScan { to{background-position:0 4px} }
+@media(prefers-reduced-motion:reduce){.game-preview *{animation:none!important}}
+</style>
+
+<style>
+/* Full Edition: fourth difficulty and animated fictional short-video feed. */
+.menu-diff-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+.choice-btn.nightmare-sel{border-color:#8b3d91;color:#ffb9fb;background:linear-gradient(135deg,#311536,#1d183c);}
+.choice-btn.nightmare-sel small{font-size:.65rem;letter-spacing:1px;color:#f0abfc;}
+.choice-btn.nightmare-sel:hover,.choice-btn.nightmare-sel.selected{border-color:#f0abfc;background:linear-gradient(135deg,#8c175d,#482478);box-shadow:0 0 20px #d946ef55;}
+.chaos-banner.nightmare-banner{background:linear-gradient(90deg,#4a125c,#a21caf,#4a125c);animation:nightmarePulse 1.6s ease-in-out infinite alternate;}
+@keyframes nightmarePulse{from{box-shadow:inset 0 0 0 #f0abfc00;}to{box-shadow:inset 0 0 20px #f0abfc60;}}
+.preview-tiktok{background:radial-gradient(ellipse at center,#23273b,#07080e 75%);}
+.tt-phone{height:100%;width:43%;max-width:96px;position:relative;margin:auto;border-radius:6px;border:1px solid #454756;background:#08090c;overflow:hidden;container-type:size;}
+.tt-reels{position:absolute;inset:0;height:100%;animation:ttScroll 6s ease-in-out infinite;}
+.tt-clip{height:100%;width:100%;position:relative;display:flex;justify-content:center;align-items:center;overflow:hidden;}
+.tt-dance{background:linear-gradient(150deg,#5724b6,#e94380,#ffb452);}.tt-cat{background:linear-gradient(145deg,#064e3b,#14b8a6,#d9f99d);}.tt-game{background:linear-gradient(150deg,#172554,#4338ca,#38bdf8);}
+.tt-emoji{font-size:clamp(17px,35cqh,35px);animation:ttBounce .7s ease-in-out infinite alternate;filter:drop-shadow(0 3px 3px #0008);}
+.tt-caption{position:absolute;bottom:13px;left:3px;right:13px;color:white;font-size:6px;line-height:1.1;text-shadow:0 1px 3px #000;font-weight:800;}
+.tt-top,.tt-nav{position:absolute;left:0;right:0;text-align:center;color:#fff;font-size:6px;font-weight:700;background:#08090caa;z-index:2;padding:3px 0;white-space:nowrap;}.tt-top{top:0;}.tt-top b{color:white;border-bottom:1px solid white;}.tt-nav{bottom:0;}
+.tt-actions{position:absolute;z-index:2;right:2px;top:29%;display:flex;flex-direction:column;align-items:center;line-height:1;color:#fff;font-size:10px;text-shadow:0 1px 3px #000;gap:1px;}.tt-actions small{font-size:5px;}
+.tt-brand{position:absolute;left:5px;top:5px;font-weight:900;color:#fff;text-shadow:1px 1px #fe2c55,-1px -1px #25f4ee;font-size:11px;}.tt-swipe{position:absolute;bottom:5px;right:5px;color:#25f4ee;font-size:7px;font-weight:800;animation:ttBounce .8s infinite alternate;}
+@keyframes ttScroll{0%,25%{transform:translateY(0);}33%,58%{transform:translateY(-100%);}66%,91%{transform:translateY(-200%);}100%{transform:translateY(-300%);}}
+@keyframes ttBounce{from{transform:translateY(0);}to{transform:translateY(-4px);}}
+@media(prefers-reduced-motion:reduce){.chaos-banner.nightmare-banner,.tt-emoji,.tt-swipe{animation:none;}.tt-reels{animation-timing-function:steps(1,end);}}
+</style>
+</head>
+<body>
+<div id="start-menu">
+  <div class="menu-card">
+    <div class="menu-kicker">CLASSROOM SURVIVAL • FULL EDITION</div>
+    <div class="menu-logo">🛡️ LineWize Simulator <span class="beta-tag">FULL EDITION</span></div>
+    <div class="menu-sub">Survive a 2-minute class period! Your role and difficulty are locked once the period starts. Return to Menu to change them. Every screen lock lasts 10 seconds; three locks send a student to the office. Teachers are fired after 3 unfair locks. Each office referral disables all screen locks for 30 seconds.</div>
+    
+    <div class="menu-section-label">1. Choose Your Role</div>
+    <div class="menu-grid">
+      <div class="choice-btn selected" id="role-teacher" onclick="selectMenuRole('teacher')">👨‍🏫 Teacher Mode<br><span style="font-size:0.75rem; font-weight:400; color:#94a3b8;">Warn, Force & Lock screens</span></div>
+      <div class="choice-btn" id="role-student" onclick="selectMenuRole('student')">🎒 Student Mode<br><span style="font-size:0.75rem; font-weight:400; color:#94a3b8;">6 Games, Chat, Music & More</span></div>
+    </div>
+
+    <div class="menu-section-label">2. Choose Class Difficulty</div>
+    <div class="menu-diff-grid">
+      <div class="choice-btn" id="diff-chill" onclick="selectMenuDiff('chill')">😎 Chill Class</div>
+      <div class="choice-btn selected" id="diff-normal" onclick="selectMenuDiff('normal')">📚 Normal Period</div>
+      <div class="choice-btn chaos-sel" id="diff-chaos" onclick="selectMenuDiff('chaos')">🔥 SUB TEACH CHAOS</div>
+      <div class="choice-btn nightmare-sel" id="diff-nightmare" onclick="selectMenuDiff('nightmare')">💀 PRINCIPAL’S NIGHTMARE<br><small>SUPER HARD</small></div>
+    </div>
+
+    <button class="play-big-btn" onclick="launchGameFromMenu()">▶ Start 2:00 Class Period</button>
+    <div class="menu-bottom">16 simulated classmates · 6 playable mini-games · Offline arcade</div>
+  </div>
+</div>
+
+<div id="end-screen">
+  <div class="menu-card">
+    <div class="menu-logo" id="end-title">🔔 CLASS BELL RANG!</div>
+    <div class="menu-sub" id="end-summary">The 2-minute period is over!</div>
+    <h1 id="end-final-score" style="font-size:2.6rem; color:#4ade80; margin:10px 0 22px;">Final Score: 100</h1>
+    <div class="award" id="end-award"></div><div class="end-details"><div>PERSONAL BEST<b id="end-best">—</b></div><div id="end-extra-label">ROUND ACTIONS<b id="end-extra">0</b></div></div>
+    <button class="play-big-btn" onclick="openMainMenu()">🔄 Return to Main Menu</button>
+  </div>
+</div>
+
+<div class="chaos-banner" id="chaos-banner">🔥 SUB TEACH CHAOS ACTIVE — ALL 16 STUDENTS ARE GOING WILD! 🔥</div>
+<header>
+  <div class="title">🛡️ LineWize Simulator <span class="beta-tag">FULL EDITION</span></div>
+  <div class="stats">
+    <span class="timer-pill" id="timer-display">⏱️ 02:00</span>
+    <span id="score-display">Score: 100</span>
+    <span class="diff-badge" id="locked-diff-badge">📚 Normal Period</span>
+    <span class="student-strikes" id="player-strikes" style="display:none;"><span>STRIKES</span><span id="player-strike-dots"></span><span id="player-strike-count">0/3</span></span>
+  </div>
+  <div class="controls">
+    <button onclick="openMainMenu()" style="background:#334155;">🏠 Exit to Menu</button>
+    <button class="danger" id="lock-class-btn" onclick="lockAllStudents()" title="Each on-task student you lock counts as a separate misconduct strike.">🔒 Lock Class</button><button id="sound-btn" onclick="toggleSound()" title="Toggle game sound">🔊</button>
+    <span class="role-locked-badge" id="role-locked-badge" title="Return to the main menu to change roles">🔒 Teacher Mode</span>
+  </div>
+</header>
+<div class="round-track"><div id="round-progress"></div></div>
+<div id="main">
+  <div id="teacher-dashboard"><div class="dash-label"><b>Classroom overview</b><small>16 simulated live screens</small></div><div class="metric good">ON TASK<b id="count-good">16</b></div><div class="metric bad">OFF TASK<b id="count-bad">0</b></div><div class="metric locked">LOCKED<b id="count-locked">0</b></div><div class="metric office">IN OFFICE<b id="count-office">0</b></div><div class="metric">FOCUS<b id="count-focus">100%</b></div><div class="metric cooldown" id="teacher-lock-cooldown"><span>LOCK COOLDOWN</span><b id="lock-cooldown-label" role="status">READY</b><div class="cooldown-track" aria-hidden="true"><i id="lock-cooldown-bar"></i></div></div></div>
+  <div id="teacher-conduct" aria-live="polite">
+    <div class="conduct-info"><b>🏫 PRINCIPAL OVERSIGHT</b><small id="conduct-message">Only lock off-task students. Each unfair lock costs 10 points.</small></div>
+    <div class="conduct-meter"><span class="conduct-status" id="conduct-status">GOOD STANDING</span><span class="conduct-segments" id="conduct-segments" aria-hidden="true"><i></i><i></i><i></i></span><span class="conduct-count" id="conduct-count">0/3 unfair locks</span></div>
+  </div>
+  <div id="teacher-view"></div>
+
+  <div id="student-view">
+    <div class="fake-work">
+      <div class="doc-topline"><span>▤ CLASS ASSIGNMENT</span><span>● LOCAL DRAFT</span></div>
+      <h2>📄 History Essay: The Industrial Revolution</h2>
+      <p style="color:#475569; margin:0;">Type your essay below. Press <b>ESC</b> or click <b>Quick Hide</b> when the teacher looks!</p>
+      <textarea id="essay-box" placeholder="The Industrial Revolution began in the late 18th century..."></textarea>
+      <div class="essay-meta"><span id="essay-words">0 words</span><span>History • Period 4</span></div>
+      <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center;">
+        <span id="stealth-status" style="font-weight:bold; color:#16a34a;">✅ Teacher is looking away</span>
+        <button onclick="toggleDistractionPanel()" style="background:#0f172a;">🙈 Quick Hide / Show Tabs (ESC)</button>
+      </div>
+    </div>
+
+    <div class="distraction-panel" id="distraction-panel">
+      <div class="teacher-alert" id="teacher-alert">⚠️ TEACHER IS WATCHING! PRESS ESC TO HIDE!</div>
+      <div class="main-apps">
+        <div class="app-btn active" onclick="switchApp('chat')">💬 AI Chat</div>
+        <div class="app-btn" onclick="switchApp('games')">🎮 Games (6)</div>
+        <div class="app-btn" onclick="switchApp('youtube')">📺 Videos</div>
+        <div class="app-btn" onclick="switchApp('music')">🎧 Music</div>
+        <div class="app-btn" onclick="switchApp('feed')">📱 Feed</div>
+        <div class="app-btn" onclick="switchApp('paint')">🎨 Doodle</div>
+      </div>
+
+      <div class="app-section active" id="app-chat">
+        <div class="chat-tabs">
+          <div class="tab active" onclick="switchTab('general')">Class Chat</div>
+          <div class="tab" onclick="switchTab('gaming')">Game Links</div>
+          <div class="tab" onclick="switchTab('answers')">Homework Help</div>
+        </div>
+        <div class="chat-messages" id="chat-messages"></div>
+        <div class="chat-input-box">
+          <input type="text" id="chat-input" placeholder="Talk to AI classmates..." onkeydown="if(event.key==='Enter') sendPlayerChat()">
+          <button onclick="sendPlayerChat()">Send</button>
+        </div>
+      </div>
+
+      <div class="app-section" id="app-games">
+        <div class="game-tabs">
+          <div class="gtab active" onclick="switchMiniGame('star')">⭐ Star Clicker</div>
+          <div class="gtab" onclick="switchMiniGame('pong')">🏓 Neon Pong</div>
+          <div class="gtab" onclick="switchMiniGame('memory')">🧠 Emoji Match</div>
+          <div class="gtab" onclick="switchMiniGame('snake')">🐍 Neon Snake</div>
+          <div class="gtab" onclick="switchMiniGame('reaction')">⚡ Reaction</div>
+          <div class="gtab" onclick="switchMiniGame('typing')">⌨️ Type Rush</div>
+        </div>
+
+        <div class="game-box active" id="mg-star">
+          <div style="display:flex; justify-content:space-between; width:100%; margin-bottom:8px; font-weight:bold;">
+            <span style="color:#facc15;">⚡ Star Clicker</span>
+            <span id="minigame-score" style="color:#38bdf8;">Stars: 0</span>
+          </div>
+          <div id="game-arena">
+            <div id="game-target" onclick="hitGameTarget()">⭐</div>
+          </div>
+        </div>
+
+        <div class="game-box" id="mg-pong">
+          <div style="display:flex; justify-content:space-between; width:100%; margin-bottom:6px; font-weight:bold;">
+            <span style="color:#4ade80;">🏓 Neon Pong (Move Mouse)</span>
+            <span id="pong-score" style="color:#38bdf8;">Hits: 0</span>
+          </div>
+          <canvas id="pong-canvas" width="400" height="210"></canvas>
+        </div>
+
+        <div class="game-box" id="mg-memory">
+          <div style="display:flex; justify-content:space-between; width:100%; margin-bottom:10px; font-weight:bold;">
+            <span style="color:#c084fc;">🧠 Emoji Memory</span>
+            <button onclick="initMemoryGame()" style="padding:4px 8px; font-size:0.75rem;">Reset</button>
+          </div>
+          <div class="mem-grid" id="mem-grid"></div>
+        </div>
+        <div class="game-box" id="mg-snake"><div class="mini-hud"><span>🐍 Neon Snake</span><span id="snake-score">Food: 0</span></div><canvas id="snake-canvas" width="360" height="216"></canvas><div class="app-toolbar"><button onclick="startSnake()" id="snake-start">Start / Restart</button><span class="mini-note" id="snake-note">Use arrow keys or WASD</span></div></div>
+        <div class="game-box" id="mg-reaction"><div class="mini-hud"><span>⚡ Reaction Lab</span><span id="reaction-best">Best: —</span></div><p class="mini-note">Wait for green, then click as fast as you can.</p><button id="reaction-pad" class="reaction-pad" onclick="reactionClick()">Click to begin</button><p id="reaction-result" class="mini-note">Test your reflexes!</p></div>
+        <div class="game-box" id="mg-typing"><div class="mini-hud"><span>⌨️ Type Rush</span><span id="typing-count">Cleared: 0</span></div><p class="mini-note">Type the phrase exactly to earn points.</p><div id="typing-text" class="typing-text"></div><input id="typing-entry" class="type-entry" placeholder="Start typing here..." autocomplete="off" spellcheck="false"><button onclick="nextTyping()">New phrase</button></div>
+      </div>
+
+      <div class="app-section" id="app-youtube">
+        <div class="yt-box">
+          <div class="yt-screen">
+            <div class="yt-visual" id="yt-emoji">🎬</div>
+            <div id="yt-now-playing" style="font-weight:bold; margin-top:8px; color:#f8fafc;">Top 10 Craziest Minecraft Speedruns</div>
+            <div style="font-size:0.75rem; color:#a1a1aa;" id="yt-channel">BlockMaster • 1.2M views</div>
+            <div class="yt-bar"><div class="yt-progress"></div></div>
+          </div>
+          <div style="font-size:0.8rem; font-weight:bold; color:#a1a1aa;">Up Next (Click to Watch):</div>
+          <div class="yt-list">
+            <div class="yt-item" onclick="playYtVideo('🎬', 'Top 10 Craziest Minecraft Speedruns', 'BlockMaster • 1.2M views')"><span>🎬 Top 10 Craziest Minecraft Speedruns</span><span>▶</span></div>
+            <div class="yt-item" onclick="playYtVideo('😂', 'Try Not To Laugh Challenge #94', 'MemeVault • 890K views')"><span>😂 Try Not To Laugh Challenge #94</span><span>▶</span></div>
+            <div class="yt-item" onclick="playYtVideo('🏀', 'Impossible Trick Shots in Real Life', 'DudeSports • 4.5M views')"><span>🏀 Impossible Trick Shots in Real Life</span><span>▶</span></div>
+            <div class="yt-item" onclick="playYtVideo('🎧', 'Lofi Beats to Pretend You Are Working To', 'ChillStudy • Live')"><span>🎧 Lofi Beats to Pretend You Are Working To</span><span>▶</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="app-section" id="app-music"><div class="app-content"><h3>🎧 Class Beats</h3><p>Original synthesized loops, generated right here in the game.</p><div class="music-art" id="music-art"><div class="record"></div><div class="mini-eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="mini-hud"><span id="music-title">Neon Night</span><button id="music-play" onclick="toggleMusic()">▶ Play</button></div><button class="track active" onclick="chooseTrack(0)"><span>01 · Neon Night</span><small>Chill synth</small></button><button class="track" onclick="chooseTrack(1)"><span>02 · Pixel Drive</span><small>Arcade</small></button><button class="track" onclick="chooseTrack(2)"><span>03 · After Class</span><small>Dreamy</small></button></div></div>
+      <div class="app-section" id="app-feed"><div class="app-content"><h3>📱 Campus Feed</h3><p>Fictional class posts. Like, react, and discover more memes.</p><div id="feed-posts"></div><button onclick="moreFeed()">↓ Load more posts</button></div></div>
+      <div class="app-section" id="app-paint"><div class="app-content"><h3>🎨 Doodle Studio</h3><p>Draw anything on your private, local canvas.</p><div class="app-toolbar"><label for="paint-color">Color</label><input type="color" id="paint-color" value="#2563eb"><label for="paint-size">Brush</label><input id="paint-size" type="range" min="2" max="24" value="5" style="width:80px"><button onclick="paintUndo()">Undo</button><button onclick="clearPaint()">Clear</button></div><canvas id="paint-canvas" class="paint-canvas" width="480" height="270"></canvas><span class="paint-note" id="paint-note">0 strokes · draw with your mouse</span></div></div>
+    </div>
+  </div>
+</div>
+<div id="toast-area" aria-live="polite"></div>
+<div class="locked-overlay" id="locked-overlay">
+  <div class="lock-card" id="player-lock-card" role="alert">
+    <h1 style="margin:0;color:#9deaff;">🔒 SCREEN LOCKED BY TEACHER</h1>
+    <p id="caught-reason">You got caught off-task!</p>
+    <div id="player-lock-countdown">10s</div>
+    <div class="lock-progress"><i id="player-lock-progress" style="width:100%"></i></div>
+    <div class="strike-row"><span id="lock-strike-dots"></span><span id="lock-strike-count">1/3 strikes</span></div>
+    <p id="lock-next">Your screen will unlock automatically.</p>
+  </div>
+</div>
+<script>
+let audioCtx = null;
+function playBeep(freq, type, duration) {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  } catch (e) {}
+}
+
+const studentNames = [
+  "Leo", "Mia", "Leonardo", "Matthew", "Zoe", "Adrian", "Chloe", "Ethan",
+  "Maya", "David", "Ava", "Mason", "Lily", "Caleb", "Sophia", "Owen"
+];
+const goodTasks = ["://google.com — History Essay", "://google.com — Ch. 4 Notes", "ixl.com — Algebra Practice", "://google.com — Science Deck"];
+const badActivities = [
+  { type: "slope", url: "slope-unblocked.io", label: "🎮 Playing Slope Unblocked" },
+  { type: "youtube", url: "youtube.com", label: "📺 Watching Gaming Clips" },
+  { type: "chat", url: "discord.com", label: "💬 Chatting on Discord Web" },
+  { type: "shop", url: "sneakerdrops.store", label: "👟 Online Sneaker Shopping" },
+  { type: "football", url: "retrobowl-unblocked.com", label: "🏈 Playing Retro Bowl" },
+  { type: "netflix", url: "netflix.com", label: "🍿 Streaming Action Movie" },
+  { type: "ai", url: "autowrite-ai.net", label: "🤖 Using AI Essay Writer" },
+  { type: "arcade", url: "coolmath-arcade.io", label: "👾 Playing Space Blaster" },
+  { type: "music", url: "sim://class-beats", label: "🎧 Listening to music" },
+  { type: "feed", url: "sim://campus-feed", label: "📱 Scrolling memes" },
+  { type: "paint", url: "sim://doodle-studio", label: "🎨 Drawing doodles" },
+  { type: "snake", url: "sim://neon-snake", label: "🐍 Playing Neon Snake" },
+  { type: "reaction", url: "sim://reaction-lab", label: "⚡ Testing reflexes" },
+  { type: "typing", url: "sim://type-rush", label: "⌨️ Playing Type Rush" },
+  { type: "roadblox", url: "sim://roadblox", label: "🎮 Playing Roadblox" },
+  { type: "bloxcraft", url: "sim://blox-craft-3d", label: "🧱 Playing Blox Craft 3D" },
+  { type: "of", url: "sim://of-arcade", label: "🕹️ Playing OF" },
+  { type: "luatools", url: "sim://luatools", label: "🔷 Playing luatools" },
+  { type: "ph", url: "sim://ph-platformer", label: "🟠 Playing PH" },
+  { type: "tungtungs", url: "sim://five-nights-at-tung-tungs", label: "🌙 Playing Five Nights at Tung Tungs" },
+  { type: "tiktok", url: "sim://tiktok", label: "📱 Scrolling TikTok" }
+];
+
+let students = [];
+let score = 100;
+let timeLeft = 120;
+let running = false;
+let gameLoop = null;
+let timerLoop = null;
+let mode = "teacher";
+let menuRole = "teacher";
+let activeDiff = "normal";
+let soundEnabled=true, roundId=0, roundActions=0, teacherCatches=0, lastScore=100;
+const LOCK_DURATION=10000, MAX_STRIKES=3, OFFICE_LOCK_COOLDOWN=30000;
+let teacherLockCooldownUntil=0;
+function lockCooldownActive(now=Date.now()){return teacherLockCooldownUntil>now;}
+function updateTeacherCooldown(now=Date.now()){
+  const remaining=Math.max(0,teacherLockCooldownUntil-now),active=remaining>0;
+  const panel=document.getElementById('teacher-lock-cooldown');
+  const wasActive=panel.classList.contains('active');
+  panel.classList.toggle('active',active);
+  const seconds=Math.ceil(remaining/1000);
+  const label=document.getElementById('lock-cooldown-label');
+  const value=active?seconds+'s remaining':'READY';
+  if(label.textContent!==value)label.textContent=value;
+  document.getElementById('lock-cooldown-bar').style.width=(remaining/OFFICE_LOCK_COOLDOWN*100)+'%';
+  const button=document.getElementById('lock-class-btn');
+  button.disabled=active;
+  const buttonLabel=active?'⏳ Lock Class ('+seconds+'s)':'🔒 Lock Class';
+  if(button.textContent!==buttonLabel)button.textContent=buttonLabel;
+  button.title=active?'Screen locks are temporarily disabled after an office referral.':'Each on-task student you lock counts as a separate misconduct strike.';
+  if(wasActive&&!active&&running&&mode==='teacher'){toast('Lock cooldown complete. Screen locks are available again.','good');playBeep(660,'sine',.12);}
+  return wasActive!==active;
+}
+const MAX_UNFAIR_LOCKS=3, UNFAIR_LOCK_PENALTY=10;
+let unfairLocks=0;
+function updateTeacherConduct(studentName=''){
+  const panel=document.getElementById('teacher-conduct');
+  document.getElementById('conduct-count').textContent=unfairLocks+'/'+MAX_UNFAIR_LOCKS+' unfair locks';
+  document.querySelectorAll('#conduct-segments i').forEach((el,i)=>el.classList.toggle('used',i<unfairLocks));
+  panel.classList.toggle('conduct-warning',unfairLocks===1);
+  panel.classList.toggle('conduct-danger',unfairLocks>=2);
+  document.getElementById('conduct-status').textContent=['GOOD STANDING','WARNING','FINAL WARNING','TERMINATED'][Math.min(unfairLocks,MAX_UNFAIR_LOCKS)];
+  document.getElementById('conduct-message').textContent=unfairLocks===0?'Only lock off-task students. Each unfair lock costs 10 points.':unfairLocks===1?'Principal warning: '+studentName+' was working. −10 points.':unfairLocks===2?'Final warning: '+studentName+' was working. One more unfair lock and you are fired!':'The principal terminated your employment for repeated unfair locks.';
+  panel.classList.remove('conduct-pulse');if(studentName){void panel.offsetWidth;panel.classList.add('conduct-pulse');}
+}
+function recordUnfairLock(s){
+  unfairLocks++;
+  score=Math.max(0,score-UNFAIR_LOCK_PENALTY);updateScore(false);
+  updateTeacherConduct(s.name);
+  if(unfairLocks>=MAX_UNFAIR_LOCKS){renderTeacherView();finishRound(false,true);return;}
+  toast((unfairLocks===1?'PRINCIPAL WARNING: ':'FINAL WARNING: ')+s.name+' was on task. −10 points ('+unfairLocks+'/'+MAX_UNFAIR_LOCKS+').','bad');
+  playBeep(180,'sawtooth',.28);
+}
+let lockClock=null, playerLockUntil=0;
+function strikeDots(n){return Array.from({length:MAX_STRIKES},(_,i)=>'<span class="strike-dot'+(i<n?' used':'')+'"></span>').join(' ');}
+function updatePlayerStrikes(){document.getElementById('player-strike-dots').innerHTML=strikeDots(teacherCatches);document.getElementById('player-strike-count').textContent=teacherCatches+'/'+MAX_STRIKES;document.getElementById('lock-strike-dots').innerHTML=strikeDots(teacherCatches);document.getElementById('lock-strike-count').textContent=teacherCatches+'/'+MAX_STRIKES+' strikes';}
+function stopLockClock(){clearInterval(lockClock);lockClock=null;}
+function startLockClock(){stopLockClock();lockClock=setInterval(updateLocks,100);}
+function updateLocks(){
+  if(!running)return;
+  const now=Date.now();
+  if(mode==='teacher'){
+    let changed=false;
+    students.forEach(s=>{
+      if(!s.locked)return;
+      const remaining=Math.max(0,s.lockUntil-now);
+      if(remaining===0){s.locked=false;s.lockUntil=0;changed=true;
+        if(s.lockCount>=MAX_STRIKES){s.office=true;s.warned=false;teacherLockCooldownUntil=now+OFFICE_LOCK_COOLDOWN;toast(s.name+' was sent to the office! All locks paused for 30 seconds.','bad');}
+      }else{
+        const el=document.getElementById('lock-clock-'+s.id),bar=document.getElementById('lock-bar-'+s.id);
+        if(el)el.textContent=Math.ceil(remaining/1000)+'s';if(bar)bar.style.width=(remaining/LOCK_DURATION*100)+'%';
+      }
+    });
+    const cooldownChanged=updateTeacherCooldown(now);
+    if(changed||cooldownChanged)renderTeacherView();
+  }else if(studentLocked){
+    const remaining=Math.max(0,playerLockUntil-now);
+    document.getElementById('player-lock-countdown').textContent=Math.ceil(remaining/1000)+'s';
+    document.getElementById('player-lock-progress').style.width=(remaining/LOCK_DURATION*100)+'%';
+    if(remaining===0){
+      if(teacherCatches>=MAX_STRIKES){finishRound(true);return;}
+      unlockStudentScreen();toast('Screen unlocked. Stay out of trouble!','good');playBeep(660,'sine',.12);
+    }
+  }
+}
+
+function selectMenuRole(role) {
+  if (running || !["teacher", "student"].includes(role)) return;
+  menuRole = role;
+  document.getElementById("role-teacher").classList.toggle("selected", role === "teacher");
+  document.getElementById("role-student").classList.toggle("selected", role === "student");
+  playBeep(600, "sine", 0.06);
+}
+
+function selectMenuDiff(diff) {
+  if (running || !["chill","normal","chaos","nightmare"].includes(diff)) return;
+  activeDiff = diff;
+  ["chill", "normal", "chaos", "nightmare"].forEach(d => {
+    document.getElementById("diff-" + d).classList.toggle("selected", d === diff);
+  });
+  playBeep(650, "sine", 0.06);
+}
+
+function launchGameFromMenu() {
+  if (running) return;
+  document.getElementById("start-menu").style.display = "none";
+  document.getElementById("end-screen").style.display = "none";
+  roundId++;
+  resetRound();
+  score = 100; lastScore=100;
+  timeLeft = 120;
+  updateScore(false);
+  updateTimerDisplay();
+  initStudents();
+  initMemoryGame();
+
+  const labels = { chill: "😎 Chill Class", normal: "📚 Normal Period", chaos: "🔥 SUB TEACH CHAOS", nightmare: "💀 PRINCIPAL’S NIGHTMARE" };
+  document.getElementById("locked-diff-badge").innerText = labels[activeDiff];
+  const banner = document.getElementById("chaos-banner");
+  banner.classList.toggle("nightmare-banner", activeDiff === "nightmare");
+  banner.textContent = activeDiff === "nightmare" ? "💀 PRINCIPAL’S NIGHTMARE — MAXIMUM CHAOS • SUPER HARD 💀" : "🔥 SUB TEACH CHAOS ACTIVE — ALL 16 STUDENTS ARE GOING WILD! 🔥";
+  banner.style.display = ["chaos", "nightmare"].includes(activeDiff) ? "block" : "none";
+
+  applyMenuRole();
+  startSession();
+}
+
+function openMainMenu() {
+  clearInterval(gameLoop);
+  clearInterval(timerLoop);
+  running = false;
+  roundId++; stopLockClock(); teacherLockCooldownUntil=0;updateTeacherCooldown();stopMusic(); resetReaction(); unlockStudentScreen();
+  document.getElementById("end-screen").style.display = "none";
+  document.getElementById("start-menu").style.display = "flex";
+}
+
+function updateTimerDisplay() {
+  const mins = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+  const secs = String(timeLeft % 60).padStart(2, "0");
+  const pill = document.getElementById("timer-display");
+  pill.innerText = `⏱️ ${mins}:${secs}`;
+  pill.classList.toggle("low", timeLeft <= 20);
+  document.getElementById("round-progress").style.width = (timeLeft/120*100)+"%";
+  document.getElementById("round-progress").classList.toggle("low", timeLeft<=20);
+}
+
+function finishRound(sentToOffice=false,fired=false){
+  if(!running)return;
+  clearInterval(timerLoop);clearInterval(gameLoop);stopLockClock();
+  running=false;roundId++;stopMusic();resetReaction();unlockStudentScreen();
+  showRoundResults(!fired);
+  const end=document.getElementById('end-screen');end.classList.toggle('office-result',sentToOffice);end.classList.toggle('fired-result',fired);
+  document.getElementById('end-title').textContent=fired?'🚨 YOU ARE FIRED!':sentToOffice?'🚪 SENT TO THE OFFICE!':'🔔 CLASS BELL RANG!';
+  document.getElementById('end-final-score').textContent='Final Score: '+score;
+  document.getElementById('end-summary').textContent=fired?'The principal fired you after 3 unfair screen locks on students who were doing their work. Your round is over.':sentToOffice
+    ? 'You received 3 screen locks and were sent to the principal’s office. Your round is over!'
+    : mode==='teacher'?'You managed the class for the entire 2-minute period! '+students.filter(s=>s.office).length+' student(s) sent to the office.'
+    :'You survived the 2-minute period in Student Mode!';
+  if(fired){document.getElementById('end-award').textContent='EMPLOYMENT TERMINATED · 3/3 UNFAIR LOCKS';document.getElementById('end-extra-label').firstChild.textContent='UNFAIR LOCKS';document.getElementById('end-extra').textContent=unfairLocks+'/'+MAX_UNFAIR_LOCKS;playBeep(110,'sawtooth',.5);}else if(sentToOffice){document.getElementById('end-award').textContent='GAME OVER · 3/3 STRIKES';playBeep(160,'triangle',.4);}else playBeep(440,'triangle',.4);
+  end.style.display='flex';
+}
+function startClassTimer() {
+  clearInterval(timerLoop);
+  timerLoop=setInterval(()=>{
+    timeLeft=Math.max(0,timeLeft-1);updateTimerDisplay();
+    if(timeLeft===0){
+      clearInterval(timerLoop);
+      // The third lock always completes before the office result, even at the bell.
+      if(mode==='student'&&studentLocked&&teacherCatches>=MAX_STRIKES)return;
+      finishRound(false);
+    }
+  },1000);
+}
+
+function initStudents() {
+  students = studentNames.map((name, i) => ({
+    id: i, name: name, status: "good", screenType: "doc", url: goodTasks[i % goodTasks.length], label: "📝 Typing Assignment", locked: false, warned: false, lockCount: 0, lockUntil: 0, office: false
+  }));
+  renderTeacherView();
+}
+function getScreenVisual(s) {
+  let warnHtml = s.warned ? `<div class="warn-popup">⚠️ TEACHER MESSAGE:<br>"Get back on task now!"</div>` : "";
+  if(s.office)return `<div class="scr-office"><span class="office-icon">🚪</span><span>SENT TO THE OFFICE</span><small>3/3 strikes · Out of class</small></div>`;
+  if (s.locked) return `<div class="scr-locked"><div>🔒 LOCKED${s.lockCount>=MAX_STRIKES?' · FINAL STRIKE':''}</div><div class="lock-clock" id="lock-clock-${s.id}">${Math.ceil(Math.max(0,s.lockUntil-Date.now())/1000)}s</div><div class="lock-progress"><i id="lock-bar-${s.id}" style="width:${Math.max(0,s.lockUntil-Date.now())/LOCK_DURATION*100}%"></i></div><small>${s.lockCount>=MAX_STRIKES?'Office after countdown':'Auto unlock'}</small></div>`;
+  if (s.screenType === "doc") {
+    return warnHtml + `<div class="scr-doc"><div style="font-size:0.65rem; color:#2563eb; font-weight:bold;">📄 History_Essay.docx</div><div class="doc-line" style="width:85%;"></div><div class="doc-line" style="width:65%; animation-delay:0.3s;"></div><div class="doc-line" style="width:78%; animation-delay:0.6s;"></div></div>`;
+  }
+  if (s.screenType === "slope") return warnHtml + `<div class="scr-slope"><div class="slope-ball"></div><div class="slope-grid"></div></div>`;
+  if (s.screenType === "youtube") return warnHtml + `<div class="scr-yt"><div class="yt-play-icon">▶️😂</div><div class="yt-mini-bar"></div></div>`;
+  if (s.screenType === "chat") return warnHtml + `<div class="scr-chat"><div class="mini-bubble">yo look at the sub 😂</div><div class="mini-bubble right">shhh dont get locked!</div></div>`;
+  if (s.screenType === "football") return warnHtml + `<div class="scr-football"><div class="fb-ball">🏈💨</div></div>`;
+  if (s.screenType === "netflix") return warnHtml + `<div class="scr-netflix"><div class="nf-pop">🍿🎬</div><div style="font-size:0.7rem;">NETFLIX</div></div>`;
+  if (s.screenType === "ai") return warnHtml + `<div class="scr-ai"><div style="font-size:0.62rem; color:#5eead4; font-weight:bold;">🤖 Generating Essay...</div><div class="ai-bar" style="width:90%;"></div><div class="ai-bar" style="width:75%; animation-delay:0.2s;"></div></div>`;
+  if (s.screenType === "arcade") return warnHtml + `<div class="scr-arcade"><span class="arc-ship">🚀</span><span>👾</span></div>`;
+  if(s.screenType==='roadblox')return warnHtml+`<div class="game-preview preview-roadblox" role="img" aria-label="Roadblox obstacle course"><div class="preview-hud"><span>ROADBLOX</span><span>OBBY • STAGE 12</span></div><div class="rb-cloud"></div><div class="rb-track"></div><div class="rb-obstacle one"></div><div class="rb-obstacle two"></div><div class="rb-player"></div></div>`;
+  if(s.screenType==='bloxcraft')return warnHtml+`<div class="game-preview preview-bloxcraft" role="img" aria-label="Blox Craft 3D block building"><div class="preview-hud"><span>BLOX CRAFT 3D</span><span>BUILD MODE</span></div><div class="bc-land"></div><div class="bc-tree"></div><div class="bc-block a"></div><div class="bc-block b"></div><div class="bc-block c"></div><div class="bc-block d"></div><div class="bc-block e"></div><div class="bc-crosshair">+</div><div class="bc-tool">⛏️</div></div>`;
+  if(s.screenType==='of')return warnHtml+`<div class="game-preview preview-of" role="img" aria-label="OF neon obstacle arcade"><div class="preview-hud"><span>OF</span><span>NEON RUN • LVL 3</span></div><div class="of-floor"></div><div class="of-ring"></div><div class="of-ring second"></div><div class="of-runner"></div></div>`;
+  if(s.screenType==='luatools')return warnHtml+`<div class="game-preview preview-luatools" role="img" aria-label="luatools blue puzzle game"><div class="preview-hud"><span>luatools</span><span>PUZZLE • LVL 5</span></div><div class="lt-grid"></div><div class="lt-panel">PUZZLE LOG<i class="lt-line"></i><i class="lt-line"></i><i class="lt-line"></i></div><div class="lt-orb"></div><div class="lt-goal"></div></div>`;
+  if(s.screenType==='ph')return warnHtml+`<div class="game-preview preview-ph" role="img" aria-label="PH orange platform game"><div class="preview-hud"><span>PH</span><span>PLATFORM RUN</span></div><div class="ph-sun"></div><div class="ph-floor"></div><div class="ph-platform"></div><div class="ph-platform second"></div><div class="ph-player"></div><div class="ph-coin"></div></div>`;
+  if(s.screenType==='tungtungs')return warnHtml+`<div class="game-preview preview-tung" role="img" aria-label="Five Nights at Tung Tungs horror security camera"><div class="preview-hud"><span>FIVE NIGHTS AT TUNG TUNGS</span><span>2 AM</span></div><div class="tung-hall"></div><div class="tung-door"></div><div class="tung-floor"></div><div class="tung-light"></div><div class="tung-creature"></div><div class="tung-static"></div><div class="tung-rec">REC • CAM 02</div><div class="tung-power">POWER 64%</div></div>`;
+  if(s.screenType==='tiktok')return warnHtml+`<div class="game-preview preview-tiktok" role="img" aria-label="Simulated TikTok For You feed scrolling through short videos"><div class="tt-phone"><div class="tt-reels"><div class="tt-clip tt-dance"><span class="tt-emoji">🕺</span><span class="tt-caption">@dancecrew<br>Dance challenge</span></div><div class="tt-clip tt-cat"><span class="tt-emoji">🐱</span><span class="tt-caption">@funnycats<br>Wait for it 😂</span></div><div class="tt-clip tt-game"><span class="tt-emoji">🎮</span><span class="tt-caption">@gamingclips<br>Epic moment!</span></div><div class="tt-clip tt-dance"><span class="tt-emoji">🕺</span><span class="tt-caption">@dancecrew<br>Dance challenge</span></div></div><div class="tt-top">Following <b>For You</b></div><div class="tt-actions">♥<small>12K</small>●<small>342</small>↗</div><div class="tt-nav">⌂　＋　♬</div></div><div class="tt-brand">♪ TikTok</div><div class="tt-swipe">↑ SWIPING</div></div>`;
+  const extras={music:['🎧','Listening to beats'],feed:['📱','Scrolling memes'],paint:['🎨','Drawing art'],snake:['🐍','Neon Snake'],reaction:['⚡','Reaction Lab'],typing:['⌨️','Type Rush']};
+  if(extras[s.screenType]){const [emoji,label]=extras[s.screenType];return warnHtml+`<div class="screen-extra ${s.screenType}">${s.screenType==='music'?'<div class="mini-eq"><i></i><i></i><i></i><i></i><i></i></div>':`<span class="big">${emoji}</span>`}<span>${label}</span></div>`;}
+  return warnHtml + `<div class="scr-shop"><span class="shop-item">👟</span><span class="shop-item" style="animation-delay:0.4s;">🛒</span></div>`;
+}
+
+function startSession() {
+  if (running) return;
+  running = true;
+  startClassTimer();
+  startLockClock();
+  playBeep(520, "sine", 0.2);
+
+  const speedMap = { chill: 3000, normal: 2000, chaos: 1000, nightmare: 650 };
+  const chanceMap = { chill: 0.5, normal: 0.72, chaos: 0.95, nightmare: 1 };
+  const interval = speedMap[activeDiff];
+
+  gameLoop = setInterval(() => {
+    if (mode === "teacher") {
+      const burst = activeDiff === "nightmare" ? 5 : activeDiff === "chaos" ? 3 : 1;
+      for (let b = 0; b < burst; b++) {
+        const pool = activeDiff === "nightmare" ? students.filter(s=>!s.office&&!s.locked&&s.status==="good") : students;
+        if (!pool.length) break;
+        const target = pool[Math.floor(Math.random() * pool.length)];
+        if (!target.office && !target.locked && target.status === "good" && Math.random() < chanceMap[activeDiff]) {
+          const pick = badActivities[Math.floor(Math.random() * badActivities.length)];
+          target.status = "bad";
+          target.screenType = pick.type;
+          target.url = pick.url;
+          target.label = pick.label;
+          if(!["chaos","nightmare"].includes(activeDiff)) toast(target.name+" is off task: "+pick.label,"bad");
+          playBeep(activeDiff === "nightmare" ? 180 : activeDiff === "chaos" ? 320 : 250, "sawtooth", 0.18);
+        }
+      }
+      students.forEach(s => { if (!s.office && !s.locked && s.status === "bad") score = Math.max(0, score - (activeDiff === "nightmare" ? 3 : activeDiff === "chaos" ? 2 : 1)); });
+      updateScore(false);
+      renderTeacherView();
+    } else {
+      runStudentModeTick(activeDiff);
+    }
+  }, interval);
+}
+
+function updateScore(animate) {
+  const el = document.getElementById("score-display");
+  el.innerText = "Score: " + score;
+  if (animate && running && score>lastScore) {roundActions++;toast("+"+(score-lastScore)+" points","good");}
+  lastScore=score;
+  if (animate) {
+    el.classList.remove("score-pop");
+    void el.offsetWidth;
+    el.classList.add("score-pop");
+  }
+}
+
+function renderTeacherView() {
+  const grid = document.getElementById("teacher-view");
+  const office=students.filter(s=>s.office).length,bad=students.filter(s=>!s.office&&!s.locked&&s.status==='bad').length,locked=students.filter(s=>s.locked&&!s.office).length,good=students.length-bad-locked-office;
+  document.getElementById('count-good').textContent=good;document.getElementById('count-bad').textContent=bad;document.getElementById('count-locked').textContent=locked;document.getElementById('count-office').textContent=office;document.getElementById('count-focus').textContent=(students.length-office?Math.round((good+locked)/(students.length-office)*100):100)+'%';
+  const cooldown=lockCooldownActive();
+  students.forEach(s => {
+    let card=document.getElementById('student-card-'+s.id);const signature=[s.status,s.screenType,s.url,s.label,s.locked,s.warned,s.lockCount,s.office,s.lockUntil,cooldown].join('|');
+    if(card && card.dataset.signature===signature) return;
+    if(!card){card=document.createElement('div');card.id='student-card-'+s.id;grid.appendChild(card);}card.dataset.signature=signature;
+    card.className = "card" + (s.office ? " office" : s.locked ? " locked" : s.warned ? " warned" : s.status === "bad" ? " off-task" : "");
+    card.innerHTML = `
+      <div style="display:flex; justify-content:space-between; font-weight:bold; font-size:0.86rem;">
+        <span>💻 ${s.name}</span>
+        <span class="status-tag">${s.office ? "🚪 IN OFFICE" : s.locked ? "🔒 LOCKED" : s.warned ? "⚠️ WARNED" : s.status === "bad" ? "🚨 OFF-TASK" : "✅ WORKING"}</span>
+      </div>
+      <div class="strike-row">${strikeDots(s.lockCount)}<span class="strike-label">${s.lockCount}/${MAX_STRIKES} strikes</span></div>
+      <div class="monitor">
+        <div class="monitor-bar">
+          <span class="dot" style="background:#ef4444;"></span>
+          <span class="dot" style="background:#f59e0b;"></span>
+          <span class="dot" style="background:#22c55e;"></span>
+          <span style="margin-left:4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${s.office ? "office://principal" : s.locked ? "locked://linewize" : s.url}</span>
+        </div>
+        <div class="monitor-body">${getScreenVisual(s)}</div>
+        <div class="monitor-label">${s.office ? "Removed for this round" : s.locked ? "10-second screen lock" : s.label}</div>
+      </div>
+      <div class="card-btns">
+        <button class="msg-btn" onclick="warnStudent(${s.id})" ${s.locked||s.office?'disabled':''}>💬 Warn</button>
+        <button class="warn" onclick="forceBack(${s.id})" ${s.locked||s.office?'disabled':''}>↩️ Force</button>
+        <button class="danger${cooldown&&!s.locked&&!s.office?' cooldown-disabled':''}" onclick="toggleLock(${s.id})" ${s.locked||s.office||cooldown?'disabled':''} ${cooldown?'title="Wait for the classroom lock cooldown to finish"':''}>${s.office?'🚪 Office':s.locked?'🔒 Wait':cooldown?'⏳ Cooldown':'🔒 Lock'}</button>
+      </div>
+    `;
+  });
+}
+
+function warnStudent(id) {
+  const s = students[id];
+  if (!running || mode!=="teacher" || !s || s.office || s.locked || s.warned) return;
+  const currentRound=roundId;
+  s.warned = true;
+  playBeep(780, "triangle", 0.14);
+  renderTeacherView();
+
+  setTimeout(() => {
+    if(!running || currentRound!==roundId || s.office || s.locked) return;
+    s.warned = false;
+    if (s.status === "bad" && Math.random() < 0.78) {
+      s.status = "good";
+      s.screenType = "doc";
+      s.url = goodTasks[id % goodTasks.length];
+      s.label = "📝 Back on Task!";
+      score += 7;
+      playBeep(880, "sine", 0.15);
+      updateScore(true);
+    }
+    renderTeacherView();
+  }, 1100);
+}
+
+function forceBack(id) {
+  if(!running || mode!=="teacher") return;
+  const s = students[id];
+  if(!s || s.office || s.locked)return;
+  if (s.status === "bad") {
+    s.status = "good";
+    s.screenType = "doc";
+    s.url = goodTasks[id % goodTasks.length];
+    s.label = "📝 Typing Assignment";
+    score += 5;
+    playBeep(660, "sine", 0.15);
+    updateScore(true);
+    renderTeacherView();
+  }
+}
+
+function lockStudent(s,notify=true){
+  if(!running||mode!=='teacher'||!s)return false;
+  // Process any just-expired locks before accepting a new one.
+  if(students.some(student=>student.locked&&student.lockUntil<=Date.now()))updateLocks();
+  if(lockCooldownActive()||s.office||s.locked)return false;
+  const unfair=s.status==='good';s.lockWasFair=!unfair;
+  s.warned=false;s.locked=true;s.lockCount++;s.lockUntil=Date.now()+LOCK_DURATION;
+  if(!unfair){score+=3;updateScore(true);}
+  s.status='good';s.screenType='doc';s.url=goodTasks[s.id%goodTasks.length];s.label='📝 Typing Assignment';
+  if(unfair)recordUnfairLock(s);
+  else if(notify)toast(s.name+' locked: '+s.lockCount+'/'+MAX_STRIKES+' strikes',s.lockCount>=MAX_STRIKES?'bad':'');
+  return true;
+}
+function toggleLock(id){
+  if(lockStudent(students[id])&&running){if(students[id].lockWasFair)playBeep(400,'square',.15);renderTeacherView();}
+}
+function lockAllStudents(){
+  if(!running||mode!=='teacher'||lockCooldownActive())return;
+  let count=0;for(const s of students){if(!running)break;if(lockStudent(s,false))count++;}
+  if(count&&running){playBeep(300,'square',.3);toast(count+' students locked for 10 seconds.');renderTeacherView();}
+}
+let activeApp = "chat";
+let activeTab = "general";
+let activeMiniGame = "star";
+let panelHidden = false;
+let teacherWatching = false;
+let studentLocked = false;
+let miniGameScore = 0;
+let pongHits = 0, paddleX = 160, ballX = 200, ballY = 100, ballDX = 3, ballDY = -3;
+let memFlipped = [];
+
+const chatHistory = {
+  general: [
+    { sender: "Mia", text: "yo is anyone actually writing this essay lol" },
+    { sender: "Leonardo", text: "nah i typed 2 sentences and opened youtube" }
+  ],
+  gaming: [
+    { sender: "Ethan", text: "try Neon Pong or Emoji Match in the Games tab!" },
+    { sender: "Matthew", text: "just hit ESC fast when the teacher looks!" }
+  ],
+  answers: [
+    { sender: "Chloe", text: "what year did the industrial revolution start?" },
+    { sender: "Zoe", text: "1760! write about steam engines too" }
+  ]
+};
+
+const aiReplies = {
+  general: ["bro fr this class is taking forever 😭", "watch out the sub is walking around", "shhh press ESC if the teacher checks screens", "bro the teacher just sent a warning popup on my screen!!"],
+  gaming: ["bro i just hit 20 points on Star Clicker!!", "Neon Pong gets fast ngl", "press ESC fast if the red alert pops up"],
+  answers: ["just mention factories and trains, easy A", "copy my notes before Linewize locks the tab", "wait is this due before the 2 min bell rings?"]
+};
+
+function applyMenuRole() {
+  if (running) return;
+  mode = menuRole;
+  document.getElementById("teacher-view").style.display = mode === "teacher" ? "grid" : "none";
+  document.getElementById("teacher-dashboard").style.display = mode === "teacher" ? "flex" : "none";
+  document.getElementById("teacher-conduct").style.display = mode === "teacher" ? "flex" : "none";
+  document.getElementById("lock-class-btn").style.display=mode==="teacher"?"inline-block":"none";
+  document.getElementById("student-view").style.display = mode === "student" ? "flex" : "none";
+  document.getElementById("player-strikes").style.display=mode==="student"?"inline-flex":"none";
+  document.getElementById("role-locked-badge").innerText = mode === "teacher" ? "🔒 Teacher Mode" : "🔒 Student Mode";
+  if (mode === "student") renderChat();
+}
+
+function switchApp(app) {
+  if(!["chat","games","youtube","music","feed","paint"].includes(app)) return;
+  if(app!=="music") stopMusic();
+  if(app!=="games") resetReaction();
+  activeApp = app;
+  const apps = ["chat", "games", "youtube", "music", "feed", "paint"];
+  document.querySelectorAll(".app-btn").forEach((el, i) => el.classList.toggle("active", apps[i] === app));
+  document.querySelectorAll(".app-section").forEach(el => el.classList.remove("active"));
+  document.getElementById("app-" + app).classList.add("active");
+  playBeep(600, "sine", 0.06);
+}
+
+function switchMiniGame(mg) {
+  if(!["star","pong","memory","snake","reaction","typing"].includes(mg)) return;
+  if(mg!=="reaction") resetReaction();
+  activeMiniGame = mg;
+  const list = ["star", "pong", "memory","snake","reaction","typing"];
+  document.querySelectorAll(".gtab").forEach((el, i) => el.classList.toggle("active", list[i] === mg));
+  document.querySelectorAll(".game-box").forEach(el => el.classList.remove("active"));
+  document.getElementById("mg-" + mg).classList.add("active");
+}
+
+function switchTab(tab) {
+  activeTab = tab;
+  document.querySelectorAll(".tab").forEach((el, idx) => el.classList.toggle("active", ["general", "gaming", "answers"][idx] === tab));
+  renderChat();
+}
+
+function renderChat() {
+  const box = document.getElementById("chat-messages");
+  box.innerHTML = "";
+  chatHistory[activeTab].forEach(m => {
+    const div = document.createElement("div");
+    div.className = "msg" + (m.me ? " me" : "");
+    const sender=document.createElement("div");sender.className="sender";sender.textContent=m.sender;const content=document.createElement("div");content.textContent=m.text;div.append(sender,content);
+    box.appendChild(div);
+  });
+  box.scrollTop = box.scrollHeight;
+}
+
+function sendPlayerChat() {
+  const input = document.getElementById("chat-input");
+  const text = input.value.trim();
+  if (!text || !studentActive("chat")) return;
+  const currentRound=roundId, chatTab=activeTab;
+  chatHistory[activeTab].push({ sender: "You", text: text, me: true });
+  input.value = "";
+  playBeep(700, "sine", 0.08);
+  renderChat();
+  setTimeout(() => {
+    if(!running || currentRound!==roundId) return;
+    const responder = studentNames[Math.floor(Math.random() * studentNames.length)];
+    const pool = aiReplies[chatTab];
+    chatHistory[chatTab].push({ sender: responder, text: pool[Math.floor(Math.random() * pool.length)] });
+    playBeep(550, "sine", 0.08);
+    if (mode === "student" && activeApp === "chat") renderChat();
+  }, 800);
+}
+
+function hitGameTarget() {
+  if (!studentActive("games","star")) return;
+  miniGameScore++; score += 2; updateScore(true);
+  document.getElementById("minigame-score").innerText = "Stars: " + miniGameScore;
+  playBeep(820, "triangle", 0.08);
+  const arena = document.getElementById("game-arena");
+  const target = document.getElementById("game-target");
+  target.style.left = Math.max(10, Math.floor(Math.random() * (arena.clientWidth - 50))) + "px";
+  target.style.top = Math.max(10, Math.floor(Math.random() * (arena.clientHeight - 50))) + "px";
+}
+
+const pongCanvas = document.getElementById("pong-canvas");
+const pCtx = pongCanvas.getContext("2d");
+pongCanvas.addEventListener("mousemove", (e) => {
+  const rect = pongCanvas.getBoundingClientRect();
+  paddleX = Math.max(0, Math.min(320, (e.clientX - rect.left)*400/rect.width - 40));
+});
+setInterval(() => {
+  if (!studentActive("games","pong")) return;
+  pCtx.clearRect(0, 0, 400, 210);
+  pCtx.fillStyle = "#38bdf8";
+  pCtx.fillRect(paddleX, 192, 80, 10);
+  pCtx.fillStyle = "#facc15";
+  pCtx.beginPath(); pCtx.arc(ballX, ballY, 8, 0, Math.PI * 2); pCtx.fill();
+  ballX += ballDX; ballY += ballDY;
+  if (ballX < 8 || ballX > 392) ballDX = -ballDX;
+  if (ballY < 8) ballDY = -ballDY;
+  if (ballDY>0 && ballY > 184 && ballY < 203 && ballX > paddleX && ballX < paddleX + 80) {
+    ballDY = -Math.abs(ballDY); pongHits++; score += 3; updateScore(true);
+    document.getElementById("pong-score").innerText = "Hits: " + pongHits;
+    playBeep(740, "sine", 0.06);
+  } else if (ballY > 210) { ballX = 200; ballY = 80; ballDY = -3; }
+}, 25);
+
+function initMemoryGame() {
+  const icons = ["🚀","🚀","🍕","🍕","🎮","🎮","🐶","🐶","⚡","⚡","🏀","🏀"].sort(() => Math.random() - 0.5);
+  const grid = document.getElementById("mem-grid");
+  grid.innerHTML = ""; memFlipped = [];
+  icons.forEach(icon => {
+    const card = document.createElement("div");
+    card.className = "mem-card"; card.dataset.icon = icon; card.innerText = "?";
+    card.onclick = () => {
+      if (!studentActive("games","memory") || card.classList.contains("matched") || memFlipped.includes(card) || memFlipped.length >= 2) return;
+      card.innerText = icon; memFlipped.push(card);
+      if (memFlipped.length === 2) {
+        if (memFlipped[0].dataset.icon === memFlipped[1].dataset.icon) {
+          memFlipped.forEach(c => c.classList.add("matched")); memFlipped = [];
+          score += 6; updateScore(true); playBeep(860, "sine", 0.1);
+        } else {
+          const pair=memFlipped.slice();const currentRound=roundId;setTimeout(() => { if(currentRound!==roundId || memFlipped[0]!==pair[0])return;pair.forEach(c => c.innerText = "?"); memFlipped = []; }, 600);
+        }
+      }
+    };
+    grid.appendChild(card);
+  });
+}
+
+function playYtVideo(emoji, title, channel) {
+  if(!studentActive("youtube"))return;
+  document.getElementById("yt-emoji").innerText = emoji;
+  document.getElementById("yt-now-playing").innerText = title;
+  document.getElementById("yt-channel").innerText = channel;
+  score += 3; updateScore(true); playBeep(640, "sine", 0.1);
+}
+
+function toggleDistractionPanel() {
+  if(!running || mode!=="student" || studentLocked)return;
+  panelHidden = !panelHidden;
+  document.getElementById("distraction-panel").classList.toggle("hidden-panel", panelHidden);
+  if(panelHidden){stopMusic();resetReaction();}
+  playBeep(panelHidden ? 380 : 580, "sine", 0.08);
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && mode === "student") toggleDistractionPanel();
+});
+
+function runStudentModeTick(diff) {
+  if(studentLocked)return;
+  if (Math.random() < 0.5) {
+    const tabs = ["general", "gaming", "answers"];
+    const t = tabs[Math.floor(Math.random() * tabs.length)];
+    const who = studentNames[Math.floor(Math.random() * studentNames.length)];
+    const line = aiReplies[t][Math.floor(Math.random() * aiReplies[t].length)];
+    chatHistory[t].push({ sender: who, text: line });
+    if (t === activeTab && activeApp === "chat" && !panelHidden) renderChat();
+  }
+  if (activeApp === "youtube" && !panelHidden && !studentLocked) { score += 1; updateScore(false); }
+
+  const watchChance = diff === "nightmare" ? 0.85 : diff === "chill" ? 0.25 : diff === "normal" ? 0.4 : 0.65;
+  const reactTime = diff === "nightmare" ? 800 : diff === "chill" ? 2600 : diff === "normal" ? 2000 : 1300;
+  if (!teacherWatching && Math.random() < watchChance) {
+    const currentRound=roundId;
+    teacherWatching = true;
+    document.getElementById("teacher-alert").style.display = "block";
+    document.getElementById("stealth-status").innerText = "🚨 TEACHER IS WATCHING YOUR SCREEN!";
+    document.getElementById("stealth-status").style.color = "#dc2626";
+    playBeep(220, "sawtooth", 0.3);
+    setTimeout(() => {
+      if(!running || currentRound!==roundId)return;
+      if (teacherWatching && !panelHidden && mode === "student") {
+        studentLocked = true;teacherCatches++;playerLockUntil=Date.now()+LOCK_DURATION;stopMusic();resetReaction();updatePlayerStrikes();
+        document.getElementById('student-view').inert=true;
+        document.getElementById('player-lock-card').classList.toggle('final-lock',teacherCatches>=MAX_STRIKES);
+        document.getElementById('lock-next').textContent=teacherCatches>=MAX_STRIKES?'Third strike! You will be sent to the office when the countdown ends.':'Your screen will unlock automatically.';
+        document.getElementById('player-lock-countdown').textContent='10s';document.getElementById('player-lock-progress').style.width='100%';
+        const reasons = { chat: "Caught in group chat!", games: "Caught playing arcade games!", youtube: "Caught watching videos!", music:"Caught listening to music!",feed:"Caught scrolling the feed!",paint:"Caught drawing doodles!" };
+        document.getElementById("caught-reason").innerText = reasons[activeApp];
+        document.getElementById("locked-overlay").style.display = "flex";
+        score = Math.max(0, score - 15); updateScore(false);toast("Caught! −15 points","bad"); playBeep(150, "square", 0.5);
+      } else if (mode === "student") { score += 10; updateScore(true); }
+      teacherWatching = false;
+      document.getElementById("teacher-alert").style.display = "none";
+      document.getElementById("stealth-status").innerText = "✅ Teacher is looking away";
+      document.getElementById("stealth-status").style.color = "#16a34a";
+    }, reactTime);
+  }
+}
+
+function unlockStudentScreen() {
+  if(running&&studentLocked&&(Date.now()<playerLockUntil||teacherCatches>=MAX_STRIKES))return;
+  studentLocked = false;playerLockUntil=0;
+  document.getElementById('student-view').inert=false;
+  document.getElementById("locked-overlay").style.display = "none";
+}
+
+// Arcade Edition: all activities are local simulations.
+const $=id=>document.getElementById(id);
+function studentActive(app,game){return running&&mode==='student'&&!panelHidden&&!studentLocked&&(!app||activeApp===app)&&(!game||activeMiniGame===game);}
+function toast(message,kind=''){const area=$('toast-area');const el=document.createElement('div');el.className='game-toast '+kind;el.textContent=message;area.appendChild(el);while(area.children.length>3)area.firstChild.remove();setTimeout(()=>el.remove(),2200);}
+function toggleSound(){soundEnabled=!soundEnabled;$('sound-btn').textContent=soundEnabled?'🔊':'🔇';if(!soundEnabled)stopMusic();else playBeep(740,'sine',.08);}
+function awardPoints(n){score+=n;updateScore(true);playBeep(760,'sine',.08);}
+function showRoundResults(saveBest=true){let old=0;const key='linewize-arcade-best-'+mode+'-'+activeDiff;try{old=Number(localStorage.getItem(key))||0;if(saveBest)localStorage.setItem(key,Math.max(old,score));}catch(e){}$('end-best').textContent=saveBest?Math.max(old,score):old;$('end-extra-label').firstChild.textContent=mode==='student'?'TIMES CAUGHT':'SCORING ACTIONS';$('end-extra').textContent=mode==='student'?teacherCatches:roundActions;$('end-award').textContent=score>old?'🏆 NEW PERSONAL BEST':score>=100?'⭐ CLASSROOM CHAMPION':'⚡ ROUND COMPLETE';}
+const essay=$('essay-box');essay.addEventListener('input',()=>{$('essay-words').textContent=(essay.value.trim()?essay.value.trim().split(/\s+/).length:0)+' words';});
+// Neon Snake
+const snakeCanvas=$('snake-canvas'),snakeCtx=snakeCanvas.getContext('2d');const cols=20,rows=12,cell=18;
+let snake=[],dir={x:1,y:0},nextDir=dir,food={x:12,y:6},snakePlaying=false,snakeFood=0;
+function drawSnake(){snakeCtx.fillStyle='#071523';snakeCtx.fillRect(0,0,360,216);snakeCtx.strokeStyle='#14304a';snakeCtx.lineWidth=.5;for(let x=0;x<360;x+=cell){snakeCtx.beginPath();snakeCtx.moveTo(x,0);snakeCtx.lineTo(x,216);snakeCtx.stroke();}for(let y=0;y<216;y+=cell){snakeCtx.beginPath();snakeCtx.moveTo(0,y);snakeCtx.lineTo(360,y);snakeCtx.stroke();}snakeCtx.shadowBlur=14;snakeCtx.shadowColor='#ff758f';snakeCtx.fillStyle='#ff758f';snakeCtx.beginPath();snakeCtx.arc(food.x*cell+9,food.y*cell+9,5,0,Math.PI*2);snakeCtx.fill();snake.forEach((p,i)=>{snakeCtx.shadowColor='#41f0b5';snakeCtx.shadowBlur=i===0?12:3;snakeCtx.fillStyle=i===0?'#b0ffe5':'#3dd2a1';snakeCtx.beginPath();snakeCtx.roundRect(p.x*cell+2,p.y*cell+2,14,14,4);snakeCtx.fill();});snakeCtx.shadowBlur=0;}
+function resetSnake(){snake=[{x:7,y:6},{x:6,y:6},{x:5,y:6}];dir={x:1,y:0};nextDir=dir;food={x:12,y:6};snakeFood=0;snakePlaying=false;$('snake-score').textContent='Food: 0';$('snake-note').textContent='Use arrow keys or WASD';drawSnake();}
+function startSnake(){if(!studentActive('games','snake'))return;resetSnake();snakePlaying=true;$('snake-note').textContent='Go! Eat the glowing food.';}
+function snakeTurn(x,y){if(x===-dir.x&&y===-dir.y)return;nextDir={x,y};}
+document.addEventListener('keydown',e=>{if(!studentActive('games','snake')||!snakePlaying||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;const keys={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]};const v=keys[e.key.toLowerCase()];if(v){e.preventDefault();snakeTurn(...v);}});
+setInterval(()=>{if(!snakePlaying||!studentActive('games','snake'))return;dir=nextDir;const h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};const eat=h.x===food.x&&h.y===food.y;if(h.x<0||h.x>=cols||h.y<0||h.y>=rows||snake.slice(0,eat?snake.length:-1).some(p=>p.x===h.x&&p.y===h.y)){snakePlaying=false;$('snake-note').textContent='Game over — restart to try again!';playBeep(180,'triangle',.2);return;}snake.unshift(h);if(eat){snakeFood++;$('snake-score').textContent='Food: '+snakeFood;awardPoints(4);const free=[];for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)if(!snake.some(p=>p.x===x&&p.y===y))free.push({x,y});if(!free.length){snakePlaying=false;$('snake-note').textContent='You win!';return;}food=free[Math.floor(Math.random()*free.length)];}else snake.pop();drawSnake();},135);
+// Reaction timer
+let reactState='idle',reactTimer=null,reactStart=0,reactBest=Infinity;
+function resetReaction(){clearTimeout(reactTimer);reactState='idle';$('reaction-pad').className='reaction-pad';$('reaction-pad').textContent='Click to begin';}
+function reactionClick(){if(!studentActive('games','reaction'))return;const pad=$('reaction-pad');if(reactState==='idle'){reactState='wait';pad.className='reaction-pad wait';pad.textContent='Wait for green…';$('reaction-result').textContent='Do not click yet.';reactTimer=setTimeout(()=>{if(!studentActive('games','reaction')||reactState!=='wait'){resetReaction();return;}reactState='go';pad.className='reaction-pad go';pad.textContent='CLICK NOW!';reactStart=performance.now();},900+Math.random()*2000);}else if(reactState==='wait'){resetReaction();$('reaction-result').textContent='Too soon! Try again.';}else{const ms=Math.round(performance.now()-reactStart);reactBest=Math.min(reactBest,ms);$('reaction-best').textContent='Best: '+reactBest+' ms';$('reaction-result').textContent=ms+' ms — '+(ms<250?'Lightning fast!':'Nice reaction!');awardPoints(ms<300?8:4);resetReaction();}}
+// Typing practice
+const phrases=['the arcade never sleeps','neon lights in the city','one more game before the bell','pixel power and quick reflexes','space ships fly through the galaxy','practice makes perfect','the classroom is a simulation','the quick brown fox jumps'];let typingPhrase='',typingCleared=0;
+function nextTyping(){const choices=phrases.filter(x=>x!==typingPhrase);typingPhrase=choices[Math.floor(Math.random()*choices.length)];$('typing-entry').value='';renderTyping();}
+function renderTyping(){const text=$('typing-entry').value,box=$('typing-text');box.replaceChildren();[...typingPhrase].forEach((char,i)=>{const span=document.createElement('span');span.textContent=char;if(i<text.length)span.className=text[i]===char?'correct':'wrong';box.append(span);});}
+$('typing-entry').addEventListener('input',()=>{if(!studentActive('games','typing'))return;renderTyping();if($('typing-entry').value===typingPhrase){typingCleared++;$('typing-count').textContent='Cleared: '+typingCleared;awardPoints(8);nextTyping();}});
+// Three original synthesizer loops, no external media.
+const tracks=[{name:'Neon Night',notes:[48,55,60,63,58,55,51,55],beat:260,type:'sine'},{name:'Pixel Drive',notes:[60,67,72,67,62,69,74,69],beat:165,type:'triangle'},{name:'After Class',notes:[53,60,65,69,62,57,65,60],beat:340,type:'sine'}];let trackIndex=0,musicTimer=null,musicStep=0;
+function stopMusic(){clearInterval(musicTimer);musicTimer=null;$('music-art').classList.remove('playing');$('music-play').textContent='▶ Play';}
+function musicTone(){if(!studentActive('music')||!soundEnabled){stopMusic();return;}const track=tracks[trackIndex],note=track.notes[musicStep%track.notes.length];musicStep++;playBeep(440*Math.pow(2,(note-69)/12),track.type,.21);if(musicStep%2===1)playBeep(440*Math.pow(2,(note-81)/12),'sine',.25);}
+function toggleMusic(){if(!studentActive('music'))return;if(musicTimer!==null){stopMusic();return;}if(!soundEnabled){toast('Turn on sound to play music.');return;}musicStep=0;musicTimer=setInterval(musicTone,tracks[trackIndex].beat);$('music-art').classList.add('playing');$('music-play').textContent='⏸ Pause';musicTone();}
+function chooseTrack(i){if(!studentActive('music'))return;const playing=musicTimer!==null;stopMusic();trackIndex=i;$('music-title').textContent=tracks[i].name;document.querySelectorAll('.track').forEach((e,j)=>e.classList.toggle('active',i===j));if(playing)toggleMusic();}
+// Simulated social feed
+const posts=[['Mia','🐱💻','When the computer updates right before the assignment is due.'],['Leonardo','🏀🔥','That one friend who thinks every paper toss is a championship shot.'],['Zoe','📚😴','Me trying to remember what page we are on.'],['Ethan','🎮🏆','New high score in Neon Snake!'],['Lily','🍕✨','Lunch period is the real main event.'],['Adrian','🧠⚡','Reaction Lab: can you beat 250 ms?'],['Ava','🐶🎧','Official study playlist supervisor.'],['Caleb','🚀🌙','My brain in math class.'],['Sophia','🎨🌈','Rate my imaginary masterpiece.'],['Mason','⏰😵','How is there still another minute left?']];let feedIndex=0;
+function appendFeed(){const post=posts[feedIndex++%posts.length];const div=document.createElement('article');div.className='feed-post';const name=document.createElement('div');name.className='poster';name.textContent=post[0]+' · Campus Feed';const art=document.createElement('div');art.className='feed-art';art.textContent=post[1];const caption=document.createElement('p');caption.textContent=post[2];const row=document.createElement('div');row.className='app-toolbar';const like=document.createElement('button');let count=3+Math.floor(Math.random()*20),rewarded=false;like.textContent='♡ '+count+' likes';like.onclick=()=>{if(!studentActive('feed'))return;const yes=like.classList.toggle('liked');count+=yes?1:-1;like.textContent=(yes?'♥ ':'♡ ')+count+' likes';if(yes&&!rewarded){rewarded=true;awardPoints(2);}};const react=document.createElement('button');react.textContent='😂 React';react.onclick=()=>{if(!studentActive('feed')||react.disabled)return;react.disabled=true;react.textContent='😂 Reacted';awardPoints(1);};row.append(like,react);div.append(name,art,caption,row);$('feed-posts').append(div);while($('feed-posts').children.length>12)$('feed-posts').firstChild.remove();}
+function moreFeed(){if(!studentActive('feed'))return;appendFeed();appendFeed();}
+// Drawing canvas with undo
+const paint=$('paint-canvas'),paintCtx=paint.getContext('2d');let paintHistory=[],drawing=false,paintStrokes=0,strokeMoved=false;
+function paintLabel(){$('paint-note').textContent=paintStrokes+' strokes · draw with your mouse';}
+function resetPaint(){paintCtx.clearRect(0,0,paint.width,paint.height);paintHistory=[];paintStrokes=0;drawing=false;paintLabel();}
+function snapshot(){paintHistory.push({pixels:paintCtx.getImageData(0,0,paint.width,paint.height),count:paintStrokes});if(paintHistory.length>20)paintHistory.shift();}
+function paintPoint(e){const r=paint.getBoundingClientRect();return [(e.clientX-r.left)*paint.width/r.width,(e.clientY-r.top)*paint.height/r.height];}
+paint.addEventListener('pointerdown',e=>{if(!studentActive('paint'))return;drawing=true;strokeMoved=false;paint.setPointerCapture(e.pointerId);snapshot();paintCtx.strokeStyle=$('paint-color').value;paintCtx.fillStyle=paintCtx.strokeStyle;paintCtx.lineWidth=Number($('paint-size').value);paintCtx.lineCap='round';paintCtx.lineJoin='round';const [x,y]=paintPoint(e);paintCtx.beginPath();paintCtx.arc(x,y,paintCtx.lineWidth/2,0,Math.PI*2);paintCtx.fill();paintCtx.beginPath();paintCtx.moveTo(x,y);});
+paint.addEventListener('pointermove',e=>{if(!drawing||!studentActive('paint'))return;strokeMoved=true;paintCtx.lineTo(...paintPoint(e));paintCtx.stroke();});
+function finishStroke(){if(!drawing)return;drawing=false;if(studentActive('paint')){paintStrokes++;paintLabel();if(strokeMoved&&paintStrokes%3===0)awardPoints(3);}}
+paint.addEventListener('pointerup',finishStroke);paint.addEventListener('pointercancel',finishStroke);paint.addEventListener('lostpointercapture',finishStroke);
+function paintUndo(){if(!studentActive('paint')||!paintHistory.length)return;const prev=paintHistory.pop();paintCtx.putImageData(prev.pixels,0,0);paintStrokes=prev.count;paintLabel();}
+function clearPaint(){if(!studentActive('paint'))return;snapshot();paintCtx.clearRect(0,0,paint.width,paint.height);paintStrokes=0;paintLabel();}
+// Round lifecycle: no late alerts, sounds, or score changes after leaving.
+const initialChats=JSON.parse(JSON.stringify(chatHistory));
+function resetRound(){teacherLockCooldownUntil=0;updateTeacherCooldown();unfairLocks=0;updateTeacherConduct();roundActions=0;teacherCatches=0;playerLockUntil=0;updatePlayerStrikes();document.getElementById('student-view').inert=false;stopMusic();resetReaction();reactBest=Infinity;$('reaction-best').textContent='Best: —';$('reaction-result').textContent='Test your reflexes!';panelHidden=false;teacherWatching=false;studentLocked=false;$('locked-overlay').style.display='none';$('distraction-panel').classList.remove('hidden-panel');$('teacher-alert').style.display='none';$('stealth-status').textContent='✅ Teacher is looking away';$('stealth-status').style.color='#16a34a';$('toast-area').replaceChildren();miniGameScore=0;pongHits=0;paddleX=160;ballX=200;ballY=100;ballDX=3;ballDY=-3;$('minigame-score').textContent='Stars: 0';$('pong-score').textContent='Hits: 0';resetSnake();typingCleared=0;$('typing-count').textContent='Cleared: 0';nextTyping();resetPaint();feedIndex=0;$('feed-posts').replaceChildren();appendFeed();appendFeed();appendFeed();Object.keys(chatHistory).forEach(k=>chatHistory[k]=JSON.parse(JSON.stringify(initialChats[k])));activeTab='general';switchTab('general');switchApp('chat');switchMiniGame('star');essay.value='';$('essay-words').textContent='0 words';$('chat-input').value='';trackIndex=0;$('music-title').textContent=tracks[0].name;document.querySelectorAll('.track').forEach((e,j)=>e.classList.toggle('active',j===0));}
+resetSnake();nextTyping();resetPaint();appendFeed();appendFeed();appendFeed();
+
+initStudents();
+initMemoryGame();
+</script>
+<footer class="simulator-footer">
+  <span>SUPPORTED FOR WINDOWS ONLY</span>
+  <span class="creator">MADE BY RS MEME MAN</span>
+</footer>
+</body>
+</html>
