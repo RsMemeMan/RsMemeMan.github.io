@@ -291,6 +291,7 @@ button{background:linear-gradient(145deg,#2369e9,#3749c8);border:1px solid #ffff
 .preview-flappy{background:linear-gradient(#67d6f4 0%,#c2f0ed 82%,#c4df83 82%);}.flappy-cloud{position:absolute;width:34%;height:12%;left:12%;top:23%;background:#ffffffbb;border-radius:30px;box-shadow:100px 13px 0 #ffffff99}.flappy-ground{position:absolute;bottom:0;height:12%;width:100%;background:repeating-linear-gradient(125deg,#a3d75b 0 10px,#80bd46 10px 20px);border-top:3px solid #507e25}.flappy-pipes{position:absolute;left:100%;top:0;width:19%;height:88%;animation:flappyTravel 3s linear infinite}.flappy-pipes.second{animation-delay:-1.5s}.flappy-pipes i{display:block;position:absolute;width:100%;background:linear-gradient(90deg,#337d24,#8bdb53 30%,#56ae30 75%,#2e7924);border:2px solid #24551e}.flappy-pipes i:first-child{top:0;height:30%}.flappy-pipes i:last-child{bottom:0;height:29%}.flappy-pipes i:first-child:after,.flappy-pipes i:last-child:before{content:'';position:absolute;left:-4px;right:-4px;height:7px;background:#78ce43;border:2px solid #24551e}.flappy-pipes i:first-child:after{bottom:-2px}.flappy-pipes i:last-child:before{top:-2px}.flappy-bird{position:absolute;left:29%;top:42%;width:20px;height:16px;border:2px solid #754c10;border-radius:50%;background:#facc15;z-index:3;animation:flappyBob .65s ease-in-out infinite alternate;box-shadow:inset 0 -4px #f59e0b}.flappy-bird:before{content:'';position:absolute;right:1px;top:1px;width:7px;height:7px;background:radial-gradient(circle at 70% 45%,#111 0 2px,#fff 2.2px);border-radius:50%}.flappy-bird:after{content:'';position:absolute;right:-7px;top:7px;width:8px;height:5px;background:#fb923c;border:1px solid #754c10;border-radius:2px}.flappy-score{position:absolute;left:48%;top:25%;font-size:17px;color:white;font-weight:900;text-shadow:1px 1px 2px #000;z-index:4}@keyframes flappyTravel{to{left:-25%}}@keyframes flappyBob{from{transform:translateY(-9px) rotate(-14deg)}to{transform:translateY(9px) rotate(15deg)}}
 .preview-baldi{background:linear-gradient(#d7d0be 0 18%,#e5dfd4 18% 70%,#99958b 70%)}.baldi-hall{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#a8a7a1 0 1px,transparent 1px 20px),repeating-linear-gradient(0deg,#aaa9a3 0 1px,transparent 1px 14px);clip-path:polygon(0 0,35% 35%,35% 65%,0 100%,100% 100%,65% 65%,65% 35%,100% 0);opacity:.9}.baldi-back{position:absolute;left:35%;top:31%;width:30%;height:38%;background:#8d9c75;border:2px solid #756f56}.baldi-door{position:absolute;top:22%;left:7%;height:57%;width:17%;background:#1752a0;border:2px solid #103a67;transform:skewY(14deg);box-shadow:3px 0 #f5e5b9}.baldi-door:after{content:'';position:absolute;right:2px;top:55%;width:4px;height:4px;background:#f2ce60;border-radius:50%}.baldi-floor{position:absolute;bottom:0;left:0;right:0;height:38%;background:repeating-conic-gradient(#b7b2a8 0 25%,#86847d 0 50%) 50% / 28px 16px;clip-path:polygon(35% 0,65% 0,100% 100%,0 100%)}.baldi-character{position:absolute;z-index:3;left:48%;top:28%;width:18px;height:58%;animation:baldiApproach 2.8s ease-in-out infinite alternate;transform-origin:bottom center}.baldi-head{position:absolute;top:0;left:2px;width:15px;height:20px;border-radius:46%;background:#f4be8d;border:1px solid #975a42}.baldi-head:before{content:'• •';position:absolute;top:4px;left:2px;color:#191919;font-size:8px;white-space:nowrap}.baldi-head:after{content:'';position:absolute;left:4px;bottom:3px;width:7px;height:4px;border-bottom:1px solid #882f21;border-radius:50%}.baldi-body{position:absolute;left:1px;top:18px;width:17px;height:23px;border-radius:3px;background:#52a33f;box-shadow:0 14px 0 -3px #254e9b}.baldi-ruler{position:absolute;left:15px;top:20px;width:5px;height:25px;background:repeating-linear-gradient(#dba955 0 3px,#71451f 3px 4px);transform:rotate(-24deg);transform-origin:top;animation:baldiRuler .65s steps(2,end) infinite alternate}.baldi-notebooks{position:absolute;bottom:4px;left:5px;z-index:5;color:#fff;font-weight:900;font-size:8px;background:#162435c9;padding:2px 4px;border-radius:3px}@keyframes baldiApproach{from{transform:scale(.65) translateX(-11px)}to{transform:scale(1.1) translateX(8px)}}@keyframes baldiRuler{to{transform:rotate(25deg)}}
 @media(prefers-reduced-motion:reduce){.flappy-pipes,.flappy-bird,.baldi-character,.baldi-ruler{animation:none}.flappy-pipes{left:60%}.flappy-pipes.second{display:none}}
+.duration-grid{margin-bottom:18px}.duration-grid .choice-btn small{font-size:.73rem;font-weight:500;color:#b7c6e0}.duration-grid .quick-sel.selected{background:linear-gradient(130deg,#754b12,#b45309);border-color:#fbbf24;color:#fff;box-shadow:0 0 18px #f59e0b33}.duration-grid .quick-sel.selected small{color:#fef3c7}#round-length-badge{font-size:.75rem;white-space:nowrap}#start-menu .menu-card{max-width:660px}#start-menu .menu-sub{margin-bottom:14px}#start-menu .menu-diff-grid{margin-bottom:14px}
 </style>
 </head>
 <body>
@@ -298,7 +299,7 @@ button{background:linear-gradient(145deg,#2369e9,#3749c8);border:1px solid #ffff
   <div class="menu-card">
     <div class="menu-kicker">CLASSROOM SURVIVAL • FULL EDITION</div>
     <div class="menu-logo">🛡️ LineWize Simulator <span class="beta-tag">FULL EDITION</span></div>
-    <div class="menu-sub">Survive a 2-minute class period! Your role and difficulty are locked once the period starts. Return to Menu to change them. Every screen lock lasts 10 seconds; three locks send a student to the office. Teachers are fired after 3 unfair locks or 5 neglect strikes. Respond to each off-task student within 30 seconds. Each office referral disables all screen locks for 30 seconds. Student text is monitored: swearing means an immediate office referral; typing PH or Bonnie Blue means lifetime expulsion.</div>
+    <div class="menu-sub">Survive a 50-second Quick Mode or a full 2-minute class period! Your role, difficulty and round length are locked once the period starts. Return to Menu to change them. Every screen lock lasts 10 seconds; three locks send a student to the office. Teachers are fired after 3 unfair locks or 5 neglect strikes. Respond to each off-task student within 30 seconds. Each office referral disables all screen locks for 30 seconds. Student text is monitored: swearing means an immediate office referral; typing PH or Bonnie Blue means lifetime expulsion.</div>
     
     <div class="menu-section-label">1. Choose Your Role</div>
     <div class="menu-grid">
@@ -314,7 +315,12 @@ button{background:linear-gradient(145deg,#2369e9,#3749c8);border:1px solid #ffff
       <div class="choice-btn nightmare-sel" id="diff-nightmare" onclick="selectMenuDiff('nightmare')">💀 PRINCIPAL’S NIGHTMARE<br><small>SUPER HARD</small></div>
     </div>
 
-    <button class="play-big-btn" onclick="launchGameFromMenu()">▶ Start 2:00 Class Period</button>
+    <div class="menu-section-label">3. Choose Round Length</div>
+    <div class="menu-grid duration-grid" role="group" aria-label="Round length">
+      <button type="button" class="choice-btn selected" id="duration-standard" aria-pressed="true" onclick="selectMenuDuration('standard')">🕒 Standard Mode<br><small>2 minutes</small></button>
+      <button type="button" class="choice-btn quick-sel" id="duration-quick" aria-pressed="false" onclick="selectMenuDuration('quick')">⚡ Quick Mode<br><small>50 seconds</small></button>
+    </div>
+    <button class="play-big-btn" id="start-round-btn" onclick="launchGameFromMenu()">▶ Start 2:00 Class Period</button>
     <div class="menu-bottom">16 simulated classmates · 6 playable mini-games · Offline arcade</div>
   </div>
 </div>
@@ -336,6 +342,7 @@ button{background:linear-gradient(145deg,#2369e9,#3749c8);border:1px solid #ffff
     <span class="timer-pill" id="timer-display">⏱️ 02:00</span>
     <span id="score-display">Score: 100</span>
     <span class="diff-badge" id="locked-diff-badge">📚 Normal Period</span>
+    <span class="diff-badge" id="round-length-badge" title="Return to the main menu to change round length">🕒 Standard · 2:00</span>
     <span class="student-strikes" id="player-strikes" style="display:none;"><span>STRIKES</span><span id="player-strike-dots"></span><span id="player-strike-count">0/3</span></span>
   </div>
   <div class="controls">
@@ -540,7 +547,9 @@ function nextTeacherActivity() {
 }
 let students = [];
 let score = 100;
-let timeLeft = 120;
+const ROUND_LENGTHS = {standard:120, quick:50};
+let menuDuration = "standard", roundDuration = ROUND_LENGTHS.standard;
+let timeLeft = roundDuration;
 let running = false;
 let gameLoop = null;
 let timerLoop = null;
@@ -676,6 +685,18 @@ function selectMenuDiff(diff) {
   playBeep(650, "sine", 0.06);
 }
 
+function selectMenuDuration(duration) {
+  if (running || !Object.hasOwn(ROUND_LENGTHS,duration)) return;
+  menuDuration = duration;
+  for (const choice of Object.keys(ROUND_LENGTHS)) {
+    const button=document.getElementById('duration-'+choice);
+    button.classList.toggle('selected',choice===duration);
+    button.setAttribute('aria-pressed',String(choice===duration));
+  }
+  document.getElementById('start-round-btn').textContent=duration==='quick'?'⚡ Start 0:50 Quick Mode':'▶ Start 2:00 Class Period';
+  playBeep(720,'sine',.06);
+}
+
 function launchGameFromMenu() {
   if (running) return;
   document.getElementById("start-menu").style.display = "none";
@@ -683,7 +704,9 @@ function launchGameFromMenu() {
   roundId++;
   resetRound();
   score = 100; lastScore=100;
-  timeLeft = 120;
+  roundDuration = ROUND_LENGTHS[menuDuration];
+  timeLeft = roundDuration;
+  document.getElementById('round-length-badge').textContent=menuDuration==='quick'?'⚡ Quick · 0:50':'🕒 Standard · 2:00';
   updateScore(false);
   updateTimerDisplay();
   initStudents();
@@ -715,7 +738,7 @@ function updateTimerDisplay() {
   const pill = document.getElementById("timer-display");
   pill.innerText = `⏱️ ${mins}:${secs}`;
   pill.classList.toggle("low", timeLeft <= 20);
-  document.getElementById("round-progress").style.width = (timeLeft/120*100)+"%";
+  document.getElementById("round-progress").style.width = (timeLeft/roundDuration*100)+"%";
   document.getElementById("round-progress").classList.toggle("low", timeLeft<=20);
 }
 
@@ -731,8 +754,8 @@ function finishRound(sentToOffice=false,fired=false,violation=""){
   document.getElementById('end-final-score').textContent='Final Score: '+score;
   document.getElementById('end-summary').textContent=fired?(firedForNeglect?'The principal fired you after 5 classroom neglect strikes for leaving students off-task without intervening for 30 seconds. Your round is over.':'The principal fired you after 3 unfair screen locks on students who were doing their work. Your round is over.'):sentToOffice
     ? 'You received 3 screen locks and were sent to the principal’s office. Your round is over!'
-    : mode==='teacher'?'You managed the class for the entire 2-minute period! '+students.filter(s=>s.office).length+' student(s) sent to the office.'
-    :'You survived the 2-minute period in Student Mode!';
+    : mode==='teacher'?'You managed the class for the entire '+(roundDuration===50?'50-second Quick Mode':'2-minute period')+'! '+students.filter(s=>s.office).length+' student(s) sent to the office.'
+    :'You survived the '+(roundDuration===50?'50-second Quick Mode':'2-minute period')+' in Student Mode!';
   if(fired){document.getElementById('end-award').textContent=firedForNeglect?'EMPLOYMENT TERMINATED · 5/5 NEGLECT STRIKES':'EMPLOYMENT TERMINATED · 3/3 UNFAIR LOCKS';document.getElementById('end-extra-label').firstChild.textContent=firedForNeglect?'NEGLECT STRIKES':'UNFAIR LOCKS';document.getElementById('end-extra').textContent=firedForNeglect?neglectStrikes+'/'+MAX_NEGLECT_STRIKES:unfairLocks+'/'+MAX_UNFAIR_LOCKS;playBeep(110,'sawtooth',.5);}else if(sentToOffice){document.getElementById('end-award').textContent='GAME OVER · 3/3 STRIKES';playBeep(160,'triangle',.4);}else playBeep(440,'triangle',.4);
   if(violation&&!fired){
     document.getElementById('end-title').textContent=banned?'🚫 BANNED FROM SCHOOL FOR LIFE!':'🚪 SENT TO THE OFFICE!';
@@ -1188,7 +1211,7 @@ function studentActive(app,game){return running&&mode==='student'&&!panelHidden&
 function toast(message,kind=''){const area=$('toast-area');const el=document.createElement('div');el.className='game-toast '+kind;el.textContent=message;area.appendChild(el);while(area.children.length>3)area.firstChild.remove();setTimeout(()=>el.remove(),2200);}
 function toggleSound(){soundEnabled=!soundEnabled;$('sound-btn').textContent=soundEnabled?'🔊':'🔇';if(!soundEnabled)stopMusic();else playBeep(740,'sine',.08);}
 function awardPoints(n){score+=n;updateScore(true);playBeep(760,'sine',.08);}
-function showRoundResults(saveBest=true){let old=0;const key='linewize-arcade-best-'+mode+'-'+activeDiff;try{old=Number(localStorage.getItem(key))||0;if(saveBest)localStorage.setItem(key,Math.max(old,score));}catch(e){}$('end-best').textContent=saveBest?Math.max(old,score):old;$('end-extra-label').firstChild.textContent=mode==='student'?'TIMES CAUGHT':'SCORING ACTIONS';$('end-extra').textContent=mode==='student'?teacherCatches:roundActions;$('end-award').textContent=score>old?'🏆 NEW PERSONAL BEST':score>=100?'⭐ CLASSROOM CHAMPION':'⚡ ROUND COMPLETE';}
+function showRoundResults(saveBest=true){let old=0;const key='linewize-arcade-best-'+mode+'-'+activeDiff+(roundDuration===50?'-quick':'');try{old=Number(localStorage.getItem(key))||0;if(saveBest)localStorage.setItem(key,Math.max(old,score));}catch(e){}$('end-best').textContent=saveBest?Math.max(old,score):old;$('end-extra-label').firstChild.textContent=mode==='student'?'TIMES CAUGHT':'SCORING ACTIONS';$('end-extra').textContent=mode==='student'?teacherCatches:roundActions;$('end-award').textContent=score>old?'🏆 NEW PERSONAL BEST':score>=100?'⭐ CLASSROOM CHAMPION':'⚡ ROUND COMPLETE';}
 const essay=$('essay-box');essay.addEventListener('input',()=>{$('essay-words').textContent=(essay.value.trim()?essay.value.trim().split(/\s+/).length:0)+' words';});
 // Neon Snake
 const snakeCanvas=$('snake-canvas'),snakeCtx=snakeCanvas.getContext('2d');const cols=20,rows=12,cell=18;
