@@ -378,13 +378,21 @@ body:has(#rotate-warning:not([hidden])) .radar-tile::before,body:has(#rotate-war
 @media(max-height:450px){#update-log{max-height:90vh;max-height:90dvh}.log-head{padding:8px 12px}.log-body{padding:10px 12px}.menu-tools button{min-height:34px}}
 @media(prefers-reduced-motion:reduce){body.mobile-ui .radar-tile,body.mobile-ui .radar-tile::before,body.mobile-ui .radar-tile::after,body.mobile-ui #radar-next,body.mobile-ui .radar-buttons button,body.mobile-ui #radar-preview.open .radar-preview-card,body.mobile-ui #quiz-host.radar-quiz-open,body.mobile-ui #student-view .app-section.active,body.mobile-ui #start-menu .menu-card,body.mobile-ui #end-screen .menu-card,#update-log[open]{animation:none!important;transition:none!important;}}
 </style>
+<style>
+.hacked-update-tag{color:#86efac!important;letter-spacing:.18em!important;text-shadow:0 0 14px #22c55e55;}
+#hack-alert[hidden]{display:none!important}#hack-alert{position:fixed;inset:0 0 var(--footer-height,34px);z-index:350;background:#030b14e8;display:flex;align-items:center;justify-content:center;padding:12px max(12px,env(safe-area-inset-right)) 12px max(12px,env(safe-area-inset-left));overflow:auto;}
+.hack-card{width:min(520px,100%);max-height:100%;overflow:auto;background:linear-gradient(145deg,#14271f,#101927);border:1px solid #4ade80;border-radius:16px;box-shadow:0 0 40px #22c55e24;padding:20px;text-align:center;animation:hack-enter .22s ease-out;}
+.hack-kicker{font-size:11px;font-weight:900;color:#86efac;letter-spacing:.15em}.hack-card h2{margin:5px 0;font-size:clamp(18px,4vw,29px);color:#fca5a5;}.hack-card p{font-size:13px;margin:5px 0 12px;color:#cbd5e1}.hack-display{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;background:#081311;border:1px solid #305744;border-radius:10px;padding:12px;text-align:left}.hack-terminal{font:12px/1.55 monospace;color:#86efac}.hack-terminal span{display:block}.hack-clock{font-size:clamp(28px,6vw,44px);font-weight:900;color:#fbbf24;font-variant-numeric:tabular-nums}.hack-track{height:9px;background:#243244;border-radius:999px;overflow:hidden;margin:7px 0 11px}.hack-track i{height:100%;display:block;background:#ef4444;border-radius:inherit;transition:width .1s linear}.hack-track.defense i{background:#4ade80;transition:width .08s ease-out}.hack-label{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#cbd5e1;}.hack-button{width:100%;min-height:56px;background:#b91c1c;border:1px solid #fca5a5;font-size:19px;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;}.hack-button:hover{background:#dc2626;transform:none}.hack-button:active{transform:scale(.98)}.hack-card .hack-note{margin:7px 0 0;color:#94a3b8;font-size:11px}.hack-mini{width:100%;height:100%;background:#071a14;color:#86efac;padding:7px;display:flex;flex-direction:column;justify-content:center;gap:5px;font-size:9px;font-family:monospace}.hack-mini i{height:5px;background:linear-gradient(90deg,#22c55e,#86efac);animation:hack-scan 1s infinite alternate}.hacked-result .menu-card{border-color:#f87171;box-shadow:0 0 45px #ef444433}.hacked-result #end-title{color:#fca5a5}.hacked-result #end-award{color:#fca5a5}.hack-terminal .hack-blink{animation:hack-blink .8s infinite step-end}@keyframes hack-blink{50%{opacity:.4}}@keyframes hack-scan{from{width:20%}to{width:90%}}@keyframes hack-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-height:450px){.hack-card{padding:10px 14px}.hack-card h2{margin:3px 0}.hack-card p{margin:3px 0 6px;font-size:11px}.hack-display{padding:6px 9px;gap:8px}.hack-terminal{font-size:10px}.hack-clock{font-size:29px}.hack-track{height:6px;margin:4px 0 6px}.hack-button{min-height:44px;font-size:16px}.hack-card .hack-note{margin:5px 0 0;font-size:10px}}
+@media(prefers-reduced-motion:reduce){.hack-card,.hack-mini i,.hack-terminal .hack-blink{animation:none!important}.hack-track i{transition:none}}
+</style>
 </head>
 <body>
 <section id="device-menu" aria-label="Choose your device"><div class="menu-card"><div class="menu-kicker">LINEWIZE SIMULATOR · FULL EDITION</div><div class="menu-logo">Choose your device</div><p class="menu-sub">Pick how you want to play. All three game modes are available on both devices.</p><div class="device-choices"><button type="button" id="device-pc" class="device-choice" onclick="chooseDevice('pc')"><span class="device-icon">🖥️</span><strong>PC</strong><small>Keyboard &amp; mouse</small></button><button type="button" id="device-mobile" class="device-choice" onclick="chooseDevice('mobile')"><span class="device-icon">📱</span><strong>Mobile</strong><small>iPhone, iPad &amp; Android</small></button></div><p id="device-recommendation" class="device-note"></p></div></section>
 <button type="button" id="mobile-hide" onclick="mobileQuickHide()">🙈 Quick Hide</button>
 <div id="start-menu">
   <div class="menu-card">
-    <div class="menu-kicker">CLASSROOM SURVIVAL • FULL EDITION</div>
+    <div class="menu-kicker hacked-update-tag">⚡ LINEWIZE HACKED UPDATE</div>
     <div class="menu-logo">🛡️ LineWize Simulator <span class="beta-tag">FULL EDITION</span></div>
     <div class="menu-sub">Survive a 50-second Quick Mode or a full 2-minute class period! Your role, difficulty and round length are locked once the period starts. Return to Menu to change them. Every screen lock lasts 10 seconds; three locks send a student to the office. Teachers are fired after 3 unfair locks or 5 neglect strikes. Respond to each off-task student within 30 seconds. Each office referral disables all screen locks for 30 seconds. Student text is monitored: swearing means an immediate office referral; typing PH or Bonnie Blue means lifetime expulsion.</div>
     
@@ -750,6 +758,7 @@ function stopLockClock(){clearInterval(lockClock);lockClock=null;}
 function startLockClock(){stopLockClock();lockClock=setInterval(updateLocks,100);}
 function updateLocks(){
   if(!running||rotationPaused())return;
+  if(hackChallenge){renderHackChallenge();if(!running)return;}
   const now=gameNow();
   if(mode==='teacher'){
     let changed=false;
@@ -833,11 +842,13 @@ function launchGameFromMenu() {
 
   applyMenuRole();
   if(quizMode)startQuizSession();else startSession();
+  scheduleHackedEvents();
   document.body.classList.toggle("student-round",mode==="student"&&running);
   $("main").scrollTop=0;syncMobileHide();
 }
 
 function openMainMenu() {
+  closeHackChallenge();
   document.body.classList.remove("student-round");
   closeQuizInspector();
   clearInterval(gameLoop);
@@ -860,9 +871,11 @@ function updateTimerDisplay() {
 
 function finishRound(sentToOffice=false,fired=false,violation=""){
   if(!running)return;
+  closeHackChallenge();
+  const hackedLoss=violation==='matthew-hack'||violation==='system32';
   document.body.classList.remove("student-round");
   closeQuizInspector();
-  if(quizMode&&!fired)settleQuizQuestion();
+  if(quizMode&&!fired&&!hackedLoss)settleQuizQuestion();
   clearInterval(timerLoop);clearInterval(gameLoop);stopLockClock();
   running=false;roundId++;stopMusic();resetReaction();unlockStudentScreen();
   const firedForNeglect=fired&&violation==='neglect';
@@ -876,7 +889,7 @@ function finishRound(sentToOffice=false,fired=false,violation=""){
     : mode==='teacher'?'You managed the class for the entire '+(roundDuration===50?'50-second Quick Mode':'2-minute period')+'! '+students.filter(s=>s.office).length+' student(s) sent to the office.'
     :'You survived the '+(roundDuration===50?'50-second Quick Mode':'2-minute period')+' in Student Mode!';
   if(fired){document.getElementById('end-award').textContent=firedForNeglect?'EMPLOYMENT TERMINATED · 5/5 NEGLECT STRIKES':'EMPLOYMENT TERMINATED · 3/3 UNFAIR LOCKS';document.getElementById('end-extra-label').firstChild.textContent=firedForNeglect?'NEGLECT STRIKES':'UNFAIR LOCKS';document.getElementById('end-extra').textContent=firedForNeglect?neglectStrikes+'/'+MAX_NEGLECT_STRIKES:unfairLocks+'/'+MAX_UNFAIR_LOCKS;playBeep(110,'sawtooth',.5);}else if(sentToOffice){document.getElementById('end-award').textContent='GAME OVER · 3/3 STRIKES';playBeep(160,'triangle',.4);}else playBeep(440,'triangle',.4);
-  if(violation&&!fired){
+  if(violation&&!fired&&!hackedLoss){
     document.getElementById('end-title').textContent=banned?'🚫 BANNED FROM SCHOOL FOR LIFE!':'🚪 SENT TO THE OFFICE!';
     document.getElementById('end-summary').textContent=banned?'The school detected '+(violation==='ph'?'PH':'Bonnie Blue')+' in your typed text. The principal has permanently expelled your character. Your round is over.':'The school detected inappropriate language in your typed text. You were immediately sent to the principal’s office, regardless of your strike count.';
     document.getElementById('end-award').textContent=banned?'GAME OVER · LIFETIME EXPULSION':'GAME OVER · LANGUAGE VIOLATION';
@@ -885,8 +898,17 @@ function finishRound(sentToOffice=false,fired=false,violation=""){
     playBeep(banned?85:160,'sawtooth',.45);
   }
   renderQuizPodium(quizMode&&!fired&&!sentToOffice&&!violation);
-  if(quizMode&&!fired){document.getElementById('end-title').textContent='🏆 QUIZ COMPLETE!';document.getElementById('end-summary').textContent=quizQuestions.length+' quiz questions · '+quizConfirmed+' confirmed cheating penalties · '+students.filter(s=>s.quizKicked).length+' kicked from the quiz.';document.getElementById('end-extra-label').firstChild.textContent='CHEAT PENALTIES';document.getElementById('end-extra').textContent=quizConfirmed;}
+  if(quizMode&&!fired&&!violation){document.getElementById('end-title').textContent='🏆 QUIZ COMPLETE!';document.getElementById('end-summary').textContent=quizQuestions.length+' quiz questions · '+quizConfirmed+' confirmed cheating penalties · '+students.filter(s=>s.quizKicked).length+' kicked from the quiz.';document.getElementById('end-extra-label').firstChild.textContent='CHEAT PENALTIES';document.getElementById('end-extra').textContent=quizConfirmed;}
   if(quizMode&&fired&&!firedForNeglect){document.getElementById('end-summary').textContent='The principal fired you after 3 unfair punishments on innocent students.';document.getElementById('end-award').textContent='EMPLOYMENT TERMINATED · 3/3 UNFAIR PUNISHMENTS';document.getElementById('end-extra-label').firstChild.textContent='UNFAIR PUNISHMENTS';}
+  end.classList.toggle('hacked-result',hackedLoss);
+  if(hackedLoss){
+    document.getElementById('end-title').textContent=violation==='system32'?'💀 SYSTEM32 DELETED!':'⚠️ LINEWIZE HACKED!';
+    document.getElementById('end-summary').textContent=violation==='system32'?'Rare event: Matthew deleted System32 on your virtual teacher PC. Your round is over. This is a fictional game event; your actual device is safe.':'Matthew completed the fictional Linux installation before you could stop him. Classroom monitoring failed. Your round is over.';
+    document.getElementById('end-award').textContent=violation==='system32'?'GAME OVER · 1 IN 20 EVENT':'GAME OVER · SECURITY BREACH';
+    document.getElementById('end-extra-label').firstChild.textContent='SYSTEM STATUS';
+    document.getElementById('end-extra').textContent='OFFLINE';
+    playBeep(100,'triangle',.4);
+  }
   end.style.display='flex';
 }
 function startClassTimer() {
@@ -914,7 +936,8 @@ function initStudents() {
 }
 function getScreenVisual(s) {
   let warnHtml = s.warned ? `<div class="warn-popup">⚠️ TEACHER MESSAGE:<br>"Get back on task now!"</div>` : "";
-  if(s.office)return `<div class="scr-office"><span class="office-icon">🚪</span><span>SENT TO THE OFFICE</span><small>3/3 strikes · Out of class</small></div>`;
+  if(s.office)return `<div class="scr-office"><span class="office-icon">🚪</span><span>SENT TO THE OFFICE</span><small>${s.hackReferral?'Security incident · Immediate referral':'3/3 strikes · Out of class'}</small></div>`;
+  if(s.screenType==='matthew-hack')return `<div class="hack-mini"><b>🐧 Linux installation</b><span>Fictional security incident</span><i></i><small>LOCK RESISTANCE ACTIVE</small></div>`;
   if (s.locked) return `<div class="scr-locked"><div>🔒 LOCKED${s.lockCount>=MAX_STRIKES?' · FINAL STRIKE':''}</div><div class="lock-clock" id="lock-clock-${s.id}">${Math.ceil(Math.max(0,s.lockUntil-gameNow())/1000)}s</div><div class="lock-progress"><i id="lock-bar-${s.id}" style="width:${Math.max(0,s.lockUntil-gameNow())/LOCK_DURATION*100}%"></i></div><small>${s.lockCount>=MAX_STRIKES?'Office after countdown':'Auto unlock'}</small></div>`;
   if(quizMode && s.quizKicked)return `<div class="quiz-mini"><b>⛔ REMOVED FROM QUIZ</b><small>Player kicked by host</small></div>`;
   if(quizMode && (s.status==="good" || s.quizHidden))return warnHtml+quizNormalVisual(s);
@@ -1005,7 +1028,7 @@ function renderTeacherView() {
   document.getElementById('count-good').textContent=good;document.getElementById('count-bad').textContent=bad;document.getElementById('count-locked').textContent=locked;document.getElementById('count-office').textContent=office;document.getElementById('count-focus').textContent=(students.length-office?Math.round((good+locked)/(students.length-office)*100):100)+'%';
   const cooldown=lockCooldownActive();
   students.forEach(s => {
-    let card=document.getElementById('student-card-'+s.id);const signature=[s.status,s.screenType,s.url,s.label,s.locked,s.warned,s.lockCount,s.office,s.lockUntil,cooldown,quizMode,s.quizPoints,s.quizAnswered,s.quizCorrect,s.quizFast,s.quizHidden,s.quizKicked,s.quizPenalized,quizMode?quizIndex:0].join('|');
+    let card=document.getElementById('student-card-'+s.id);const signature=[s.status,s.screenType,s.url,s.label,s.locked,s.warned,s.lockCount,s.office,s.lockUntil,s.hackReferral,cooldown,quizMode,s.quizPoints,s.quizAnswered,s.quizCorrect,s.quizFast,s.quizHidden,s.quizKicked,s.quizPenalized,quizMode?quizIndex:0].join('|');
     if(card && card.dataset.signature===signature) return;
     if(!card){card=document.createElement('div');card.id='student-card-'+s.id;grid.appendChild(card);}card.dataset.signature=signature;
     card.className = "card" + (quizMode&&s.quizKicked?" quiz-kicked":"") + (s.office ? " office" : s.locked ? " locked" : s.warned ? " warned" : s.status === "bad" ? " off-task" : "");
@@ -1040,7 +1063,7 @@ function renderTeacherView() {
 
 function warnStudent(id) {
   const s = students[id];
-  if (!running || mode!=="teacher" || !s || s.office || s.locked || s.warned || (quizMode&&s.quizKicked)) return;
+  if (!running || mode!=="teacher" || !s || s.office || s.locked || s.warned || (quizMode&&s.quizKicked) || hackChallenge?.student===s) return;
   updateNeglect();if(!running)return;
   if(s.status==='bad')s.neglectDeadline=gameNow()+NEGLECT_LIMIT;
   const currentRound=roundId;
@@ -1049,7 +1072,7 @@ function warnStudent(id) {
   renderTeacherView();
 
   roundGameTimeout(() => {
-    if(!running || currentRound!==roundId || s.office || s.locked) return;
+    if(!running || currentRound!==roundId || s.office || s.locked || hackChallenge?.student===s) return;
     s.warned = false;
     if (s.status === "bad" && Math.random() < 0.78) {
       s.status = "good";
@@ -1069,7 +1092,7 @@ function warnStudent(id) {
 function forceBack(id) {
   if(!running || mode!=="teacher") return;
   const s = students[id];
-  if(!s || s.office || s.locked||(quizMode&&s.quizKicked))return;
+  if(!s || s.office || s.locked||(quizMode&&s.quizKicked)||hackChallenge?.student===s)return;
   updateNeglect();if(!running)return;
   if (s.status === "bad") {
     s.status = "good";
@@ -1086,7 +1109,7 @@ function forceBack(id) {
 }
 
 function lockStudent(s,notify=true){
-  if(!running||mode!=='teacher'||!s)return false;
+  if(!running||mode!=='teacher'||!s||hackChallenge||rotationPaused())return false;
   // Process any just-expired locks before accepting a new one.
   if(students.some(student=>student.locked&&student.lockUntil<=gameNow()))updateLocks();
   if(!running||lockCooldownActive()||s.office||s.locked||(quizMode&&s.quizKicked))return false;
@@ -1101,10 +1124,11 @@ function lockStudent(s,notify=true){
   return true;
 }
 function toggleLock(id){
+  if(hackChallenge){if(hackChallenge.student.id===id)pressHackLock();return;}
   if(lockStudent(students[id])&&running){if(students[id].lockWasFair)playBeep(400,'square',.15);renderTeacherView();}
 }
 function lockAllStudents(){
-  if(!running||mode!=='teacher'||lockCooldownActive())return;
+  if(!running||mode!=='teacher'||lockCooldownActive()||hackChallenge)return;
   let count=0;for(const s of students){if(!running)break;if(lockStudent(s,false))count++;}
   if(count&&running){playBeep(300,'square',.3);toast(count+' students locked for 10 seconds.');renderTeacherView();}
 }
@@ -1472,7 +1496,7 @@ function renderQuizHost(){if(!quizMode||!quizQuestions.length)return;const q=qui
 function startQuizSession(){if(running)return;running=true;quizQuestions=shuffleActivities(quizBank).slice(0,roundDuration===50?4:10);quizConfirmed=0;quizFeatured=[quizCheats[0],quizCheats[1],...shuffleActivities(quizCheats.slice(2))];quizNextIncident=gameNow()+600;updateTeacherConduct();quizStartQuestion(0);startClassTimer();startLockClock();gameLoop=setInterval(quizTick,250);playBeep(660,'sine',.18);}
 function closeQuizInspector(){quizInspected=null;$('quiz-inspector').classList.remove('open');}
 function inspectQuizStudent(id){const s=students[id];if(!running||!quizMode||!s||!quizEligible(s))return;quizInspected=id;$('inspect-name').textContent=s.name+' · Screen inspection';if(s.quizEvidence&&Math.random()<.45){s.quizHidden=true;s.quizHideAt=0;renderTeacherView();}$('inspect-preview').innerHTML=getScreenVisual(s);$('inspect-evidence').textContent=s.quizEvidence?'CONFIRMED EVIDENCE: '+s.quizEvidence+(s.quizHidden?' The student closed the suspicious tab, but the activity log retained evidence.':''):s.status==='bad'?'OFF-TASK: '+s.label+'. No quiz cheating evidence was found. Use normal classroom controls.':s.quizFast?'SUSPICIOUS SPEED ONLY: A fast answer is not proof of cheating. No unauthorized activity found.':'CLEAR: No evidence of cheating or off-task activity.';$('inspect-warn').onclick=()=>{warnStudent(id);closeQuizInspector();};$('inspect-deduct').onclick=()=>{quizPunish(id,'deduct');closeQuizInspector();};$('inspect-kick').onclick=()=>{quizPunish(id,'kick');closeQuizInspector();};$('inspect-deduct').disabled=s.quizPenalized;$('quiz-inspector').classList.add('open');}
-function quizPunish(id,action){const s=students[id];if(!running||!quizMode||!s||!quizEligible(s)||!['deduct','kick'].includes(action)||(action==='deduct'&&s.quizPenalized))return;updateNeglect();if(!running)return;if(!s.quizEvidence){recordUnfairLock(s);if(running)toast('No confirmed quiz cheating: unfair punishment.','bad');return;}quizConfirmed++;score+=action==='kick'?12:8;updateScore(true);if(action==='kick'){s.quizKicked=true;s.status='good';s.neglectDeadline=0;s.warned=false;clearQuizIncident(s);toast(s.name+' was kicked for confirmed cheating.','good');}else{s.quizPoints=Math.max(0,s.quizPoints-500);s.status='good';s.neglectDeadline=0;s.warned=false;clearQuizIncident(s);s.quizPenalized=true;toast(s.name+' lost 500 quiz points.','good');}renderQuizHost();renderTeacherView();}
+function quizPunish(id,action){const s=students[id];if(hackChallenge?.student===s)return;if(!running||!quizMode||!s||!quizEligible(s)||!['deduct','kick'].includes(action)||(action==='deduct'&&s.quizPenalized))return;updateNeglect();if(!running)return;if(!s.quizEvidence){recordUnfairLock(s);if(running)toast('No confirmed quiz cheating: unfair punishment.','bad');return;}quizConfirmed++;score+=action==='kick'?12:8;updateScore(true);if(action==='kick'){s.quizKicked=true;s.status='good';s.neglectDeadline=0;s.warned=false;clearQuizIncident(s);toast(s.name+' was kicked for confirmed cheating.','good');}else{s.quizPoints=Math.max(0,s.quizPoints-500);s.status='good';s.neglectDeadline=0;s.warned=false;clearQuizIncident(s);s.quizPenalized=true;toast(s.name+' lost 500 quiz points.','good');}renderQuizHost();renderTeacherView();}
 function renderQuizPodium(show){const el=$('quiz-podium');el.classList.toggle('active',show);el.innerHTML=show?quizRanked().slice(0,3).map((s,i)=>`<div><span class="podium-medal">${['🥇','🥈','🥉'][i]}</span><b>${s.name}</b><small>${s.quizPoints} points</small></div>`).join(''):'';}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&quizInspected!==null)closeQuizInspector();});
 
@@ -1539,6 +1563,16 @@ const oldRadarLaunch=launchGameFromMenu;launchGameFromMenu=function(){if(running
 const oldRadarMenu=openMainMenu;openMainMenu=function(){radarClosePreview();radarShowQuiz(false);document.body.classList.remove('radar-round');oldRadarMenu();measureViewport();};
 const oldRadarFinish=finishRound;finishRound=function(...args){radarClosePreview();radarShowQuiz(false);document.body.classList.remove('radar-round');oldRadarFinish(...args);measureViewport();};
 </script>
+<section id="hack-alert" hidden role="dialog" aria-modal="true" aria-labelledby="hack-title"><div class="hack-card">
+<div class="hack-kicker">⚡ LINEWIZE HACKED UPDATE · SECURITY ALERT</div>
+<h2 id="hack-title">Matthew is installing Linux!</h2>
+<p>He is resisting your screen lock. Spam the Lock button to stop him before time runs out.</p>
+<div class="hack-display"><div class="hack-terminal"><span>🐧 LINUX INSTALLATION (SIMULATED)</span><span id="hack-stage">Installation in progress…</span><span class="hack-blink">⚠ Lock resistance active</span></div><strong id="hack-clock" class="hack-clock">10s</strong></div>
+<div class="hack-track"><i id="hack-time" style="width:100%"></i></div>
+<div class="hack-label"><span>LOCK ATTEMPTS</span><b id="hack-count">0 / 12</b></div><div class="hack-track defense"><i id="hack-progress" style="width:0%"></i></div>
+<button id="hack-lock" class="hack-button" type="button" onclick="pressHackLock()">🔒 SPAM LOCK!</button>
+<p class="hack-note">Success: immediate office referral + 30-second lock cooldown. Failure: game over. Fictional event only.</p>
+</div></section>
 <section id="rotate-warning" hidden role="dialog" aria-modal="true" aria-labelledby="rotate-title"><div class="rotate-card">
 <svg class="rotate-icon" viewBox="0 0 100 100" fill="none" aria-hidden="true"><g class="rotate-phone"><rect x="33" y="15" width="34" height="70" rx="7" stroke="currentColor" stroke-width="4"/><rect x="39" y="25" width="22" height="48" rx="2" fill="#38bdf833"/><path d="M46 78h8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></g><path d="M76 17a35 35 0 0 1 14 26m-9-6 9 8 5-11" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
 <div class="rotate-status" id="rotate-status">LANDSCAPE REQUIRED</div><h2 id="rotate-title">Rotate your phone</h2><p id="rotate-message">Turn your phone horizontally to see all 16 students at once.</p><p>Turn off portrait orientation lock if your screen doesn't rotate.</p><button type="button" id="rotate-back">Return to menu</button><p class="rotate-credit">MADE BY RS MEME MAN</p></div></section>
@@ -1583,7 +1617,8 @@ window.addEventListener('resize',syncRotation,{passive:true});window.addEventLis
 <dialog id="update-log" aria-labelledby="update-log-title">
   <div class="log-head"><h2 id="update-log-title">📋 Update Log</h2><button type="button" id="update-log-close" onclick="closeUpdateLog()" aria-label="Close update log">✕ Close</button></div>
   <div class="log-body">
-    <article><div class="log-latest">LATEST UPDATE · MOBILE POLISH</div><h3>Mobile animation update</h3><ul><li>Animated student status changes, urgent alerts and lock indicators.</li><li>Countdown bars for off-task and locked students.</li><li>Smoother screen previews, quiz panels, menus and touch feedback.</li><li>Added this Update Log for PC and mobile.</li></ul></article>
+    <article><div class="log-latest">LATEST UPDATE · LINEWIZE HACKED UPDATE</div><h3>Matthew’s hacking event</h3><ul><li>Matthew may start a fictional Linux installation during Teacher or Kahoot rounds.</li><li>Press Lock 12 times in 10 seconds to stop him and send him straight to the office, triggering the 30-second lock cooldown.</li><li>Failing the challenge ends the round. A separate 5% (1-in-20) roll per teacher-controlled round can trigger a simulated System32 game over.</li><li>Works with PC and mobile, including the landscape pause. No real files or operating systems are modified.</li></ul></article>
+    <article><h3>Mobile animation update</h3><ul><li>Animated student status changes, urgent alerts and lock indicators.</li><li>Countdown bars for off-task and locked students.</li><li>Smoother screen previews, quiz panels, menus and touch feedback.</li><li>Added this Update Log for PC and mobile.</li></ul></article>
     <article><h3>Landscape &amp; Classroom Radar</h3><ul><li>All 16 students in a compact landscape radar with a shared action bar and Most Urgent button.</li><li>Rotate-phone warning and paused classroom timers in portrait.</li><li>Full animated student screen available by tapping Screen.</li></ul></article>
     <article><h3>PC &amp; Mobile support</h3><ul><li>Device selection, mobile touch controls, swipe Snake, touch Pong and drawing.</li><li>Responsive menus, Quick Hide button and iPhone safe-area adjustments.</li></ul></article>
     <article><h3>Kahoot &amp; Quick Mode</h3><ul><li>Teacher-only simulated quizzes, cheating investigations, leaderboard and podium.</li><li>50-second Quick Mode or two-minute Standard Mode across all four difficulties.</li></ul></article>
@@ -1596,6 +1631,71 @@ window.addEventListener('resize',syncRotation,{passive:true});window.addEventLis
 function openUpdateLog(){const dialog=document.getElementById('update-log');if(running||dialog.open)return;dialog.showModal();document.getElementById('update-log-close').focus({preventScroll:true});}
 function closeUpdateLog(){const dialog=document.getElementById('update-log');if(dialog.open)dialog.close();}
 document.getElementById('update-log').addEventListener('close',()=>document.getElementById('update-log-btn').focus({preventScroll:true}));
+</script>
+<script>
+// All security incidents are fictional UI/game state only; no OS or file operations.
+const HACK_DURATION=10000,HACK_PRESSES=12,RARE_SYSTEM32_CHANCE=0.05;
+let hackChallenge=null,hackInert=[];
+function closeHackChallenge(){
+  hackChallenge=null;
+  const overlay=$('hack-alert');overlay.hidden=true;
+  for(const el of hackInert)el.inert=false;
+  hackInert=[];
+}
+function scheduleHackedEvents(){
+  if(!running||mode!=='teacher')return;
+  // One independent rare-event roll per teacher-controlled round.
+  if(Math.random()<RARE_SYSTEM32_CHANCE){
+    roundGameTimeout(()=>finishRound(false,false,'system32'),(5+Math.random()*(roundDuration-15))*1000);
+    return;
+  }
+  const chance={chill:.35,normal:.55,chaos:.75,nightmare:.90}[activeDiff];
+  if(Math.random()>=chance)return;
+  const first=roundDuration===50?5000:8000, span=roundDuration===50?10000:22000;
+  roundGameTimeout(tryMatthewEvent,first+Math.random()*span);
+}
+function tryMatthewEvent(){
+  if(!running||mode!=='teacher'||timeLeft<=12||hackChallenge)return;
+  const s=students.find(x=>x.name==='Matthew');
+  if(!s||s.office||s.quizKicked)return;
+  if(s.locked||lockCooldownActive()||students.some(x=>x.locked&&x.lockCount>=MAX_STRIKES)){
+    roundGameTimeout(tryMatthewEvent,1000);return;
+  }
+  beginMatthewChallenge(s);
+}
+function beginMatthewChallenge(s){
+  if(!running||mode!=='teacher'||rotationPaused()||hackChallenge||!s||s.name!=='Matthew'||s.office||s.locked||s.quizKicked||lockCooldownActive()||students.some(x=>x.locked&&x.lockCount>=MAX_STRIKES)||timeLeft<=10)return false;
+  s.status='bad';s.warned=false;clearQuizIncident(s);s.screenType='matthew-hack';s.url='sim://linux-install';s.label='⚠ Installing Linux';s.neglectDeadline=gameNow()+NEGLECT_LIMIT;
+  hackChallenge={student:s,deadline:gameNow()+HACK_DURATION,presses:0,round:roundId};
+  if(radarActive()){radarSelected=s.id;radarClosePreview();radarShowQuiz(false);}
+  closeQuizInspector();renderTeacherView();
+  const overlay=$('hack-alert');overlay.hidden=false;
+  // The dedicated challenge owns input; other locks remain unavailable until it resolves.
+  for(const el of document.body.children){if(el!==overlay&&el.id!=='rotate-warning'&&el.tagName!=='SCRIPT'&&el.tagName!=='STYLE'&&!el.inert){el.inert=true;hackInert.push(el);}}
+  renderHackChallenge();playBeep(250,'triangle',.18);
+  return true;
+}
+function renderHackChallenge(){
+  const h=hackChallenge;if(!h||!running||rotationPaused())return;
+  const left=Math.max(0,h.deadline-gameNow());
+  if(!left){finishRound(false,false,'matthew-hack');return;}
+  $('hack-clock').textContent=Math.ceil(left/1000)+'s';$('hack-time').style.width=left/HACK_DURATION*100+'%';
+  $('hack-count').textContent=h.presses+' / '+HACK_PRESSES;$('hack-progress').style.width=h.presses/HACK_PRESSES*100+'%';
+  $('hack-stage').textContent='Installation progress: '+Math.floor(100-left/HACK_DURATION*100)+'%';
+}
+function pressHackLock(){
+  const h=hackChallenge;if(!h||!running||rotationPaused()||h.round!==roundId)return;
+  if(gameNow()>=h.deadline){finishRound(false,false,'matthew-hack');return;}
+  h.presses++;playBeep(380+20*h.presses,'sine',.035);
+  if(h.presses<HACK_PRESSES){renderHackChallenge();return;}
+  const s=h.student;
+  // Immediate office referral, without incrementing his ordinary strike count.
+  s.office=true;s.hackReferral=true;s.locked=false;s.lockUntil=0;s.warned=false;s.status='good';s.neglectDeadline=0;
+  clearQuizIncident(s);s.screenType='doc';s.label='🚪 Immediate office referral';
+  teacherLockCooldownUntil=gameNow()+OFFICE_LOCK_COOLDOWN;
+  closeHackChallenge();updateTeacherCooldown();score+=20;updateScore(true);renderTeacherView();if(quizMode)renderQuizHost();
+  toast('Matthew was sent straight to the office! All locks paused for 30 seconds.','good');playBeep(880,'sine',.15);
+}
 </script>
 </body>
 </html>
