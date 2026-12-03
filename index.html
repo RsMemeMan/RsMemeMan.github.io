@@ -386,15 +386,18 @@ body:has(#rotate-warning:not([hidden])) .radar-tile::before,body:has(#rotate-war
 @media(max-height:450px){.hack-card{padding:10px 14px}.hack-card h2{margin:3px 0}.hack-card p{margin:3px 0 6px;font-size:11px}.hack-display{padding:6px 9px;gap:8px}.hack-terminal{font-size:10px}.hack-clock{font-size:29px}.hack-track{height:6px;margin:4px 0 6px}.hack-button{min-height:44px;font-size:16px}.hack-card .hack-note{margin:5px 0 0;font-size:10px}}
 @media(prefers-reduced-motion:reduce){.hack-card,.hack-mini i,.hack-terminal .hack-blink{animation:none!important}.hack-track i{transition:none}}
 </style>
+<style>
+.duration-grid .endless-sel{grid-column:1/-1;border-color:#526d80;background:linear-gradient(115deg,#142e30,#18263d);color:#a7f3d0;padding:8px}.duration-grid .endless-sel.selected{background:linear-gradient(115deg,#075b4c,#13496b);border-color:#5eead4;color:#fff;box-shadow:0 0 20px #2dd4bf33}#endless-menu-best{display:block;font-size:.7rem;color:#99f6e4;margin-top:3px}#round-progress.endless-progress{background:linear-gradient(90deg,#0d9488,#5eead4,#67e8f9)}#timer-display.endless-clock{color:#99f6e4;border-color:#2dd4bf;font-variant-numeric:tabular-nums}#end-survival{margin:-8px 0 12px;color:#99f6e4;font-weight:800;font-size:1rem}#end-survival[hidden]{display:none}#end-survival span{color:#a5b4fc}
+</style>
 </head>
 <body>
 <section id="device-menu" aria-label="Choose your device"><div class="menu-card"><div class="menu-kicker">LINEWIZE SIMULATOR · FULL EDITION</div><div class="menu-logo">Choose your device</div><p class="menu-sub">Pick how you want to play. All three game modes are available on both devices.</p><div class="device-choices"><button type="button" id="device-pc" class="device-choice" onclick="chooseDevice('pc')"><span class="device-icon">🖥️</span><strong>PC</strong><small>Keyboard &amp; mouse</small></button><button type="button" id="device-mobile" class="device-choice" onclick="chooseDevice('mobile')"><span class="device-icon">📱</span><strong>Mobile</strong><small>iPhone, iPad &amp; Android</small></button></div><p id="device-recommendation" class="device-note"></p></div></section>
 <button type="button" id="mobile-hide" onclick="mobileQuickHide()">🙈 Quick Hide</button>
 <div id="start-menu">
   <div class="menu-card">
-    <div class="menu-kicker hacked-update-tag">⚡ LINEWIZE HACKED UPDATE</div>
+    <div class="menu-kicker hacked-update-tag">♾️ LINEWIZE ENDLESS UPDATE</div>
     <div class="menu-logo">🛡️ LineWize Simulator <span class="beta-tag">FULL EDITION</span></div>
-    <div class="menu-sub">Survive a 50-second Quick Mode or a full 2-minute class period! Your role, difficulty and round length are locked once the period starts. Return to Menu to change them. Every screen lock lasts 10 seconds; three locks send a student to the office. Teachers are fired after 3 unfair locks or 5 neglect strikes. Respond to each off-task student within 30 seconds. Each office referral disables all screen locks for 30 seconds. Student text is monitored: swearing means an immediate office referral; typing PH or Bonnie Blue means lifetime expulsion.</div>
+    <div class="menu-sub">Survive a 50-second Quick Mode, a full 2-minute class period, or an unlimited Endless Mode with escalating difficulty! Your role, difficulty and round length are locked once the period starts. Return to Menu to change them. Every screen lock lasts 10 seconds; three locks send a student to the office. Teachers are fired after 3 unfair locks or 5 neglect strikes. Respond to each off-task student within 30 seconds. Each office referral disables all screen locks for 30 seconds. Student text is monitored: swearing means an immediate office referral; typing PH or Bonnie Blue means lifetime expulsion.</div>
     
     <div class="menu-section-label">1. Choose Your Role</div>
     <div class="menu-grid">
@@ -415,6 +418,7 @@ body:has(#rotate-warning:not([hidden])) .radar-tile::before,body:has(#rotate-war
     <div class="menu-grid duration-grid" role="group" aria-label="Round length">
       <button type="button" class="choice-btn selected" id="duration-standard" aria-pressed="true" onclick="selectMenuDuration('standard')">🕒 Standard Mode<br><small>2 minutes</small></button>
       <button type="button" class="choice-btn quick-sel" id="duration-quick" aria-pressed="false" onclick="selectMenuDuration('quick')">⚡ Quick Mode<br><small>50 seconds</small></button>
+      <button type="button" class="choice-btn endless-sel" id="duration-endless" aria-pressed="false" onclick="selectMenuDuration('endless')">♾️ Endless Mode<br><small>Survive escalating waves · No time limit</small><span id="endless-menu-best">Best: —</span></button>
     </div>
     <button class="play-big-btn" id="start-round-btn" onclick="launchGameFromMenu()">▶ Start 2:00 Class Period</button>
     <div class="menu-bottom">16 simulated classmates · 6 playable mini-games · Offline arcade</div><div class="menu-tools"><button type="button" class="device-switch" id="device-switch" onclick="showDeviceMenu()">Change device</button><button type="button" id="update-log-btn" onclick="openUpdateLog()">📋 Update Log <span class="new-dot">● NEW</span></button></div>
@@ -426,7 +430,7 @@ body:has(#rotate-warning:not([hidden])) .radar-tile::before,body:has(#rotate-war
     <div class="menu-logo" id="end-title">🔔 CLASS BELL RANG!</div>
     <div class="menu-sub" id="end-summary">The 2-minute period is over!</div>
     <h1 id="end-final-score" style="font-size:2.6rem; color:#4ade80; margin:10px 0 22px;">Final Score: 100</h1>
-    <div class="award" id="end-award"></div><div class="end-details"><div>PERSONAL BEST<b id="end-best">—</b></div><div id="end-extra-label">ROUND ACTIONS<b id="end-extra">0</b></div></div>
+    <div id="end-survival" hidden></div><div class="award" id="end-award"></div><div class="end-details"><div><span id="end-best-label">PERSONAL BEST</span><b id="end-best">—</b></div><div id="end-extra-label">ROUND ACTIONS<b id="end-extra">0</b></div></div>
     <div id="quiz-podium" class="quiz-podium"></div>
     <button class="play-big-btn" onclick="openMainMenu()">🔄 Return to Main Menu</button>
   </div>
@@ -443,7 +447,7 @@ body:has(#rotate-warning:not([hidden])) .radar-tile::before,body:has(#rotate-war
     <span class="student-strikes" id="player-strikes" style="display:none;"><span>STRIKES</span><span id="player-strike-dots"></span><span id="player-strike-count">0/3</span></span>
   </div>
   <div class="controls">
-    <button onclick="openMainMenu()" style="background:#334155;">🏠 Exit to Menu</button>
+    <button id="round-exit-btn" onclick="endlessMode&&running?finishRound(false):openMainMenu()" style="background:#334155;">🏠 Exit to Menu</button>
     <button class="danger" id="lock-class-btn" onclick="lockAllStudents()" title="Each on-task student you lock counts as a separate misconduct strike.">🔒 Lock Class</button><button id="sound-btn" onclick="toggleSound()" title="Toggle game sound">🔊</button>
     <span class="role-locked-badge" id="role-locked-badge" title="Return to the main menu to change roles">🔒 Teacher Mode</span>
   </div>
@@ -654,7 +658,30 @@ function nextTeacherActivity() {
 }
 let students = [];
 let score = 100;
-const ROUND_LENGTHS = {standard:120, quick:50};
+const ROUND_LENGTHS = {standard:120, quick:50, endless:Infinity};
+let endlessMode=false,endlessStartedAt=0,endlessElapsed=0,endlessWave=1,quizQuestionNumber=0;
+const DIFFICULTY_ORDER=['chill','normal','chaos','nightmare'];
+function endlessTime(seconds){seconds=Math.max(0,Math.floor(seconds));return String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');}
+function endlessRecordKey(role=quizMode?'kahoot':mode,diff=activeDiff){return 'linewize-endless-best-'+role+'-'+diff;}
+function readEndlessBest(role=quizMode?'kahoot':mode,diff=activeDiff){try{return Math.max(0,Number(localStorage.getItem(endlessRecordKey(role,diff)))||0);}catch(e){return 0;}}
+function saveEndlessBest(seconds){const old=readEndlessBest(),best=Math.max(old,seconds);try{localStorage.setItem(endlessRecordKey(),String(best));}catch(e){}return {old,best};}
+function updateEndlessMenuBest(){document.getElementById('endless-menu-best').textContent='Best: '+endlessTime(readEndlessBest(menuRole,activeDiff));}
+function currentDifficulty(){return endlessMode?DIFFICULTY_ORDER[Math.min(3,DIFFICULTY_ORDER.indexOf(activeDiff)+endlessWave-1)]:activeDiff;}
+function endlessPressure(){return endlessMode?Math.max(.55,1/(1+.09*(endlessWave-1))):1;}
+function advanceEndlessWave(wave){
+  endlessWave=wave;
+  if(mode==='teacher'){
+    // A new period begins each minute. Only students removed in the previous
+    // period return; active students, their strikes, and teacher penalties persist.
+    let returned=0;
+    for(const student of students){if(!student.office&&!student.quizKicked)continue;Object.assign(student,{status:'good',screenType:'doc',url:goodTasks[student.id%goodTasks.length],label:'📝 Typing Assignment',locked:false,warned:false,lockCount:0,lockUntil:0,office:false,hackReferral:false,neglectDeadline:0,quizKicked:false,quizAnswered:false,quizCorrect:false,quizFast:false,quizPoints:0,quizAnswerAt:gameNow()+1200,quizSkill:.5+((student.id*7)%11)/25});clearQuizIncident(student);returned++;}
+    if(returned)renderTeacherView();
+  }
+  document.getElementById('round-length-badge').textContent='♾️ Endless · Wave '+wave;
+  const labels={chill:'😎 Chill Class',normal:'📚 Normal Period',chaos:'🔥 SUB TEACH CHAOS',nightmare:'💀 PRINCIPAL’S NIGHTMARE'};
+  document.getElementById('locked-diff-badge').textContent=labels[currentDifficulty()];
+  toast('ENDLESS WAVE '+wave+' · Difficulty rising!','bad');playBeep(560,'triangle',.12);
+}
 let menuDuration = "standard", roundDuration = ROUND_LENGTHS.standard;
 let timeLeft = roundDuration;
 let running = false;
@@ -792,6 +819,7 @@ function selectMenuRole(role) {
   document.getElementById("role-teacher").classList.toggle("selected", role === "teacher");
   document.getElementById("role-student").classList.toggle("selected", role === "student");
   document.getElementById("role-kahoot").classList.toggle("selected",role==="kahoot");
+  updateEndlessMenuBest();
   playBeep(600, "sine", 0.06);
 }
 
@@ -801,6 +829,7 @@ function selectMenuDiff(diff) {
   ["chill", "normal", "chaos", "nightmare"].forEach(d => {
     document.getElementById("diff-" + d).classList.toggle("selected", d === diff);
   });
+  updateEndlessMenuBest();
   playBeep(650, "sine", 0.06);
 }
 
@@ -812,7 +841,8 @@ function selectMenuDuration(duration) {
     button.classList.toggle('selected',choice===duration);
     button.setAttribute('aria-pressed',String(choice===duration));
   }
-  document.getElementById('start-round-btn').textContent=duration==='quick'?'⚡ Start 0:50 Quick Mode':'▶ Start 2:00 Class Period';
+  document.getElementById('start-round-btn').textContent=duration==='endless'?'♾️ Start Endless Mode':duration==='quick'?'⚡ Start 0:50 Quick Mode':'▶ Start 2:00 Class Period';
+  updateEndlessMenuBest();
   playBeep(720,'sine',.06);
 }
 
@@ -827,7 +857,10 @@ function launchGameFromMenu() {
   score = 100; lastScore=100;
   roundDuration = ROUND_LENGTHS[menuDuration];
   timeLeft = roundDuration;
-  document.getElementById('round-length-badge').textContent=menuDuration==='quick'?'⚡ Quick · 0:50':'🕒 Standard · 2:00';
+  endlessMode=menuDuration==='endless';endlessStartedAt=gameNow();endlessElapsed=0;endlessWave=1;quizQuestionNumber=0;
+  document.getElementById('round-exit-btn').textContent=endlessMode?'🏁 End Run':'🏠 Exit to Menu';
+  document.getElementById('end-survival').hidden=true;
+  document.getElementById('round-length-badge').textContent=endlessMode?'♾️ Endless · Wave 1':menuDuration==='quick'?'⚡ Quick · 0:50':'🕒 Standard · 2:00';
   updateScore(false);
   updateTimerDisplay();
   initStudents();
@@ -848,6 +881,8 @@ function launchGameFromMenu() {
 }
 
 function openMainMenu() {
+  if(running&&endlessMode)saveEndlessBest(Math.max(0,Math.floor((gameNow()-endlessStartedAt)/1000)));
+  updateEndlessMenuBest();
   closeHackChallenge();
   document.body.classList.remove("student-round");
   closeQuizInspector();
@@ -860,6 +895,9 @@ function openMainMenu() {
 }
 
 function updateTimerDisplay() {
+  const display=document.getElementById('timer-display'),progress=document.getElementById('round-progress');
+  display.classList.toggle('endless-clock',endlessMode);progress.classList.toggle('endless-progress',endlessMode);
+  if(endlessMode){display.textContent='♾️ '+endlessTime(endlessElapsed)+' · W'+endlessWave;display.classList.remove('low');progress.classList.remove('low');progress.style.width=(endlessElapsed%60/60*100)+'%';return;}
   const mins = String(Math.floor(timeLeft / 60)).padStart(2, "0");
   const secs = String(timeLeft % 60).padStart(2, "0");
   const pill = document.getElementById("timer-display");
@@ -871,6 +909,7 @@ function updateTimerDisplay() {
 
 function finishRound(sentToOffice=false,fired=false,violation=""){
   if(!running)return;
+  if(endlessMode)endlessElapsed=Math.max(0,Math.floor((gameNow()-endlessStartedAt)/1000));
   closeHackChallenge();
   const hackedLoss=violation==='matthew-hack'||violation==='system32';
   document.body.classList.remove("student-round");
@@ -909,10 +948,17 @@ function finishRound(sentToOffice=false,fired=false,violation=""){
     document.getElementById('end-extra').textContent='OFFLINE';
     playBeep(100,'triangle',.4);
   }
+  if(endlessMode){
+    const detail=document.getElementById('end-survival');detail.hidden=false;detail.textContent='Survived '+endlessTime(endlessElapsed)+' · Wave '+endlessWave+(quizMode?' · '+quizQuestionNumber+' questions':'');
+    if(!fired&&!sentToOffice&&!violation){document.getElementById('end-title').textContent='🏁 ENDLESS RUN COMPLETE';document.getElementById('end-summary').textContent='You ended your survival run at wave '+endlessWave+'. '+(quizMode?quizConfirmed+' confirmed cheating penalties.':'Try to beat your survival record!');}
+  }
   end.style.display='flex';
 }
 function startClassTimer() {
   clearInterval(timerLoop);
+  if(endlessMode){
+    timerLoop=setInterval(()=>{if(!running||rotationPaused())return;const elapsed=Math.max(0,Math.floor((gameNow()-endlessStartedAt)/1000));const wave=1+Math.floor(elapsed/60);if(wave!==endlessWave)advanceEndlessWave(wave);if(elapsed!==endlessElapsed){endlessElapsed=elapsed;updateTimerDisplay();}},100);return;
+  }
   const roundDeadline=gameNow()+timeLeft*1000;
   timerLoop=setInterval(()=>{
     if(rotationPaused())return;
@@ -977,37 +1023,40 @@ function startSession() {
   const speedMap = { chill: 3000, normal: 2000, chaos: 1000, nightmare: 650 };
   const chanceMap = { chill: 0.5, normal: 0.72, chaos: 0.95, nightmare: 1 };
   const interval = speedMap[activeDiff];
+  let nextTick=gameNow()+interval;
 
   gameLoop = setInterval(() => {
-    if(rotationPaused())return;
+    if(!running||rotationPaused())return;
+    const diff=currentDifficulty();
+    if(endlessMode){const now=gameNow();if(now<nextTick)return;nextTick=now+Math.max(350,speedMap[diff]*endlessPressure());}
     if (mode === "teacher") {
-      const burst = activeDiff === "nightmare" ? 5 : activeDiff === "chaos" ? 3 : 1;
+      const burst = (diff === "nightmare" ? 5 : diff === "chaos" ? 3 : 1)+(endlessMode?Math.min(2,Math.floor((endlessWave-1)/4)):0);
       for (let b = 0; b < burst; b++) {
         const featured = featuredActivityQueue.length > 0;
         const eligible = students.filter(s=>!s.office&&!s.locked&&s.status==="good");
         // Place the first two games near the top of the dashboard so they are
         // easy to spot; avoid wasting their guaranteed appearances on locked students.
-        const pool = featured ? eligible.slice(0, 2) : activeDiff === "nightmare" ? eligible : students;
+        const pool = featured ? eligible.slice(0, 2) : diff === "nightmare" ? eligible : students;
         if (!pool.length) break;
         const target = pool[Math.floor(Math.random() * pool.length)];
-        if (!target.office && !target.locked && target.status === "good" && (featured || Math.random() < chanceMap[activeDiff])) {
+        if (!target.office && !target.locked && target.status === "good" && (featured || Math.random() < chanceMap[diff])) {
           const pick = nextTeacherActivity();
           target.status = "bad";
           target.neglectDeadline=gameNow()+NEGLECT_LIMIT;
           target.screenType = pick.type;
           target.url = pick.url;
           target.label = pick.label;
-          if(!["chaos","nightmare"].includes(activeDiff)) toast(target.name+" is off task: "+pick.label,"bad");
-          playBeep(activeDiff === "nightmare" ? 180 : activeDiff === "chaos" ? 320 : 250, "sawtooth", 0.18);
+          if(!["chaos","nightmare"].includes(diff)) toast(target.name+" is off task: "+pick.label,"bad");
+          playBeep(diff === "nightmare" ? 180 : diff === "chaos" ? 320 : 250, "sawtooth", 0.18);
         }
       }
-      students.forEach(s => { if (!s.office && !s.locked && s.status === "bad") score = Math.max(0, score - (activeDiff === "nightmare" ? 3 : activeDiff === "chaos" ? 2 : 1)); });
+      students.forEach(s => { if (!s.office && !s.locked && s.status === "bad") score = Math.max(0, score - (diff === "nightmare" ? 3 : diff === "chaos" ? 2 : 1)); });
       updateScore(false);
       renderTeacherView();
     } else {
-      runStudentModeTick(activeDiff);
+      runStudentModeTick(diff);
     }
-  }, interval);
+  }, endlessMode?100:interval);
 }
 
 function updateScore(animate) {
@@ -1323,12 +1372,13 @@ function runStudentModeTick(diff) {
     const who = studentNames[Math.floor(Math.random() * studentNames.length)];
     const line = aiReplies[t][Math.floor(Math.random() * aiReplies[t].length)];
     chatHistory[t].push({ sender: who, text: line });
+    if(endlessMode&&chatHistory[t].length>100)chatHistory[t].splice(0,chatHistory[t].length-100);
     if (t === activeTab && activeApp === "chat" && !panelHidden) renderChat();
   }
   if (activeApp === "youtube" && !panelHidden && !studentLocked) { score += 1; updateScore(false); }
 
   const watchChance = diff === "nightmare" ? 0.85 : diff === "chill" ? 0.25 : diff === "normal" ? 0.4 : 0.65;
-  const reactTime = diff === "nightmare" ? 800 : diff === "chill" ? 2600 : diff === "normal" ? 2000 : 1300;
+  const reactTime = Math.max(650,(diff === "nightmare" ? 800 : diff === "chill" ? 2600 : diff === "normal" ? 2000 : 1300)*endlessPressure());
   if (!teacherWatching && Math.random() < watchChance) {
     const currentRound=roundId;
     teacherWatching = true;
@@ -1370,7 +1420,10 @@ function studentActive(app,game){return running&&mode==='student'&&!panelHidden&
 function toast(message,kind=''){const area=$('toast-area');const el=document.createElement('div');el.className='game-toast '+kind;el.textContent=message;area.appendChild(el);while(area.children.length>3)area.firstChild.remove();setTimeout(()=>el.remove(),2200);}
 function toggleSound(){soundEnabled=!soundEnabled;$('sound-btn').textContent=soundEnabled?'🔊':'🔇';if(!soundEnabled)stopMusic();else playBeep(740,'sine',.08);}
 function awardPoints(n){score+=n;updateScore(true);playBeep(760,'sine',.08);}
-function showRoundResults(saveBest=true){let old=0;const key='linewize-arcade-best-'+(quizMode?'kahoot':mode)+'-'+activeDiff+(roundDuration===50?'-quick':'');try{old=Number(localStorage.getItem(key))||0;if(saveBest)localStorage.setItem(key,Math.max(old,score));}catch(e){}$('end-best').textContent=saveBest?Math.max(old,score):old;$('end-extra-label').firstChild.textContent=mode==='student'?'TIMES CAUGHT':'SCORING ACTIONS';$('end-extra').textContent=mode==='student'?teacherCatches:roundActions;$('end-award').textContent=score>old?'🏆 NEW PERSONAL BEST':score>=100?'⭐ CLASSROOM CHAMPION':'⚡ ROUND COMPLETE';}
+function showRoundResults(saveBest=true){
+  $('end-best-label').textContent=endlessMode?'BEST SURVIVAL':'PERSONAL BEST';
+  if(endlessMode){const {old,best}=saveEndlessBest(endlessElapsed);$('end-best').textContent=endlessTime(best);$('end-extra-label').firstChild.textContent=mode==='student'?'TIMES CAUGHT':'SCORING ACTIONS';$('end-extra').textContent=mode==='student'?teacherCatches:roundActions;$('end-award').textContent=endlessElapsed>old?'🏆 NEW SURVIVAL RECORD':'♾️ ENDLESS RUN COMPLETE';return;}
+  let old=0;const key='linewize-arcade-best-'+(quizMode?'kahoot':mode)+'-'+activeDiff+(roundDuration===50?'-quick':'');try{old=Number(localStorage.getItem(key))||0;if(saveBest)localStorage.setItem(key,Math.max(old,score));}catch(e){}$('end-best').textContent=saveBest?Math.max(old,score):old;$('end-extra-label').firstChild.textContent=mode==='student'?'TIMES CAUGHT':'SCORING ACTIONS';$('end-extra').textContent=mode==='student'?teacherCatches:roundActions;$('end-award').textContent=score>old?'🏆 NEW PERSONAL BEST':score>=100?'⭐ CLASSROOM CHAMPION':'⚡ ROUND COMPLETE';}
 const essay=$('essay-box');essay.addEventListener('input',()=>{$('essay-words').textContent=(essay.value.trim()?essay.value.trim().split(/\s+/).length:0)+' words';});
 // Neon Snake
 const snakeCanvas=$('snake-canvas'),snakeCtx=snakeCanvas.getContext('2d');const cols=20,rows=12,cell=18;
@@ -1480,20 +1533,20 @@ let quizQuestions=[], quizIndex=0, quizQuestionStart=0, quizQuestionEnd=0, quizS
 const quizSymbols=['▲','◆','●','■'];
 function clearQuizIncident(s){s.quizEvidence='';s.quizHidden=false;s.quizPenalized=false;s.quizHideAt=0;}
 function quizEligible(s){return !s.office&&!s.locked&&!s.quizKicked;}
-function quizNormalVisual(s){return `<div class="quiz-mini"><b>QUIZ · Q${quizIndex+1}</b>${s.quizAnswered?`<span class="${s.quizFast?'quiz-sus':'quiz-ok'}">${s.quizFast?'⚡ Very fast answer':s.quizCorrect?'✓ Correct!':'Answer submitted'}</span>`:'<div class="quiz-mini-grid"><i></i><i></i><i></i><i></i></div><span>Thinking…</span>'}</div>`;}
+function quizNormalVisual(s){return `<div class="quiz-mini"><b>QUIZ · Q${endlessMode?quizQuestionNumber:quizIndex+1}</b>${s.quizAnswered?`<span class="${s.quizFast?'quiz-sus':'quiz-ok'}">${s.quizFast?'⚡ Very fast answer':s.quizCorrect?'✓ Correct!':'Answer submitted'}</span>`:'<div class="quiz-mini-grid"><i></i><i></i><i></i><i></i></div><span>Thinking…</span>'}</div>`;}
 function quizCheatVisual(s){const c=quizCheats.find(c=>c.type===s.screenType);return `<div class="quiz-cheat ${c.type==='quiz-search'?'search':''}"><b>${c.title}</b>${c.lines.map(l=>`<span>› ${l}</span><i></i>`).join('')}</div>`;}
 function quizRanked(){return students.filter(s=>!s.office&&!s.quizKicked).slice().sort((a,b)=>b.quizPoints-a.quizPoints||a.id-b.id);}
-function quizStartQuestion(index){quizIndex=index;quizQuestionStart=gameNow();quizQuestionEnd=quizQuestionStart+(index===quizQuestions.length-1&&roundDuration===50?14000:12000);quizSettled=false;for(const s of students){s.quizAnswered=false;s.quizCorrect=false;s.quizFast=false;s.quizAnswerAt=quizQuestionStart+1200+Math.random()*6500;s.quizSkill=.5+((s.id*7)%11)/25; if(quizEligible(s)&&s.status==='good'&&Math.random()<.07){s.quizAnswerAt=quizQuestionStart+150;s.quizFast=true;}}renderQuizHost();renderTeacherView();}
+function quizStartQuestion(index){quizIndex=index;quizQuestionNumber++;quizQuestionStart=gameNow();quizQuestionEnd=quizQuestionStart+(index===quizQuestions.length-1&&roundDuration===50?14000:12000);quizSettled=false;for(const s of students){s.quizAnswered=false;s.quizCorrect=false;s.quizFast=false;s.quizAnswerAt=quizQuestionStart+1200+Math.random()*6500;s.quizSkill=.5+((s.id*7)%11)/25; if(quizEligible(s)&&s.status==='good'&&Math.random()<.07){s.quizAnswerAt=quizQuestionStart+150;s.quizFast=true;}}renderQuizHost();renderTeacherView();}
 function quizSubmit(s,now){if(s.quizAnswered||!quizEligible(s)||now<s.quizAnswerAt)return;const cheating=!!s.quizEvidence;if(s.status==='bad'&&!cheating)return;s.quizAnswered=true;s.quizCorrect=cheating||Math.random()<s.quizSkill;if(s.quizCorrect)s.quizPoints+=Math.round(1000-Math.min(500,(now-quizQuestionStart)/20));}
 function settleQuizQuestion(){if(quizSettled||!quizQuestions.length)return;quizSettled=true;let correct=0;for(const s of students){if(s.quizAnswered&&s.quizCorrect&&!s.office&&!s.quizKicked&&s.status==='good')correct++;}if(correct){score+=correct;updateScore(true);}}
 function quizIncident(s,pick){s.status='bad';s.neglectDeadline=gameNow()+NEGLECT_LIMIT;s.screenType=pick.type;s.url=pick.url;s.label=pick.label;s.quizEvidence=pick.evidence||'';s.quizHidden=false;s.quizPenalized=false;s.quizHideAt=pick.evidence&&Math.random()<.4?gameNow()+2200+Math.random()*1800:0;}
-function quizTick(){if(!running||rotationPaused()||!quizMode||mode!=='teacher')return;const now=gameNow();if(now>=quizQuestionEnd-2300&&!quizSettled)settleQuizQuestion();if(now>=quizQuestionEnd&&quizIndex+1<quizQuestions.length)quizStartQuestion(quizIndex+1);
- const difficulty={chill:[3500,.52,1],normal:[2300,.8,1],chaos:[1400,.95,2],nightmare:[850,1,4]}[activeDiff];
- if(now>=quizNextIncident){quizNextIncident=now+difficulty[0];const offTask=students.filter(s=>quizEligible(s)&&s.status==='bad').length;if(offTask){score=Math.max(0,score-offTask*(activeDiff==='nightmare'?3:activeDiff==='chaos'?2:1));updateScore(false);}for(let j=0;j<difficulty[2];j++){const candidates=students.filter(s=>quizEligible(s)&&s.status==='good');if(!candidates.length)break;const pick=quizFeatured.length?quizFeatured.shift():Math.random()<.68?quizCheats[Math.floor(Math.random()*quizCheats.length)]:badActivities[Math.floor(Math.random()*badActivities.length)];if(Math.random()>difficulty[1]&&!pick.evidence)continue;const student=quizFeatured.length?candidates[0]:candidates[Math.floor(Math.random()*candidates.length)];quizIncident(student,pick);}}
+function quizTick(){if(!running||rotationPaused()||!quizMode||mode!=='teacher')return;const now=gameNow();if(now>=quizQuestionEnd-2300&&!quizSettled)settleQuizQuestion();if(now>=quizQuestionEnd){if(quizIndex+1<quizQuestions.length)quizStartQuestion(quizIndex+1);else if(endlessMode){const previous=quizQuestions[quizIndex];quizQuestions=shuffleActivities(quizBank);if(quizQuestions[0]===previous&&quizQuestions.length>1)[quizQuestions[0],quizQuestions[1]]=[quizQuestions[1],quizQuestions[0]];quizStartQuestion(0);}}
+ const diff=currentDifficulty(),difficulty={chill:[3500,.52,1],normal:[2300,.8,1],chaos:[1400,.95,2],nightmare:[850,1,4]}[diff];
+ if(now>=quizNextIncident){quizNextIncident=now+Math.max(450,difficulty[0]*endlessPressure());const offTask=students.filter(s=>quizEligible(s)&&s.status==='bad').length;if(offTask){score=Math.max(0,score-offTask*(diff==='nightmare'?3:diff==='chaos'?2:1));updateScore(false);}for(let j=0;j<difficulty[2];j++){const candidates=students.filter(s=>quizEligible(s)&&s.status==='good');if(!candidates.length)break;const pick=quizFeatured.length?quizFeatured.shift():Math.random()<.68?quizCheats[Math.floor(Math.random()*quizCheats.length)]:badActivities[Math.floor(Math.random()*badActivities.length)];if(Math.random()>difficulty[1]&&!pick.evidence)continue;const student=quizFeatured.length?candidates[0]:candidates[Math.floor(Math.random()*candidates.length)];quizIncident(student,pick);}}
  for(const s of students){if(s.quizHideAt&&now>=s.quizHideAt&&s.status==='bad'){s.quizHidden=true;s.quizHideAt=0;}if(!quizSettled)quizSubmit(s,now);}
  renderQuizHost();renderTeacherView();}
-function renderQuizHost(){if(!quizMode||!quizQuestions.length)return;const q=quizQuestions[quizIndex],now=gameNow();$('quiz-number').textContent='Question '+(quizIndex+1)+'/'+quizQuestions.length;$('quiz-answered').textContent=students.filter(s=>s.quizAnswered&&!s.quizKicked&&!s.office).length+'/'+students.filter(s=>!s.quizKicked&&!s.office).length+' answered';$('quiz-clock').textContent=quizSettled?'RESULTS':Math.max(0,Math.ceil((quizQuestionEnd-2300-now)/1000))+'s';$('quiz-time-bar').style.width=Math.max(0,Math.min(100,(quizQuestionEnd-now)/(quizQuestionEnd-quizQuestionStart)*100))+'%';$('quiz-question').textContent=q[0];$('quiz-answers').innerHTML=q[1].map((a,i)=>`<div class="quiz-answer ${quizSettled?(q[2]===i?'correct':'dim'):''}"><b>${quizSymbols[i]}</b>${a}${quizSettled&&q[2]===i?' ✓':''}</div>`).join('');$('quiz-leaders').innerHTML=quizRanked().slice(0,5).map((s,i)=>`<div class="quiz-rank-row"><span>${i+1}.</span><span>${s.name}</span><b>${s.quizPoints}</b></div>`).join('');$('quiz-stats').textContent=quizConfirmed+' confirmed penalties · '+students.filter(s=>s.quizKicked).length+' kicked';}
-function startQuizSession(){if(running)return;running=true;quizQuestions=shuffleActivities(quizBank).slice(0,roundDuration===50?4:10);quizConfirmed=0;quizFeatured=[quizCheats[0],quizCheats[1],...shuffleActivities(quizCheats.slice(2))];quizNextIncident=gameNow()+600;updateTeacherConduct();quizStartQuestion(0);startClassTimer();startLockClock();gameLoop=setInterval(quizTick,250);playBeep(660,'sine',.18);}
+function renderQuizHost(){if(!quizMode||!quizQuestions.length)return;const q=quizQuestions[quizIndex],now=gameNow();$('quiz-number').textContent='Question '+(endlessMode?quizQuestionNumber+' · ∞':(quizIndex+1)+'/'+quizQuestions.length);$('quiz-answered').textContent=students.filter(s=>s.quizAnswered&&!s.quizKicked&&!s.office).length+'/'+students.filter(s=>!s.quizKicked&&!s.office).length+' answered';$('quiz-clock').textContent=quizSettled?'RESULTS':Math.max(0,Math.ceil((quizQuestionEnd-2300-now)/1000))+'s';$('quiz-time-bar').style.width=Math.max(0,Math.min(100,(quizQuestionEnd-now)/(quizQuestionEnd-quizQuestionStart)*100))+'%';$('quiz-question').textContent=q[0];$('quiz-answers').innerHTML=q[1].map((a,i)=>`<div class="quiz-answer ${quizSettled?(q[2]===i?'correct':'dim'):''}"><b>${quizSymbols[i]}</b>${a}${quizSettled&&q[2]===i?' ✓':''}</div>`).join('');$('quiz-leaders').innerHTML=quizRanked().slice(0,5).map((s,i)=>`<div class="quiz-rank-row"><span>${i+1}.</span><span>${s.name}</span><b>${s.quizPoints}</b></div>`).join('');$('quiz-stats').textContent=quizConfirmed+' confirmed penalties · '+students.filter(s=>s.quizKicked).length+' kicked';}
+function startQuizSession(){if(running)return;running=true;quizQuestionNumber=0;quizQuestions=shuffleActivities(quizBank).slice(0,endlessMode?quizBank.length:roundDuration===50?4:10);quizConfirmed=0;quizFeatured=[quizCheats[0],quizCheats[1],...shuffleActivities(quizCheats.slice(2))];quizNextIncident=gameNow()+600;updateTeacherConduct();quizStartQuestion(0);startClassTimer();startLockClock();gameLoop=setInterval(quizTick,250);playBeep(660,'sine',.18);}
 function closeQuizInspector(){quizInspected=null;$('quiz-inspector').classList.remove('open');}
 function inspectQuizStudent(id){const s=students[id];if(!running||!quizMode||!s||!quizEligible(s))return;quizInspected=id;$('inspect-name').textContent=s.name+' · Screen inspection';if(s.quizEvidence&&Math.random()<.45){s.quizHidden=true;s.quizHideAt=0;renderTeacherView();}$('inspect-preview').innerHTML=getScreenVisual(s);$('inspect-evidence').textContent=s.quizEvidence?'CONFIRMED EVIDENCE: '+s.quizEvidence+(s.quizHidden?' The student closed the suspicious tab, but the activity log retained evidence.':''):s.status==='bad'?'OFF-TASK: '+s.label+'. No quiz cheating evidence was found. Use normal classroom controls.':s.quizFast?'SUSPICIOUS SPEED ONLY: A fast answer is not proof of cheating. No unauthorized activity found.':'CLEAR: No evidence of cheating or off-task activity.';$('inspect-warn').onclick=()=>{warnStudent(id);closeQuizInspector();};$('inspect-deduct').onclick=()=>{quizPunish(id,'deduct');closeQuizInspector();};$('inspect-kick').onclick=()=>{quizPunish(id,'kick');closeQuizInspector();};$('inspect-deduct').disabled=s.quizPenalized;$('quiz-inspector').classList.add('open');}
 function quizPunish(id,action){const s=students[id];if(hackChallenge?.student===s)return;if(!running||!quizMode||!s||!quizEligible(s)||!['deduct','kick'].includes(action)||(action==='deduct'&&s.quizPenalized))return;updateNeglect();if(!running)return;if(!s.quizEvidence){recordUnfairLock(s);if(running)toast('No confirmed quiz cheating: unfair punishment.','bad');return;}quizConfirmed++;score+=action==='kick'?12:8;updateScore(true);if(action==='kick'){s.quizKicked=true;s.status='good';s.neglectDeadline=0;s.warned=false;clearQuizIncident(s);toast(s.name+' was kicked for confirmed cheating.','good');}else{s.quizPoints=Math.max(0,s.quizPoints-500);s.status='good';s.neglectDeadline=0;s.warned=false;clearQuizIncident(s);s.quizPenalized=true;toast(s.name+' lost 500 quiz points.','good');}renderQuizHost();renderTeacherView();}
@@ -1617,7 +1670,8 @@ window.addEventListener('resize',syncRotation,{passive:true});window.addEventLis
 <dialog id="update-log" aria-labelledby="update-log-title">
   <div class="log-head"><h2 id="update-log-title">📋 Update Log</h2><button type="button" id="update-log-close" onclick="closeUpdateLog()" aria-label="Close update log">✕ Close</button></div>
   <div class="log-body">
-    <article><div class="log-latest">LATEST UPDATE · LINEWIZE HACKED UPDATE</div><h3>Matthew’s hacking event</h3><ul><li>Matthew may start a fictional Linux installation during Teacher or Kahoot rounds.</li><li>Press Lock 12 times in 10 seconds to stop him and send him straight to the office, triggering the 30-second lock cooldown.</li><li>Failing the challenge ends the round. A separate 5% (1-in-20) roll per teacher-controlled round can trigger a simulated System32 game over.</li><li>Works with PC and mobile, including the landscape pause. No real files or operating systems are modified.</li></ul></article>
+    <article><div class="log-latest">LATEST UPDATE · LINEWIZE ENDLESS UPDATE</div><h3>Endless survival mode</h3><ul><li>No time limit in Teacher, Student or Kahoot Mode. Survive until you lose or choose End Run.</li><li>Every 60 seconds, a new wave increases the difficulty and returns removed classmates for the new class period. Existing teacher strikes, active student strikes and cooldowns carry over.</li><li>Survival records are saved locally for each role and starting difficulty. Kahoot questions continue indefinitely.</li><li>Matthew’s 5% simulated System32 event remains one roll per teacher-controlled round. All regular modes are unchanged.</li></ul></article>
+    <article><div class="log-latest">LINEWIZE HACKED UPDATE</div><h3>Matthew’s hacking event</h3><ul><li>Matthew may start a fictional Linux installation during Teacher or Kahoot rounds.</li><li>Press Lock 12 times in 10 seconds to stop him and send him straight to the office, triggering the 30-second lock cooldown.</li><li>Failing the challenge ends the round. A separate 5% (1-in-20) roll per teacher-controlled round can trigger a simulated System32 game over.</li><li>Works with PC and mobile, including the landscape pause. No real files or operating systems are modified.</li></ul></article>
     <article><h3>Mobile animation update</h3><ul><li>Animated student status changes, urgent alerts and lock indicators.</li><li>Countdown bars for off-task and locked students.</li><li>Smoother screen previews, quiz panels, menus and touch feedback.</li><li>Added this Update Log for PC and mobile.</li></ul></article>
     <article><h3>Landscape &amp; Classroom Radar</h3><ul><li>All 16 students in a compact landscape radar with a shared action bar and Most Urgent button.</li><li>Rotate-phone warning and paused classroom timers in portrait.</li><li>Full animated student screen available by tapping Screen.</li></ul></article>
     <article><h3>PC &amp; Mobile support</h3><ul><li>Device selection, mobile touch controls, swipe Snake, touch Pong and drawing.</li><li>Responsive menus, Quick Hide button and iPhone safe-area adjustments.</li></ul></article>
@@ -1635,6 +1689,7 @@ document.getElementById('update-log').addEventListener('close',()=>document.getE
 <script>
 // All security incidents are fictional UI/game state only; no OS or file operations.
 const HACK_DURATION=10000,HACK_PRESSES=12,RARE_SYSTEM32_CHANCE=0.05;
+updateEndlessMenuBest();
 let hackChallenge=null,hackInert=[];
 function closeHackChallenge(){
   hackChallenge=null;
@@ -1646,7 +1701,7 @@ function scheduleHackedEvents(){
   if(!running||mode!=='teacher')return;
   // One independent rare-event roll per teacher-controlled round.
   if(Math.random()<RARE_SYSTEM32_CHANCE){
-    roundGameTimeout(()=>finishRound(false,false,'system32'),(5+Math.random()*(roundDuration-15))*1000);
+    roundGameTimeout(()=>finishRound(false,false,'system32'),(5+Math.random()*((endlessMode?120:roundDuration)-15))*1000);
     return;
   }
   const chance={chill:.35,normal:.55,chaos:.75,nightmare:.90}[activeDiff];
