@@ -346,6 +346,38 @@ body.radar-round #quiz-host{display:none!important}body.radar-round #quiz-host.r
 @media(orientation:landscape){body.radar-round #radar-grid{grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(2,minmax(44px,1fr));min-height:92px}body.radar-round .radar-name{font-size:clamp(9px,1.65vw,13px)}}
 @media(orientation:landscape) and (max-height:450px){body.radar-round #main{padding:3px 5px}body.radar-round #mobile-radar{gap:3px;min-height:0}body.radar-round .radar-summary{gap:3px;font-size:9px}body.radar-round .radar-summary span{padding:2px 4px}body.radar-round .radar-heading button{min-height:26px}body.radar-round .radar-actions{padding:3px;gap:3px}body.radar-round .radar-tile{padding:2px 1px;gap:0}body.radar-round .radar-activity,body.radar-round .radar-time{font-size:9px}body.radar-round .radar-buttons button{min-height:32px;font-size:10px}body.radar-round #radar-quiz-mini button{min-height:26px}body.radar-round .radar-selected button{min-height:30px}}
 </style>
+
+<style>
+/* Mobile polish: small compositor-friendly animations, without enlarging the radar. */
+body.mobile-ui .radar-tile{position:relative;isolation:isolate;transition:background-color .18s ease,border-color .18s ease,color .18s ease;}
+body.mobile-ui .radar-tile::before{content:"";position:absolute;top:4px;right:4px;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.75;pointer-events:none;}
+body.mobile-ui .radar-tile.bad::before{background:#fda4af;animation:mobile-alert 1.5s ease-in-out infinite;}
+body.mobile-ui .radar-tile.urgent::before{animation-duration:.75s;}
+body.mobile-ui .radar-tile.locked::before{background:#7dd3fc;animation:mobile-alert 2s ease-in-out infinite;}
+body.mobile-ui .radar-tile::after{content:"";position:absolute;bottom:0;left:0;width:100%;height:3px;background:#fda4af;transform:scaleX(var(--radar-progress,0));transform-origin:left;transition:transform .25s linear;pointer-events:none;}
+body.mobile-ui .radar-tile.locked::after{background:#7dd3fc;}
+body.mobile-ui .radar-tile.warned::after{background:#fbbf24;}
+body.mobile-ui .radar-tile.selected{box-shadow:inset 0 0 12px #ffffff19;}
+body.mobile-ui .radar-tile:active .radar-name,body.mobile-ui .radar-buttons button:active{transform:scale(.94);}
+body.mobile-ui .radar-buttons button{transition:transform .12s ease,background-color .16s ease,opacity .16s ease;}
+body.mobile-ui #radar-next:not(:disabled){animation:mobile-urgent 2s ease-in-out infinite;}
+body.mobile-ui #radar-preview.open .radar-preview-card,body.mobile-ui #quiz-host.radar-quiz-open{animation:mobile-enter .22s ease-out both;}
+body.mobile-ui #student-view .app-section.active{animation:mobile-enter .20s ease-out both;}
+body.mobile-ui #start-menu .menu-card,body.mobile-ui #end-screen .menu-card{animation:mobile-enter .25s ease-out both;}
+body.mobile-ui #mobile-hide:active{transform:scale(.95);}
+@keyframes mobile-alert{0%,100%{opacity:.55;transform:scale(.85)}50%{opacity:1;transform:scale(1.35)}}
+@keyframes mobile-urgent{0%,100%{border-color:#fb7185}50%{border-color:#fff0f3}}
+@keyframes mobile-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+body:has(#rotate-warning:not([hidden])) .radar-tile::before,body:has(#rotate-warning:not([hidden])) #radar-next{animation-play-state:paused!important;}
+/* Update history is available on both devices. */
+.menu-tools{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:10px;}.menu-tools button{margin:0;min-height:38px;}
+#update-log-btn{background:#243958;border:1px solid #5575aa;color:#e0f2fe;font-size:.82rem;}#update-log-btn .new-dot{color:#86efac;}
+#update-log{color:#e2e8f0;background:#111d31;border:1px solid #5475a3;border-radius:16px;padding:0;width:min(600px,calc(100% - 24px));max-height:85vh;max-height:85dvh;overflow:auto;overscroll-behavior:contain;box-shadow:0 18px 65px #0009;}
+#update-log::backdrop{background:#050914d9;}#update-log[open]{animation:mobile-enter .2s ease-out both;}
+.log-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#16253b;padding:14px 16px;border-bottom:1px solid #344a6c;}.log-head h2{font-size:1.2rem;color:#7dd3fc;margin:0;}.log-head button{background:#344966;min-height:40px;}.log-body{padding:12px 16px 18px;text-align:left;}.log-body article{border-left:2px solid #3c567c;padding:0 0 12px 12px;margin:0 0 12px;}.log-body article:first-child{border-color:#4ade80;}.log-body h3{font-size:.97rem;margin:0 0 6px;color:#e0f2fe;}.log-latest{font-size:.65rem;color:#86efac;font-weight:800;letter-spacing:.07em;}.log-body ul{padding-left:18px;margin:5px 0 0;font-size:.84rem;line-height:1.5;color:#c2d0e5;}.log-credit{font-size:.72rem;color:#7dd3fc;text-align:center;font-weight:800;margin:4px 0 0;}
+@media(max-height:450px){#update-log{max-height:90vh;max-height:90dvh}.log-head{padding:8px 12px}.log-body{padding:10px 12px}.menu-tools button{min-height:34px}}
+@media(prefers-reduced-motion:reduce){body.mobile-ui .radar-tile,body.mobile-ui .radar-tile::before,body.mobile-ui .radar-tile::after,body.mobile-ui #radar-next,body.mobile-ui .radar-buttons button,body.mobile-ui #radar-preview.open .radar-preview-card,body.mobile-ui #quiz-host.radar-quiz-open,body.mobile-ui #student-view .app-section.active,body.mobile-ui #start-menu .menu-card,body.mobile-ui #end-screen .menu-card,#update-log[open]{animation:none!important;transition:none!important;}}
+</style>
 </head>
 <body>
 <section id="device-menu" aria-label="Choose your device"><div class="menu-card"><div class="menu-kicker">LINEWIZE SIMULATOR · FULL EDITION</div><div class="menu-logo">Choose your device</div><p class="menu-sub">Pick how you want to play. All three game modes are available on both devices.</p><div class="device-choices"><button type="button" id="device-pc" class="device-choice" onclick="chooseDevice('pc')"><span class="device-icon">🖥️</span><strong>PC</strong><small>Keyboard &amp; mouse</small></button><button type="button" id="device-mobile" class="device-choice" onclick="chooseDevice('mobile')"><span class="device-icon">📱</span><strong>Mobile</strong><small>iPhone, iPad &amp; Android</small></button></div><p id="device-recommendation" class="device-note"></p></div></section>
@@ -377,7 +409,7 @@ body.radar-round #quiz-host{display:none!important}body.radar-round #quiz-host.r
       <button type="button" class="choice-btn quick-sel" id="duration-quick" aria-pressed="false" onclick="selectMenuDuration('quick')">⚡ Quick Mode<br><small>50 seconds</small></button>
     </div>
     <button class="play-big-btn" id="start-round-btn" onclick="launchGameFromMenu()">▶ Start 2:00 Class Period</button>
-    <div class="menu-bottom">16 simulated classmates · 6 playable mini-games · Offline arcade</div><button type="button" class="device-switch" id="device-switch" onclick="showDeviceMenu()">Change device</button>
+    <div class="menu-bottom">16 simulated classmates · 6 playable mini-games · Offline arcade</div><div class="menu-tools"><button type="button" class="device-switch" id="device-switch" onclick="showDeviceMenu()">Change device</button><button type="button" id="update-log-btn" onclick="openUpdateLog()">📋 Update Log <span class="new-dot">● NEW</span></button></div>
   </div>
 </div>
 
@@ -1491,7 +1523,13 @@ function radarClosePreview(){$('radar-preview').classList.remove('open');radarPr
 function radarStatus(s,now){if(s.office)return ['office','In office',''];if(s.quizKicked&&quizMode)return ['kicked','Kicked',''];if(s.locked)return ['locked','Locked',Math.max(0,Math.ceil((s.lockUntil-now)/1000))+'s'];if(s.status==='bad'){let secs=Math.max(0,Math.ceil(((s.neglectDeadline||now+NEGLECT_LIMIT)-now)/1000));let name=quizMode&&s.quizHidden?'Tab closed':s.label.replace(/^[^\p{L}\p{N}]+/u,'').replace(/^(Playing|Watching|Scrolling through|Using|Chatting on|Streaming|Searching for)\s+/i,'');return [s.warned?'warned':secs<=10?'bad urgent':'bad',name,secs+'s'];}if(s.warned)return ['warned','Warned',''];if(quizMode)return [s.quizFast?'fast':'good',s.quizFast?'Fast answer':s.quizAnswered?'Answered':'Thinking',s.quizPoints+' pts'];return ['good','Working',''];}
 function radarRender(){if(!radarActive()||!running)return;const now=gameNow(),grid=$('radar-grid');let bad=0,good=0,locked=0,office=0,kicked=0;
 for(const s of students){const [status,label,clock]=radarStatus(s,now);if(s.office)office++;else if(quizMode&&s.quizKicked)kicked++;else if(s.locked)locked++;else if(s.status==='bad')bad++;else good++;
-let tile=$('radar-tile-'+s.id);if(!tile){tile=document.createElement('button');tile.type='button';tile.id='radar-tile-'+s.id;tile.innerHTML='<span class="radar-name"></span><span class="radar-activity"></span><span class="radar-time"></span>';tile.onclick=()=>radarSet(s.id);grid.appendChild(tile);}const cl='radar-tile '+status+(radarSelected===s.id?' selected':'');if(tile.className!==cl)tile.className=cl;const vals=[s.name,label,clock+(s.lockCount?' · '+s.lockCount+'/3':'')];for(let i=0;i<3;i++)if(tile.children[i].textContent!==vals[i])tile.children[i].textContent=vals[i];tile.setAttribute('aria-label',s.name+', '+label+', '+clock+', '+s.lockCount+' strikes');tile.setAttribute('aria-pressed',String(radarSelected===s.id));}
+let tile=$('radar-tile-'+s.id);if(!tile){tile=document.createElement('button');tile.type='button';tile.id='radar-tile-'+s.id;tile.innerHTML='<span class="radar-name"></span><span class="radar-activity"></span><span class="radar-time"></span>';tile.onclick=()=>radarSet(s.id);grid.appendChild(tile);}const cl='radar-tile '+status+(radarSelected===s.id?' selected':'');if(tile.className!==cl)tile.className=cl;
+const lastStatus=tile.dataset.visualStatus;
+if(lastStatus&&lastStatus!==status&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&!rotationPaused()&&typeof tile.animate==='function'){tile.getAnimations?.().forEach(a=>{if(a.id==='radar-status-change')a.cancel();});const flash=tile.animate([{opacity:.55},{opacity:1}],{duration:220,easing:'ease-out'});flash.id='radar-status-change';}
+tile.dataset.visualStatus=status;
+const seconds=parseInt(clock,10),fraction=(s.locked||s.status==='bad')&&clock.endsWith('s')?Math.max(0,Math.min(1,seconds/(s.locked?10:30))):0;
+const progress=String(fraction);if(tile.style.getPropertyValue('--radar-progress')!==progress)tile.style.setProperty('--radar-progress',progress);
+const vals=[s.name,label,clock+(s.lockCount?' · '+s.lockCount+'/3':'')];for(let i=0;i<3;i++)if(tile.children[i].textContent!==vals[i])tile.children[i].textContent=vals[i];tile.setAttribute('aria-label',s.name+', '+label+', '+clock+', '+s.lockCount+' strikes');tile.setAttribute('aria-pressed',String(radarSelected===s.id));}
 const put=(id,val)=>{if($(id).textContent!==val)$(id).textContent=val;};put('radar-good','✓ '+good+' working');put('radar-bad','! '+bad+' off-task');put('radar-locked','🔒 '+locked);put('radar-office','Office '+office+(kicked?' · '+kicked+' kicked':''));put('radar-unfair','Unfair '+unfairLocks+'/3');put('radar-neglect','Neglect '+neglectStrikes+'/5');const cooldown=Math.max(0,Math.ceil((teacherLockCooldownUntil-now)/1000));put('radar-cooldown',cooldown?'Locks paused '+cooldown+'s':'Locks ready');$('radar-cooldown').classList.toggle('danger-text',!!cooldown);$('radar-unfair').classList.toggle('danger-text',unfairLocks>=2);$('radar-neglect').classList.toggle('danger-text',neglectStrikes>=4);$('radar-next').disabled=!bad;$('radar-quiz-mini').hidden=!quizMode;$('radar-quiz-actions').hidden=!quizMode;if(quizMode)put('radar-quiz-text',$('quiz-number').textContent+' · '+$('quiz-clock').textContent+' · '+$('quiz-question').textContent);
 const s=students[radarSelected];if(!s)return;const [status,label,clock]=radarStatus(s,now);put('radar-selected-name',s.name+' · '+label);put('radar-selected-info',(clock?clock+' · ':'')+s.lockCount+'/3 locks'+(quizMode?' · '+s.quizPoints+' quiz pts':''));const unavailable=s.office||s.locked||(quizMode&&s.quizKicked);$('radar-warn').disabled=unavailable||s.warned;$('radar-force').disabled=unavailable||s.status!=='bad';$('radar-lock').disabled=unavailable||!!cooldown;put('radar-lock',cooldown?'Wait '+cooldown+'s':'Lock');$('radar-inspect').disabled=unavailable;$('radar-deduct').disabled=unavailable||s.quizPenalized;$('radar-kick').disabled=unavailable;
 if($('radar-preview').classList.contains('open')){const key=[s.id,s.screenType,s.status,s.locked,s.office,s.warned,s.quizHidden,s.quizAnswered,s.quizKicked].join('|');if(key!==radarPreviewKey){radarPreviewKey=key;$('radar-preview-body').innerHTML=getScreenVisual(s);}put('radar-preview-name',s.name+' · '+label);put('radar-preview-label',label+(clock?' · '+clock:''));}}
@@ -1540,6 +1578,24 @@ function syncRotation(){
 $('rotate-back').addEventListener('click',()=>{if(running)openMainMenu();else{pendingLandscapeStart=false;hideRotationWarning();$('start-round-btn').focus({preventScroll:true});}});
 if(portraitQuery.addEventListener)portraitQuery.addEventListener('change',syncRotation);else portraitQuery.addListener(syncRotation);
 window.addEventListener('resize',syncRotation,{passive:true});window.addEventListener('orientationchange',syncRotation,{passive:true});
+</script>
+
+<dialog id="update-log" aria-labelledby="update-log-title">
+  <div class="log-head"><h2 id="update-log-title">📋 Update Log</h2><button type="button" id="update-log-close" onclick="closeUpdateLog()" aria-label="Close update log">✕ Close</button></div>
+  <div class="log-body">
+    <article><div class="log-latest">LATEST UPDATE · MOBILE POLISH</div><h3>Mobile animation update</h3><ul><li>Animated student status changes, urgent alerts and lock indicators.</li><li>Countdown bars for off-task and locked students.</li><li>Smoother screen previews, quiz panels, menus and touch feedback.</li><li>Added this Update Log for PC and mobile.</li></ul></article>
+    <article><h3>Landscape &amp; Classroom Radar</h3><ul><li>All 16 students in a compact landscape radar with a shared action bar and Most Urgent button.</li><li>Rotate-phone warning and paused classroom timers in portrait.</li><li>Full animated student screen available by tapping Screen.</li></ul></article>
+    <article><h3>PC &amp; Mobile support</h3><ul><li>Device selection, mobile touch controls, swipe Snake, touch Pong and drawing.</li><li>Responsive menus, Quick Hide button and iPhone safe-area adjustments.</li></ul></article>
+    <article><h3>Kahoot &amp; Quick Mode</h3><ul><li>Teacher-only simulated quizzes, cheating investigations, leaderboard and podium.</li><li>50-second Quick Mode or two-minute Standard Mode across all four difficulties.</li></ul></article>
+    <article><h3>Principal &amp; Discipline</h3><ul><li>10-second locks, three-lock office referrals and a 30-second lock cooldown.</li><li>Three unfair locks or five neglect strikes get a teacher fired.</li><li>Student language penalties and in-game expulsion.</li></ul></article>
+    <article><h3>Arcade &amp; Classroom expansion</h3><ul><li>Six playable mini-games, chat, music, drawing and a simulated social feed.</li><li>More randomized student activities, including TikTok, Roadblox, Blox Craft 3D, Five Nights at Tung Tungs, Flappy Bird and Baldi's Basics.</li><li>Principal’s Nightmare difficulty, locked roles and creator credits.</li></ul></article>
+    <p class="log-credit">MADE BY RS MEME MAN</p>
+  </div>
+</dialog>
+<script>
+function openUpdateLog(){const dialog=document.getElementById('update-log');if(running||dialog.open)return;dialog.showModal();document.getElementById('update-log-close').focus({preventScroll:true});}
+function closeUpdateLog(){const dialog=document.getElementById('update-log');if(dialog.open)dialog.close();}
+document.getElementById('update-log').addEventListener('close',()=>document.getElementById('update-log-btn').focus({preventScroll:true}));
 </script>
 </body>
 </html>
