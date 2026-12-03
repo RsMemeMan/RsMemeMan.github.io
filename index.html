@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LineWize Simulator (Full Edition)</title>
 <style>
   * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
@@ -295,8 +295,24 @@ button{background:linear-gradient(145deg,#2369e9,#3749c8);border:1px solid #ffff
 
 #role-kahoot{grid-column:1/-1;background:linear-gradient(110deg,#27194d,#42216c);border-color:#7549b7;padding:10px}#role-kahoot.selected{background:linear-gradient(110deg,#5822a4,#7c3aed);border-color:#d8b4fe;box-shadow:0 0 22px #a855f755}#quiz-host{display:none;flex-shrink:0;border:1px solid #8059c6;border-radius:16px;background:radial-gradient(ellipse at top left,#40207e,#17152f 70%);padding:15px;box-shadow:0 12px 25px #0004}#quiz-host.active{display:block;animation:enterUp .3s ease}.quiz-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(210px,1fr);gap:14px}.quiz-top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:#ddd6fe;font-size:.8rem;font-weight:800}.quiz-top strong{color:#fff;font-size:1rem}.quiz-top span:last-child{margin-left:auto}.quiz-time{height:5px;background:#ffffff22;border-radius:8px;overflow:hidden;margin:9px 0}.quiz-time i{height:100%;display:block;background:linear-gradient(90deg,#c084fc,#f9a8d4);transition:width .3s linear}.quiz-question{font-size:clamp(1.1rem,2.5vw,1.6rem);font-weight:900;margin:8px 0 12px}.quiz-answers{display:grid;grid-template-columns:1fr 1fr;gap:7px}.quiz-answer{padding:10px;border-radius:7px;display:flex;align-items:center;gap:8px;font-weight:800;min-height:42px;color:white;transition:opacity .2s,transform .2s}.quiz-answer:nth-child(1){background:#bd263e}.quiz-answer:nth-child(2){background:#2458cc}.quiz-answer:nth-child(3){background:#a96a00}.quiz-answer:nth-child(4){background:#16794a}.quiz-answer.correct{outline:3px solid #86efac;transform:scale(1.02)}.quiz-answer.dim{opacity:.45}.quiz-help{font-size:.73rem;color:#ddd6fe;margin:10px 0 0;line-height:1.45}.quiz-rank{padding:10px;background:#100c24a8;border-radius:10px}.quiz-rank h3{margin:0 0 8px;font-size:.85rem;color:#ddd6fe}.quiz-rank-row{display:flex;align-items:center;gap:8px;font-size:.76rem;padding:5px 0;border-bottom:1px solid #ffffff13}.quiz-rank-row b:last-child{margin-left:auto;color:#f9d976}.quiz-chip{color:#d8b4fe;font-size:.72rem;font-weight:800;padding:3px 0}.quiz-mini{width:100%;height:100%;background:linear-gradient(150deg,#5424a3,#2c1557);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;font-size:.72rem;font-weight:800}.quiz-mini .quiz-mini-grid{width:76%;display:grid;grid-template-columns:1fr 1fr;gap:3px}.quiz-mini-grid i{height:13px;border-radius:3px;display:block}.quiz-mini-grid i:nth-child(1){background:#e11d48}.quiz-mini-grid i:nth-child(2){background:#2563eb}.quiz-mini-grid i:nth-child(3){background:#ca8a04}.quiz-mini-grid i:nth-child(4){background:#16a34a}.quiz-mini .quiz-ok{color:#86efac}.quiz-mini .quiz-sus{color:#fcd34d}.quiz-cheat{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:8px;background:#080e1a;color:#8af2b1;font:700 .69rem monospace}.quiz-cheat b{color:#e2e8f0;font-size:.77rem}.quiz-cheat i{display:block;height:4px;background:#31c67a66;border-radius:4px;animation:typeLine 1.1s infinite alternate}.quiz-cheat i:nth-child(3){animation-delay:-.5s}.quiz-cheat i:nth-child(4){animation-delay:-.8s}.quiz-cheat.search{background:#f1f5f9;color:#1e40af}.quiz-cheat.search b{color:#18243a}.quiz-cheat.search i{background:#64748b88}.quiz-tools{display:flex;gap:5px;margin-top:5px}.quiz-tools button{flex:1;font-size:.69rem;padding:6px 3px;background:#51328e}.quiz-tools button:last-child{background:#8e3655}.quiz-tools button:disabled{opacity:.35;cursor:not-allowed}.quiz-kicked{opacity:.6}.quiz-inspector{position:fixed;inset:0;z-index:190;background:#070a16c9;display:none;align-items:center;justify-content:center;padding:20px}.quiz-inspector.open{display:flex}.quiz-inspector-card{width:min(560px,100%);background:#17243a;border:1px solid #a78bfa;padding:22px;border-radius:18px;box-shadow:0 0 50px #7c3aed55;animation:enterUp .25s ease}.quiz-inspector-card h2{margin:0 0 8px;color:#ddd6fe}.quiz-inspector-card .inspect-preview{height:190px;border:1px solid #425574;border-radius:10px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;background:#0b1220}.quiz-inspector-card p{font-size:.85rem;line-height:1.5;color:#cbd5e1}.quiz-inspector-card .inspect-actions{display:flex;gap:7px;flex-wrap:wrap}.quiz-podium{display:none;gap:7px;justify-content:center;align-items:end;margin:12px 0}.quiz-podium.active{display:flex}.quiz-podium div{background:linear-gradient(#4b2c86,#251a44);border:1px solid #9470c8;border-radius:10px;padding:10px 6px;flex:1;animation:enterUp .5s ease both}.quiz-podium div:first-child{border-color:#facc15;background:linear-gradient(#745019,#35264d);padding-top:20px}.quiz-podium b,.quiz-podium small{display:block}.quiz-podium b{color:#fef3c7;margin:4px 0}.quiz-podium small{color:#ddd6fe}.quiz-podium .podium-medal{font-size:1.7rem}.quiz-podium .podium-medal{animation:ytBounce .9s infinite alternate}@media(max-width:760px){.quiz-layout{grid-template-columns:1fr}.quiz-rank{display:none}}@media(prefers-reduced-motion:reduce){.quiz-cheat i,.quiz-podium .podium-medal{animation:none}}
 </style>
+<style>
+:root{--footer-height:36px;--safe-top:env(safe-area-inset-top,0px);--safe-left:env(safe-area-inset-left,0px);--safe-right:env(safe-area-inset-right,0px)}
+body{height:100vh;height:100dvh;height:var(--usable-height,100dvh);padding-bottom:var(--footer-height);padding-left:var(--safe-left);padding-right:var(--safe-right);padding-top:var(--safe-top);-webkit-text-size-adjust:100%;overscroll-behavior:none}
+.simulator-footer{padding-bottom:calc(9px + env(safe-area-inset-bottom,0px));padding-left:calc(12px + var(--safe-left));padding-right:calc(12px + var(--safe-right))}
+#start-menu,#end-screen,.locked-overlay,#quiz-inspector,#device-menu{bottom:var(--footer-height);top:var(--safe-top);left:var(--safe-left);right:var(--safe-right)}
+#device-menu{position:fixed;z-index:280;display:flex;align-items:center;justify-content:center;overflow:auto;padding:18px;background:radial-gradient(ellipse at 50% 25%,#263d6c,#090f20 75%)}
+#device-menu[hidden]{display:none}.device-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}.device-choice{padding:20px 10px;border:1px solid #5477b4;background:linear-gradient(150deg,#254672,#19233b);min-height:130px;display:flex;flex-direction:column;gap:7px;align-items:center;justify-content:center}.device-choice strong{font-size:1.2rem}.device-choice small{font-size:.78rem;color:#c5d5ed;font-weight:500}.device-icon{font-size:2.4rem}.device-choice.recommended{border-color:#78e3ff;box-shadow:0 0 18px #38bdf833}.device-note{color:#aabdd8;font-size:.78rem;margin:14px 0 0}.device-switch{background:#162640;margin-top:12px;font-size:.8rem}.mobile-only,#mobile-hide{display:none}.snake-pad{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,44px);gap:6px;justify-content:center}.snake-pad button{padding:0;min-height:44px;font-size:1.35rem;touch-action:manipulation}.snake-pad .up{grid-column:2}.snake-pad .left{grid-column:1;grid-row:2}.snake-pad .down{grid-column:2;grid-row:2}.snake-pad .right{grid-column:3;grid-row:2}
+#pong-canvas,#snake-canvas,#paint-canvas{touch-action:none}button,.choice-btn,.app-btn,.tab,.gtab,.mem-card,.yt-item,#game-target{-webkit-tap-highlight-color:transparent;touch-action:manipulation}#main,.menu-card,.app-content,.chat-messages,.game-box,.yt-box{-webkit-overflow-scrolling:touch}input,textarea{font-size:16px!important}.quiz-inspector-card{max-height:100%;overflow:auto}.locked-overlay{overflow:auto}.game-box canvas{max-width:100%;height:auto}#toast-area{bottom:calc(var(--footer-height) + 10px)}
+body.mobile-ui .mobile-only{display:block}body.mobile-ui .snake-pad{display:grid}body.mobile-ui #main{padding:10px;gap:10px}body.mobile-ui header{padding:7px 10px;gap:6px}body.mobile-ui header .title{font-size:1rem;width:100%}body.mobile-ui .stats{flex:1 1 100%;gap:5px;font-size:.72rem;flex-wrap:wrap}body.mobile-ui .stats .diff-badge,body.mobile-ui .timer-pill{font-size:.72rem;padding:4px 7px}body.mobile-ui .controls{flex-wrap:wrap;gap:5px;width:100%}body.mobile-ui .controls button{padding:8px;min-height:38px;font-size:.76rem}body.mobile-ui .role-locked-badge{font-size:.68rem;padding:6px}body.mobile-ui #teacher-dashboard{gap:5px}body.mobile-ui .metric{min-width:90px;flex:1;padding:6px 9px}body.mobile-ui .metric b{font-size:1rem}body.mobile-ui #teacher-dashboard .dash-label{flex-basis:100%}body.mobile-ui #teacher-view{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:9px}body.mobile-ui .card:hover{transform:none}body.mobile-ui .card-btns button,body.mobile-ui .quiz-tools button{min-height:44px;font-size:.78rem}body.mobile-ui .quiz-layout{grid-template-columns:1fr}body.mobile-ui .quiz-rank{display:block}body.mobile-ui .quiz-rank-row{padding:4px 0}body.mobile-ui .quiz-top{gap:6px}body.mobile-ui .quiz-answer{font-size:.85rem;min-width:0;overflow-wrap:anywhere}body.mobile-ui .quiz-inspector{padding:10px}body.mobile-ui .quiz-inspector-card{padding:14px}body.mobile-ui #student-view{flex-direction:column;height:auto;flex:none;gap:10px}body.mobile-ui .fake-work{min-height:0;flex:none;padding:12px;overflow:visible}body.mobile-ui .fake-work h2{font-size:1rem;margin:7px 0}body.mobile-ui .fake-work textarea{min-height:110px;height:110px;flex:none}body.mobile-ui .fake-work>div:last-child{flex-wrap:wrap;gap:6px}body.mobile-ui .distraction-panel{width:100%;max-width:none;min-width:0;min-height:0;flex:none;overflow:hidden}body.mobile-ui .distraction-panel.hidden-panel{display:none}body.mobile-ui .main-apps{grid-template-columns:repeat(3,minmax(0,1fr))}body.mobile-ui .app-btn,body.mobile-ui .gtab,body.mobile-ui .tab{min-height:44px;display:flex;align-items:center;justify-content:center;white-space:normal}body.mobile-ui .app-section.active{min-height:320px}body.mobile-ui .chat-messages{height:240px;flex:auto}body.mobile-ui .chat-input-box{flex-shrink:0}body.mobile-ui .chat-input-box button{min-height:44px}body.mobile-ui .game-box{overflow:visible;padding:10px}body.mobile-ui .game-box canvas{width:100%;max-width:400px}body.mobile-ui .app-content{overflow:visible;padding:10px}body.mobile-ui .mem-card{min-height:44px}body.mobile-ui .yt-list{max-height:240px}body.mobile-ui .menu-card{padding:16px}body.mobile-ui .menu-sub{font-size:.83rem;margin-bottom:12px}body.mobile-ui .menu-grid,body.mobile-ui .menu-diff-grid{gap:6px;margin-bottom:12px}body.mobile-ui .menu-diff-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body.mobile-ui .choice-btn{min-height:44px;padding:9px 5px;font-size:.83rem}body.mobile-ui .menu-logo{font-size:1.55rem}body.mobile-ui .play-big-btn{min-height:48px}body.mobile-ui.student-round #main{padding-bottom:66px}body.mobile-ui.student-round #mobile-hide{position:fixed;display:block;z-index:60;bottom:calc(var(--footer-height) + 7px);left:calc(var(--safe-left) + 10px);right:calc(var(--safe-right) + 10px);min-height:48px;border:1px solid #7dd3fc;background:#153d67;box-shadow:0 3px 16px #0008;font-size:.95rem}body.mobile-ui.student-round #mobile-hide.watch{background:#9f1239;border-color:#fda4af}body.mobile-ui.student-round #toast-area{bottom:calc(var(--footer-height) + 65px)}
+body.mobile-ui .card,body.mobile-ui .menu-card,body.mobile-ui #quiz-host{box-shadow:none}body.mobile-ui .card.off-task{animation:none;box-shadow:inset 0 0 0 1px #f87171}body.mobile-ui #start-menu:after,body.mobile-ui #start-menu:before,body.mobile-ui #end-screen:after,body.mobile-ui #end-screen:before,body.mobile-ui .play-big-btn{animation:none}body.mobile-ui .game-preview,body.mobile-ui .monitor-body{contain:layout paint}body.mobile-ui .card{content-visibility:auto;contain-intrinsic-size:auto 250px}
+@media(max-width:420px){.device-choice{min-height:110px;padding:13px 6px}.device-choices{gap:8px}.device-choice small{font-size:.69rem}.device-icon{font-size:2rem}}
+@media(max-height:520px){body.mobile-ui header .title{display:none}body.mobile-ui header .stats,body.mobile-ui header .controls{flex:1 1 auto;width:auto}body.mobile-ui .chaos-banner{font-size:.64rem}body.mobile-ui .menu-card{max-height:100%}body.mobile-ui .quiz-inspector-card .inspect-preview{height:110px}}
+@media(hover:none){button:hover,.choice-btn:hover,.card:hover,.mem-card:hover,.yt-item:hover{transform:none;filter:none}}
+</style>
 </head>
 <body>
+<section id="device-menu" aria-label="Choose your device"><div class="menu-card"><div class="menu-kicker">LINEWIZE SIMULATOR · FULL EDITION</div><div class="menu-logo">Choose your device</div><p class="menu-sub">Pick how you want to play. All three game modes are available on both devices.</p><div class="device-choices"><button type="button" id="device-pc" class="device-choice" onclick="chooseDevice('pc')"><span class="device-icon">🖥️</span><strong>PC</strong><small>Keyboard &amp; mouse</small></button><button type="button" id="device-mobile" class="device-choice" onclick="chooseDevice('mobile')"><span class="device-icon">📱</span><strong>Mobile</strong><small>iPhone, iPad &amp; Android</small></button></div><p id="device-recommendation" class="device-note"></p></div></section>
+<button type="button" id="mobile-hide" onclick="mobileQuickHide()">🙈 Quick Hide</button>
 <div id="start-menu">
   <div class="menu-card">
     <div class="menu-kicker">CLASSROOM SURVIVAL • FULL EDITION</div>
@@ -324,7 +340,7 @@ button{background:linear-gradient(145deg,#2369e9,#3749c8);border:1px solid #ffff
       <button type="button" class="choice-btn quick-sel" id="duration-quick" aria-pressed="false" onclick="selectMenuDuration('quick')">⚡ Quick Mode<br><small>50 seconds</small></button>
     </div>
     <button class="play-big-btn" id="start-round-btn" onclick="launchGameFromMenu()">▶ Start 2:00 Class Period</button>
-    <div class="menu-bottom">16 simulated classmates · 6 playable mini-games · Offline arcade</div>
+    <div class="menu-bottom">16 simulated classmates · 6 playable mini-games · Offline arcade</div><button type="button" class="device-switch" id="device-switch" onclick="showDeviceMenu()">Change device</button>
   </div>
 </div>
 
@@ -370,7 +386,7 @@ button{background:linear-gradient(145deg,#2369e9,#3749c8);border:1px solid #ffff
     <div class="fake-work">
       <div class="doc-topline"><span>▤ CLASS ASSIGNMENT</span><span>● LOCAL DRAFT</span></div>
       <h2>📄 History Essay: The Industrial Revolution</h2>
-      <p style="color:#475569; margin:0;">Type your essay below. Press <b>ESC</b> or click <b>Quick Hide</b> when the teacher looks!</p>
+      <p style="color:#475569; margin:0;">Type your essay below. Press <b>ESC</b> or tap <b>Quick Hide</b> when the teacher looks!</p>
       <textarea id="essay-box" placeholder="The Industrial Revolution began in the late 18th century..."></textarea>
       <div class="essay-meta"><span id="essay-words">0 words</span><span>History • Period 4</span></div>
       <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center;">
@@ -380,7 +396,7 @@ button{background:linear-gradient(145deg,#2369e9,#3749c8);border:1px solid #ffff
     </div>
 
     <div class="distraction-panel" id="distraction-panel">
-      <div class="teacher-alert" id="teacher-alert">⚠️ TEACHER IS WATCHING! PRESS ESC TO HIDE!</div>
+      <div class="teacher-alert" id="teacher-alert">⚠️ TEACHER IS WATCHING! USE QUICK HIDE!</div>
       <div class="main-apps">
         <div class="app-btn active" onclick="switchApp('chat')">💬 AI Chat</div>
         <div class="app-btn" onclick="switchApp('games')">🎮 Games (6)</div>
@@ -425,7 +441,7 @@ button{background:linear-gradient(145deg,#2369e9,#3749c8);border:1px solid #ffff
 
         <div class="game-box" id="mg-pong">
           <div style="display:flex; justify-content:space-between; width:100%; margin-bottom:6px; font-weight:bold;">
-            <span style="color:#4ade80;">🏓 Neon Pong (Move Mouse)</span>
+            <span style="color:#4ade80;">🏓 Neon Pong (Move or drag)</span>
             <span id="pong-score" style="color:#38bdf8;">Hits: 0</span>
           </div>
           <canvas id="pong-canvas" width="400" height="210"></canvas>
@@ -438,7 +454,7 @@ button{background:linear-gradient(145deg,#2369e9,#3749c8);border:1px solid #ffff
           </div>
           <div class="mem-grid" id="mem-grid"></div>
         </div>
-        <div class="game-box" id="mg-snake"><div class="mini-hud"><span>🐍 Neon Snake</span><span id="snake-score">Food: 0</span></div><canvas id="snake-canvas" width="360" height="216"></canvas><div class="app-toolbar"><button onclick="startSnake()" id="snake-start">Start / Restart</button><span class="mini-note" id="snake-note">Use arrow keys or WASD</span></div></div>
+        <div class="game-box" id="mg-snake"><div class="mini-hud"><span>🐍 Neon Snake</span><span id="snake-score">Food: 0</span></div><canvas id="snake-canvas" width="360" height="216"></canvas><div class="snake-pad mobile-only" aria-label="Snake touch controls"><button class="up" type="button" onclick="touchSnake(0,-1)" aria-label="Up">▲</button><button class="left" type="button" onclick="touchSnake(-1,0)" aria-label="Left">◀</button><button class="down" type="button" onclick="touchSnake(0,1)" aria-label="Down">▼</button><button class="right" type="button" onclick="touchSnake(1,0)" aria-label="Right">▶</button></div><div class="app-toolbar"><button onclick="startSnake()" id="snake-start">Start / Restart</button><span class="mini-note" id="snake-note">Use arrow keys or WASD</span></div></div>
         <div class="game-box" id="mg-reaction"><div class="mini-hud"><span>⚡ Reaction Lab</span><span id="reaction-best">Best: —</span></div><p class="mini-note">Wait for green, then click as fast as you can.</p><button id="reaction-pad" class="reaction-pad" onclick="reactionClick()">Click to begin</button><p id="reaction-result" class="mini-note">Test your reflexes!</p></div>
         <div class="game-box" id="mg-typing"><div class="mini-hud"><span>⌨️ Type Rush</span><span id="typing-count">Cleared: 0</span></div><p class="mini-note">Type the phrase exactly to earn points.</p><div id="typing-text" class="typing-text"></div><input id="typing-entry" class="type-entry" placeholder="Start typing here..." autocomplete="off" spellcheck="false"><button onclick="nextTyping()">New phrase</button></div>
       </div>
@@ -706,7 +722,7 @@ function selectMenuDuration(duration) {
 }
 
 function launchGameFromMenu() {
-  if (running) return;
+  if (running || !document.getElementById("device-menu").hidden) return;
   document.getElementById("start-menu").style.display = "none";
   document.getElementById("end-screen").style.display = "none";
   roundId++;
@@ -731,9 +747,12 @@ function launchGameFromMenu() {
 
   applyMenuRole();
   if(quizMode)startQuizSession();else startSession();
+  document.body.classList.toggle("student-round",mode==="student"&&running);
+  $("main").scrollTop=0;syncMobileHide();
 }
 
 function openMainMenu() {
+  document.body.classList.remove("student-round");
   closeQuizInspector();
   clearInterval(gameLoop);
   clearInterval(timerLoop);
@@ -755,6 +774,7 @@ function updateTimerDisplay() {
 
 function finishRound(sentToOffice=false,fired=false,violation=""){
   if(!running)return;
+  document.body.classList.remove("student-round");
   closeQuizInspector();
   if(quizMode&&!fired)settleQuizQuestion();
   clearInterval(timerLoop);clearInterval(gameLoop);stopLockClock();
@@ -1174,6 +1194,7 @@ function toggleDistractionPanel() {
   document.getElementById("distraction-panel").classList.toggle("hidden-panel", panelHidden);
   if(panelHidden){stopMusic();resetReaction();}
   playBeep(panelHidden ? 380 : 580, "sine", 0.08);
+  syncMobileHide();
 }
 
 document.addEventListener("keydown", (e) => {
@@ -1240,8 +1261,8 @@ const essay=$('essay-box');essay.addEventListener('input',()=>{$('essay-words').
 // Neon Snake
 const snakeCanvas=$('snake-canvas'),snakeCtx=snakeCanvas.getContext('2d');const cols=20,rows=12,cell=18;
 let snake=[],dir={x:1,y:0},nextDir=dir,food={x:12,y:6},snakePlaying=false,snakeFood=0;
-function drawSnake(){snakeCtx.fillStyle='#071523';snakeCtx.fillRect(0,0,360,216);snakeCtx.strokeStyle='#14304a';snakeCtx.lineWidth=.5;for(let x=0;x<360;x+=cell){snakeCtx.beginPath();snakeCtx.moveTo(x,0);snakeCtx.lineTo(x,216);snakeCtx.stroke();}for(let y=0;y<216;y+=cell){snakeCtx.beginPath();snakeCtx.moveTo(0,y);snakeCtx.lineTo(360,y);snakeCtx.stroke();}snakeCtx.shadowBlur=14;snakeCtx.shadowColor='#ff758f';snakeCtx.fillStyle='#ff758f';snakeCtx.beginPath();snakeCtx.arc(food.x*cell+9,food.y*cell+9,5,0,Math.PI*2);snakeCtx.fill();snake.forEach((p,i)=>{snakeCtx.shadowColor='#41f0b5';snakeCtx.shadowBlur=i===0?12:3;snakeCtx.fillStyle=i===0?'#b0ffe5':'#3dd2a1';snakeCtx.beginPath();snakeCtx.roundRect(p.x*cell+2,p.y*cell+2,14,14,4);snakeCtx.fill();});snakeCtx.shadowBlur=0;}
-function resetSnake(){snake=[{x:7,y:6},{x:6,y:6},{x:5,y:6}];dir={x:1,y:0};nextDir=dir;food={x:12,y:6};snakeFood=0;snakePlaying=false;$('snake-score').textContent='Food: 0';$('snake-note').textContent='Use arrow keys or WASD';drawSnake();}
+function drawSnake(){snakeCtx.fillStyle='#071523';snakeCtx.fillRect(0,0,360,216);snakeCtx.strokeStyle='#14304a';snakeCtx.lineWidth=.5;for(let x=0;x<360;x+=cell){snakeCtx.beginPath();snakeCtx.moveTo(x,0);snakeCtx.lineTo(x,216);snakeCtx.stroke();}for(let y=0;y<216;y+=cell){snakeCtx.beginPath();snakeCtx.moveTo(0,y);snakeCtx.lineTo(360,y);snakeCtx.stroke();}snakeCtx.shadowBlur=14;snakeCtx.shadowColor='#ff758f';snakeCtx.fillStyle='#ff758f';snakeCtx.beginPath();snakeCtx.arc(food.x*cell+9,food.y*cell+9,5,0,Math.PI*2);snakeCtx.fill();snake.forEach((p,i)=>{snakeCtx.shadowColor='#41f0b5';snakeCtx.shadowBlur=i===0?12:3;snakeCtx.fillStyle=i===0?'#b0ffe5':'#3dd2a1';snakeCtx.beginPath();if(snakeCtx.roundRect)snakeCtx.roundRect(p.x*cell+2,p.y*cell+2,14,14,4);else snakeCtx.rect(p.x*cell+2,p.y*cell+2,14,14);snakeCtx.fill();});snakeCtx.shadowBlur=0;}
+function resetSnake(){snake=[{x:7,y:6},{x:6,y:6},{x:5,y:6}];dir={x:1,y:0};nextDir=dir;food={x:12,y:6};snakeFood=0;snakePlaying=false;$('snake-score').textContent='Food: 0';$('snake-note').textContent=document.body.classList.contains('mobile-ui')?'Use arrows or swipe on the board':'Use arrow keys or WASD';drawSnake();}
 function startSnake(){if(!studentActive('games','snake'))return;resetSnake();snakePlaying=true;$('snake-note').textContent='Go! Eat the glowing food.';}
 function snakeTurn(x,y){if(x===-dir.x&&y===-dir.y)return;nextDir={x,y};}
 document.addEventListener('keydown',e=>{if(!studentActive('games','snake')||!snakePlaying||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;const keys={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]};const v=keys[e.key.toLowerCase()];if(v){e.preventDefault();snakeTurn(...v);}});
@@ -1267,11 +1288,11 @@ function appendFeed(){const post=posts[feedIndex++%posts.length];const div=docum
 function moreFeed(){if(!studentActive('feed'))return;appendFeed();appendFeed();}
 // Drawing canvas with undo
 const paint=$('paint-canvas'),paintCtx=paint.getContext('2d');let paintHistory=[],drawing=false,paintStrokes=0,strokeMoved=false;
-function paintLabel(){$('paint-note').textContent=paintStrokes+' strokes · draw with your mouse';}
+function paintLabel(){$('paint-note').textContent=paintStrokes+' strokes · draw with '+(document.body.classList.contains('mobile-ui')?'your finger':'your mouse');}
 function resetPaint(){paintCtx.clearRect(0,0,paint.width,paint.height);paintHistory=[];paintStrokes=0;drawing=false;paintLabel();}
 function snapshot(){paintHistory.push({pixels:paintCtx.getImageData(0,0,paint.width,paint.height),count:paintStrokes});if(paintHistory.length>20)paintHistory.shift();}
 function paintPoint(e){const r=paint.getBoundingClientRect();return [(e.clientX-r.left)*paint.width/r.width,(e.clientY-r.top)*paint.height/r.height];}
-paint.addEventListener('pointerdown',e=>{if(!studentActive('paint'))return;drawing=true;strokeMoved=false;paint.setPointerCapture(e.pointerId);snapshot();paintCtx.strokeStyle=$('paint-color').value;paintCtx.fillStyle=paintCtx.strokeStyle;paintCtx.lineWidth=Number($('paint-size').value);paintCtx.lineCap='round';paintCtx.lineJoin='round';const [x,y]=paintPoint(e);paintCtx.beginPath();paintCtx.arc(x,y,paintCtx.lineWidth/2,0,Math.PI*2);paintCtx.fill();paintCtx.beginPath();paintCtx.moveTo(x,y);});
+paint.addEventListener('pointerdown',e=>{if(!studentActive('paint'))return;drawing=true;strokeMoved=false;try{if(paint.setPointerCapture)paint.setPointerCapture(e.pointerId);}catch(_){}snapshot();paintCtx.strokeStyle=$('paint-color').value;paintCtx.fillStyle=paintCtx.strokeStyle;paintCtx.lineWidth=Number($('paint-size').value);paintCtx.lineCap='round';paintCtx.lineJoin='round';const [x,y]=paintPoint(e);paintCtx.beginPath();paintCtx.arc(x,y,paintCtx.lineWidth/2,0,Math.PI*2);paintCtx.fill();paintCtx.beginPath();paintCtx.moveTo(x,y);});
 paint.addEventListener('pointermove',e=>{if(!drawing||!studentActive('paint'))return;strokeMoved=true;paintCtx.lineTo(...paintPoint(e));paintCtx.stroke();});
 function finishStroke(){if(!drawing)return;drawing=false;if(studentActive('paint')){paintStrokes++;paintLabel();if(strokeMoved&&paintStrokes%3===0)awardPoints(3);}}
 paint.addEventListener('pointerup',finishStroke);paint.addEventListener('pointercancel',finishStroke);paint.addEventListener('lostpointercapture',finishStroke);
@@ -1371,8 +1392,33 @@ initStudents();
 initMemoryGame();
 </script>
 <footer class="simulator-footer">
-  <span>RUNS BEST ON GOOGLE CHROME AND FIREFOX</span>
+  <span>OPTIMIZED FOR PC &amp; MOBILE · CHROME, FIREFOX &amp; SAFARI</span>
   <span class="creator">MADE BY RS MEME MAN</span>
 </footer>
+<script>
+// Device choice and mobile controls. No external services or device data collection.
+let selectedDevice=null;
+const touchDevice=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>1&&/iPad|iPhone|Android/i.test(navigator.userAgent);
+const recommendedDevice=touchDevice?'mobile':'pc';
+$('device-'+recommendedDevice).classList.add('recommended');
+$('device-recommendation').textContent='Recommended for this device: '+(touchDevice?'Mobile':'PC')+' · you can change it anytime from the main menu.';
+function chooseDevice(device){if(running||!['pc','mobile'].includes(device))return;selectedDevice=device;document.body.classList.toggle('mobile-ui',device==='mobile');$('device-menu').hidden=true;$('device-switch').textContent=(device==='mobile'?'📱 Mobile':'🖥️ PC')+' · Change device';$('snake-note').textContent=device==='mobile'?'Use arrows or swipe on the board':'Use arrow keys or WASD';paintLabel();syncMobileHide();measureViewport();}
+function showDeviceMenu(){if(running)return;$('device-menu').hidden=false;}
+function syncMobileHide(){const b=$('mobile-hide');b.textContent=panelHidden?'👀 Show Apps':teacherWatching?'🚨 HIDE NOW!':'🙈 Quick Hide';b.classList.toggle('watch',teacherWatching&&!panelHidden);b.setAttribute('aria-pressed',String(panelHidden));}
+function mobileQuickHide(){if(!running||mode!=='student'||studentLocked)return;toggleDistractionPanel();if(panelHidden){$('main').scrollTop=0;}else{$('distraction-panel').scrollIntoView({block:'start',behavior:'auto'});}}
+new MutationObserver(syncMobileHide).observe($('stealth-status'),{childList:true,characterData:true,subtree:true,attributes:true});
+function touchSnake(x,y){if(snakePlaying&&studentActive('games','snake'))snakeTurn(x,y);}
+let snakeTouch=null;
+snakeCanvas.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||!studentActive('games','snake'))return;snakeTouch={x:e.clientX,y:e.clientY,id:e.pointerId};try{snakeCanvas.setPointerCapture(e.pointerId)}catch(_){};});
+snakeCanvas.addEventListener('pointermove',e=>{if(!snakeTouch||e.pointerId!==snakeTouch.id)return;const dx=e.clientX-snakeTouch.x,dy=e.clientY-snakeTouch.y;if(Math.max(Math.abs(dx),Math.abs(dy))<18)return;Math.abs(dx)>Math.abs(dy)?touchSnake(Math.sign(dx),0):touchSnake(0,Math.sign(dy));snakeTouch.x=e.clientX;snakeTouch.y=e.clientY;});
+['pointerup','pointercancel','lostpointercapture'].forEach(event=>snakeCanvas.addEventListener(event,()=>{snakeTouch=null;}));
+function moveTouchPong(e){if(e.pointerType==='mouse'||!studentActive('games','pong'))return;const r=pongCanvas.getBoundingClientRect();if(r.width)paddleX=Math.max(0,Math.min(320,(e.clientX-r.left)*400/r.width-40));}
+pongCanvas.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;moveTouchPong(e);try{pongCanvas.setPointerCapture(e.pointerId)}catch(_){};});pongCanvas.addEventListener('pointermove',moveTouchPong);
+// Resize to the visible iOS viewport, including browser bars and keyboard.
+function measureViewport(){const viewport=window.visualViewport;const height=viewport&&viewport.scale===1?viewport.height:window.innerHeight;document.documentElement.style.setProperty('--usable-height',Math.round(height)+'px');const foot=document.querySelector('.simulator-footer');document.documentElement.style.setProperty('--footer-height',Math.ceil(foot.getBoundingClientRect().height)+'px');}
+window.addEventListener('resize',measureViewport,{passive:true});if(window.visualViewport)window.visualViewport.addEventListener('resize',measureViewport,{passive:true});if(window.ResizeObserver)new ResizeObserver(measureViewport).observe(document.querySelector('.simulator-footer'));measureViewport();
+// Prevent the start menu from being activated beneath the device chooser by keyboard.
+const deviceMenu=$('device-menu');new MutationObserver(()=>{$('start-menu').inert=!deviceMenu.hidden;}).observe(deviceMenu,{attributes:true,attributeFilter:['hidden']});$('start-menu').inert=true;
+</script>
 </body>
 </html>
