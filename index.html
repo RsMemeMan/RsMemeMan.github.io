@@ -389,13 +389,56 @@ body:has(#rotate-warning:not([hidden])) .radar-tile::before,body:has(#rotate-war
 <style>
 .duration-grid .endless-sel{grid-column:1/-1;border-color:#526d80;background:linear-gradient(115deg,#142e30,#18263d);color:#a7f3d0;padding:8px}.duration-grid .endless-sel.selected{background:linear-gradient(115deg,#075b4c,#13496b);border-color:#5eead4;color:#fff;box-shadow:0 0 20px #2dd4bf33}#endless-menu-best{display:block;font-size:.7rem;color:#99f6e4;margin-top:3px}#round-progress.endless-progress{background:linear-gradient(90deg,#0d9488,#5eead4,#67e8f9)}#timer-display.endless-clock{color:#99f6e4;border-color:#2dd4bf;font-variant-numeric:tabular-nums}#end-survival{margin:-8px 0 12px;color:#99f6e4;font-weight:800;font-size:1rem}#end-survival[hidden]{display:none}#end-survival span{color:#a5b4fc}
 </style>
+
+<style id="performance-css">
+.performance-settings{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 12px;text-align:left;padding:10px 12px;margin:10px 0 14px;background:#101d31;border:1px solid #3a526e;border-radius:10px;font-size:.8rem;color:#dbeafe}
+.performance-settings label{font-weight:800}.performance-settings select{min-width:125px;max-width:100%;padding:7px;background:#172e49;color:#e2e8f0;border:1px solid #64748b;border-radius:7px;font:inherit}.performance-settings small{grid-column:1/-1;color:#a5c8e6;line-height:1.4}.performance-device-note{font-size:.78rem;color:#86efac;margin:6px 0 0}.performance-active{font-weight:800;color:#86efac}.performance-settings select:focus-visible{outline:2px solid #7dd3fc}
+html[data-performance="balanced"] #start-menu::before,html[data-performance="balanced"] #start-menu::after,html[data-performance="balanced"] #end-screen::before,html[data-performance="balanced"] #end-screen::after{animation:none!important}
+html[data-performance="balanced"] .card.off-task,html[data-performance="balanced"] .card:hover,html[data-performance="balanced"] .play-big-btn{animation:none!important;box-shadow:none!important}
+html[data-performance="balanced"] .monitor-body *,html[data-performance="balanced"] .monitor-body *::before,html[data-performance="balanced"] .monitor-body *::after{filter:none!important}
+html[data-performance="low"] *,html[data-performance="low"] *::before,html[data-performance="low"] *::after{animation:none!important;transition:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;scroll-behavior:auto!important;text-shadow:none!important}
+html[data-performance="low"] body,html[data-performance="low"] #start-menu,html[data-performance="low"] #end-screen,html[data-performance="low"] #device-menu{background:#101827!important}
+html[data-performance="low"] #start-menu::before,html[data-performance="low"] #start-menu::after,html[data-performance="low"] #end-screen::before,html[data-performance="low"] #end-screen::after{display:none!important}
+html[data-performance="low"] .card,html[data-performance="low"] .menu-card,html[data-performance="low"] header,html[data-performance="low"] .distraction-panel,html[data-performance="low"] .fake-work,html[data-performance="low"] .game-toast,html[data-performance="low"] .radar-tile,html[data-performance="low"] .metric,html[data-performance="low"] button{box-shadow:none!important}
+html[data-performance="low"] .card{background:#19283e}html[data-performance="low"] .card.off-task{background:#302037}html[data-performance="low"] .card.warned{border-color:#facc15}html[data-performance="low"] .card.locked{border-color:#38bdf8}
+html[data-performance="low"] button:hover,html[data-performance="low"] .card:hover,html[data-performance="low"] .choice-btn:hover{transform:none!important}
+html[data-performance="low"] .doc-line{width:75%;min-height:5px}html[data-performance="low"] .mini-eq i{transform:scaleY(.55)}html[data-performance="low"] .mini-eq i:nth-child(2n){transform:scaleY(.3)}
+html[data-performance="low"] .timer-pill.low{color:#fca5a5;border-color:#ef4444;background:#461e2e}
+/* Keep off-task colors, alerts, countdown labels and all controls readable. */
+html[data-performance="low"] .monitor-body .preview-flappy,html[data-performance="low"] .monitor-body .preview-baldi{opacity:1}
+@media(max-width:400px){.performance-settings{grid-template-columns:1fr;gap:5px}.performance-settings select{width:100%}}
+</style>
+<script>
+// Device hints are coarse and optional. All detection stays in the browser.
+const perfLevels=['low','balanced','high'];
+const perfMemory=Number(navigator.deviceMemory)||0, perfThreads=Number(navigator.hardwareConcurrency)||0;
+const perfDetected=(perfMemory&&perfMemory<=4)||(perfThreads&&perfThreads<=4)?'low':(perfMemory>8&&perfThreads>8)?'high':'balanced';
+let perfPreference='auto',perfTier=perfDetected,perfSlowWindows=0,perfAdaptive=false;
+try{const saved=localStorage.getItem('linewize-performance');if(['auto',...perfLevels].includes(saved))perfPreference=saved;}catch(e){}
+if(perfPreference!=='auto')perfTier=perfPreference;
+document.documentElement.dataset.performance=perfTier;
+const perfIsLow=()=>perfTier==='low';
+const perfNames={low:'Low / School Laptop',balanced:'Balanced',high:'High / Full Effects'};
+function perfText(el,value){if(el&&el.textContent!==String(value))el.textContent=String(value);}
+const perfMarkup=new WeakMap();
+function perfHTML(el,markup){if(el&&perfMarkup.get(el)!==markup){el.innerHTML=markup;perfMarkup.set(el,markup);}}
+function perfWidth(el,percent){if(!el)return;const step=perfIsLow()?5:1;const value=Math.max(0,Math.min(100,Math.round(percent/step)*step))+'%';if(el.style.width!==value)el.style.width=value;}
+function updatePerformanceUI(){const info=document.getElementById('performance-info'),selector=document.getElementById('performance-mode'),note=document.getElementById('performance-device-note');const label=perfNames[perfTier];const hints=[perfMemory?'~'+perfMemory+' GB RAM':'RAM unknown',perfThreads?perfThreads+' logical CPU threads':'CPU unknown'].join(' · ');if(selector)selector.value=perfPreference;perfText(info,(perfPreference==='auto'?'Auto: ':'Selected: ')+label+' · '+hints+(perfAdaptive?' · Reduced after sustained rendering lag.':'')+'.');perfText(note,'Performance: '+label+(perfPreference==='auto'?' (Auto)':' (manual)'));}
+function setPerformanceTier(tier){if(!perfLevels.includes(tier))return;perfTier=tier;document.documentElement.dataset.performance=tier;updatePerformanceUI();}
+function choosePerformance(value){if(!['auto',...perfLevels].includes(value))return;perfPreference=value;perfSlowWindows=0;perfAdaptive=false;try{localStorage.setItem('linewize-performance',value);}catch(e){}setPerformanceTier(value==='auto'?perfDetected:value);}
+// Sample rendering in short windows, not a continuous benchmark. Only auto mode
+// can downgrade; never alter simulation speed, input rules or punishment deadlines.
+function perfRecordWindow(frames,slow){if(perfPreference!=='auto'||perfTier==='low'||frames<1)return;if(slow/frames>=.25)perfSlowWindows++;else perfSlowWindows=0;if(perfSlowWindows>=2){perfSlowWindows=0;perfAdaptive=true;setPerformanceTier(perfTier==='high'?'balanced':'low');}}
+function perfSample(){if(perfPreference!=='auto'||perfTier==='low'||document.hidden||typeof requestAnimationFrame!=='function')return;let first=null,last=null,frames=0,slow=0;function frame(t){if(document.hidden||perfPreference!=='auto'||perfTier==='low')return;if(first===null){first=last=t;}else{frames++;if(t-last>45)slow++;last=t;}if(t-first<1200)requestAnimationFrame(frame);else perfRecordWindow(frames,slow);}requestAnimationFrame(frame);}
+function runArcadeLoop(tick,active,period){function step(){if(document.hidden){setTimeout(step,1000);return;}const ready=active();if(ready)tick();setTimeout(step,ready?period:250);}setTimeout(step,period);}
+</script>
 </head>
 <body>
-<section id="device-menu" aria-label="Choose your device"><div class="menu-card"><div class="menu-kicker">LINEWIZE SIMULATOR · FULL EDITION</div><div class="menu-logo">Choose your device</div><p class="menu-sub">Pick how you want to play. All three game modes are available on both devices.</p><div class="device-choices"><button type="button" id="device-pc" class="device-choice" onclick="chooseDevice('pc')"><span class="device-icon">🖥️</span><strong>PC</strong><small>Keyboard &amp; mouse</small></button><button type="button" id="device-mobile" class="device-choice" onclick="chooseDevice('mobile')"><span class="device-icon">📱</span><strong>Mobile</strong><small>iPhone, iPad &amp; Android</small></button></div><p id="device-recommendation" class="device-note"></p></div></section>
+<section id="device-menu" aria-label="Choose your device"><div class="menu-card"><div class="menu-kicker">LINEWIZE SIMULATOR · FULL EDITION</div><div class="menu-logo">Choose your device</div><p class="menu-sub">Pick how you want to play. All three game modes are available on both devices.</p><div class="device-choices"><button type="button" id="device-pc" class="device-choice" onclick="chooseDevice('pc')"><span class="device-icon">🖥️</span><strong>PC</strong><small>Keyboard &amp; mouse</small></button><button type="button" id="device-mobile" class="device-choice" onclick="chooseDevice('mobile')"><span class="device-icon">📱</span><strong>Mobile</strong><small>iPhone, iPad &amp; Android</small></button></div><p id="device-recommendation" class="device-note"></p><p id="performance-device-note" class="performance-device-note"></p></div></section>
 <button type="button" id="mobile-hide" onclick="mobileQuickHide()">🙈 Quick Hide</button>
 <div id="start-menu">
   <div class="menu-card">
-    <div class="menu-kicker hacked-update-tag">♾️ LINEWIZE ENDLESS UPDATE</div>
+    <div class="menu-kicker hacked-update-tag">⚡ LINEWIZE PERFORMANCE UPDATE</div>
     <div class="menu-logo">🛡️ LineWize Simulator <span class="beta-tag">FULL EDITION</span></div>
     <div class="menu-sub">Survive a 50-second Quick Mode, a full 2-minute class period, or an unlimited Endless Mode with escalating difficulty! Your role, difficulty and round length are locked once the period starts. Return to Menu to change them. Every screen lock lasts 10 seconds; three locks send a student to the office. Teachers are fired after 3 unfair locks or 5 neglect strikes. Respond to each off-task student within 30 seconds. Each office referral disables all screen locks for 30 seconds. Student text is monitored: swearing means an immediate office referral; typing PH or Bonnie Blue means lifetime expulsion.</div>
     
@@ -420,6 +463,7 @@ body:has(#rotate-warning:not([hidden])) .radar-tile::before,body:has(#rotate-war
       <button type="button" class="choice-btn quick-sel" id="duration-quick" aria-pressed="false" onclick="selectMenuDuration('quick')">⚡ Quick Mode<br><small>50 seconds</small></button>
       <button type="button" class="choice-btn endless-sel" id="duration-endless" aria-pressed="false" onclick="selectMenuDuration('endless')">♾️ Endless Mode<br><small>Survive escalating waves · No time limit</small><span id="endless-menu-best">Best: —</span></button>
     </div>
+    <div class="performance-settings"><label for="performance-mode">⚡ Graphics &amp; performance</label><select id="performance-mode" onchange="choosePerformance(this.value)"><option value="auto">Auto (recommended)</option><option value="low">Low / School Laptop</option><option value="balanced">Balanced</option><option value="high">High / Full Effects</option></select><small id="performance-info" aria-live="polite">Detecting performance…</small></div>
     <button class="play-big-btn" id="start-round-btn" onclick="launchGameFromMenu()">▶ Start 2:00 Class Period</button>
     <div class="menu-bottom">16 simulated classmates · 6 playable mini-games · Offline arcade</div><div class="menu-tools"><button type="button" class="device-switch" id="device-switch" onclick="showDeviceMenu()">Change device</button><button type="button" id="update-log-btn" onclick="openUpdateLog()">📋 Update Log <span class="new-dot">● NEW</span></button></div>
   </div>
@@ -600,6 +644,7 @@ function playBeep(freq, type, duration) {
     gain.connect(audioCtx.destination);
     osc.start();
     osc.stop(audioCtx.currentTime + duration);
+    osc.onended=()=>{osc.disconnect();gain.disconnect();};
   } catch (e) {}
 }
 
@@ -713,7 +758,7 @@ function updateTeacherCooldown(now=gameNow()){
   const label=document.getElementById('lock-cooldown-label');
   const value=active?seconds+'s remaining':'READY';
   if(label.textContent!==value)label.textContent=value;
-  document.getElementById('lock-cooldown-bar').style.width=(remaining/OFFICE_LOCK_COOLDOWN*100)+'%';
+  perfWidth(document.getElementById('lock-cooldown-bar'),remaining/OFFICE_LOCK_COOLDOWN*100);
   const button=document.getElementById('lock-class-btn');
   button.disabled=active;
   const buttonLabel=active?'⏳ Lock Class ('+seconds+'s)':'🔒 Lock Class';
@@ -732,7 +777,7 @@ function updateTeacherConduct(studentName=''){
   panel.classList.toggle('conduct-danger',unfairLocks>=2);
   document.getElementById('conduct-status').textContent=['GOOD STANDING','WARNING','FINAL WARNING','TERMINATED'][Math.min(unfairLocks,MAX_UNFAIR_LOCKS)];
   document.getElementById('conduct-message').textContent=unfairLocks===0?(quizMode?'Only punish confirmed misconduct. Unfair punishments cost 10 points.':'Only lock off-task students. Each unfair lock costs 10 points.'):unfairLocks===1?'Principal warning: '+studentName+(quizMode?' was not eligible for that punishment.':' was working.')+' −10 points.':unfairLocks===2?'Final warning: '+studentName+' was not eligible for that punishment. One more unfair '+(quizMode?'punishment':'lock')+' and you are fired!':(quizMode?'The principal terminated your employment for repeated unfair punishments.':'The principal terminated your employment for repeated unfair locks.');
-  panel.classList.remove('conduct-pulse');if(studentName){void panel.offsetWidth;panel.classList.add('conduct-pulse');}
+  panel.classList.remove('conduct-pulse');if(studentName&&!perfIsLow()){void panel.offsetWidth;panel.classList.add('conduct-pulse');}
 }
 function recordUnfairLock(s){
   unfairLocks++;
@@ -760,8 +805,8 @@ function renderNeglectTimer(s,now=gameNow()){
   if(!active)return;
   const remaining=Math.max(0,(s.neglectDeadline||now+NEGLECT_LIMIT)-now);
   el.classList.toggle('urgent',remaining<=10000);
-  el.querySelector('b').textContent=Math.ceil(remaining/1000)+'s';
-  el.querySelector('i').style.width=(remaining/NEGLECT_LIMIT*100)+'%';
+  perfText(el.querySelector('b'),Math.ceil(remaining/1000)+'s');
+  perfWidth(el.querySelector('i'),remaining/NEGLECT_LIMIT*100);
 }
 function updateNeglect(now=gameNow()){
   if(!running||rotationPaused()||mode!=='teacher')return;
@@ -796,7 +841,7 @@ function updateLocks(){
         if(s.lockCount>=MAX_STRIKES){s.office=true;s.warned=false;teacherLockCooldownUntil=now+OFFICE_LOCK_COOLDOWN;toast(s.name+' was sent to the office! All locks paused for 30 seconds.','bad');}
       }else{
         const el=document.getElementById('lock-clock-'+s.id),bar=document.getElementById('lock-bar-'+s.id);
-        if(el)el.textContent=Math.ceil(remaining/1000)+'s';if(bar)bar.style.width=(remaining/LOCK_DURATION*100)+'%';
+        perfText(el,Math.ceil(remaining/1000)+'s');perfWidth(bar,remaining/LOCK_DURATION*100);
       }
     });
     const cooldownChanged=updateTeacherCooldown(now);
@@ -804,8 +849,8 @@ function updateLocks(){
     updateNeglect(now);
   }else if(studentLocked){
     const remaining=Math.max(0,playerLockUntil-now);
-    document.getElementById('player-lock-countdown').textContent=Math.ceil(remaining/1000)+'s';
-    document.getElementById('player-lock-progress').style.width=(remaining/LOCK_DURATION*100)+'%';
+    perfText(document.getElementById('player-lock-countdown'),Math.ceil(remaining/1000)+'s');
+    perfWidth(document.getElementById('player-lock-progress'),remaining/LOCK_DURATION*100);
     if(remaining===0){
       if(teacherCatches>=MAX_STRIKES){finishRound(true);return;}
       unlockStudentScreen();toast('Screen unlocked. Stay out of trouble!','good');playBeep(660,'sine',.12);
@@ -834,7 +879,7 @@ function selectMenuDiff(diff) {
 }
 
 function selectMenuDuration(duration) {
-  if (running || !Object.hasOwn(ROUND_LENGTHS,duration)) return;
+  if (running || !Object.prototype.hasOwnProperty.call(ROUND_LENGTHS,duration)) return;
   menuDuration = duration;
   for (const choice of Object.keys(ROUND_LENGTHS)) {
     const button=document.getElementById('duration-'+choice);
@@ -1061,10 +1106,10 @@ function startSession() {
 
 function updateScore(animate) {
   const el = document.getElementById("score-display");
-  el.innerText = "Score: " + score;
+  perfText(el,"Score: " + score);
   if (animate && running && score>lastScore) {roundActions++;toast("+"+(score-lastScore)+" points","good");}
   lastScore=score;
-  if (animate) {
+  if (animate && !perfIsLow()) {
     el.classList.remove("score-pop");
     void el.offsetWidth;
     el.classList.add("score-pop");
@@ -1254,7 +1299,9 @@ function switchTab(tab) {
   renderChat();
 }
 
+function trimChat(tab){const history=chatHistory[tab],limit=perfIsLow()?40:100;if(history.length>limit)history.splice(0,history.length-limit);}
 function renderChat() {
+  trimChat(activeTab);
   const box = document.getElementById("chat-messages");
   box.innerHTML = "";
   chatHistory[activeTab].forEach(m => {
@@ -1280,7 +1327,7 @@ function sendPlayerChat() {
     if(!running || currentRound!==roundId) return;
     const responder = studentNames[Math.floor(Math.random() * studentNames.length)];
     const pool = aiReplies[chatTab];
-    chatHistory[chatTab].push({ sender: responder, text: pool[Math.floor(Math.random() * pool.length)] });
+    chatHistory[chatTab].push({ sender: responder, text: pool[Math.floor(Math.random() * pool.length)] });trimChat(chatTab);
     playBeep(550, "sine", 0.08);
     if (mode === "student" && activeApp === "chat") renderChat();
   }, 800);
@@ -1303,13 +1350,14 @@ pongCanvas.addEventListener("mousemove", (e) => {
   const rect = pongCanvas.getBoundingClientRect();
   paddleX = Math.max(0, Math.min(320, (e.clientX - rect.left)*400/rect.width - 40));
 });
-setInterval(() => {
-  if (!studentActive("games","pong")) return;
+let perfPongFrame=0;
+runArcadeLoop(() => {
+  if(!perfIsLow()||perfPongFrame++%2===0){
   pCtx.clearRect(0, 0, 400, 210);
   pCtx.fillStyle = "#38bdf8";
   pCtx.fillRect(paddleX, 192, 80, 10);
   pCtx.fillStyle = "#facc15";
-  pCtx.beginPath(); pCtx.arc(ballX, ballY, 8, 0, Math.PI * 2); pCtx.fill();
+  pCtx.beginPath(); pCtx.arc(ballX, ballY, 8, 0, Math.PI * 2); pCtx.fill();}
   ballX += ballDX; ballY += ballDY;
   if (ballX < 8 || ballX > 392) ballDX = -ballDX;
   if (ballY < 8) ballDY = -ballDY;
@@ -1318,7 +1366,7 @@ setInterval(() => {
     document.getElementById("pong-score").innerText = "Hits: " + pongHits;
     playBeep(740, "sine", 0.06);
   } else if (ballY > 210) { ballX = 200; ballY = 80; ballDY = -3; }
-}, 25);
+},()=>studentActive("games","pong"),25);
 
 function initMemoryGame() {
   const icons = ["🚀","🚀","🍕","🍕","🎮","🎮","🐶","🐶","⚡","⚡","🏀","🏀"].sort(() => Math.random() - 0.5);
@@ -1372,7 +1420,7 @@ function runStudentModeTick(diff) {
     const who = studentNames[Math.floor(Math.random() * studentNames.length)];
     const line = aiReplies[t][Math.floor(Math.random() * aiReplies[t].length)];
     chatHistory[t].push({ sender: who, text: line });
-    if(endlessMode&&chatHistory[t].length>100)chatHistory[t].splice(0,chatHistory[t].length-100);
+    trimChat(t);
     if (t === activeTab && activeApp === "chat" && !panelHidden) renderChat();
   }
   if (activeApp === "youtube" && !panelHidden && !studentLocked) { score += 1; updateScore(false); }
@@ -1428,12 +1476,12 @@ const essay=$('essay-box');essay.addEventListener('input',()=>{$('essay-words').
 // Neon Snake
 const snakeCanvas=$('snake-canvas'),snakeCtx=snakeCanvas.getContext('2d');const cols=20,rows=12,cell=18;
 let snake=[],dir={x:1,y:0},nextDir=dir,food={x:12,y:6},snakePlaying=false,snakeFood=0;
-function drawSnake(){snakeCtx.fillStyle='#071523';snakeCtx.fillRect(0,0,360,216);snakeCtx.strokeStyle='#14304a';snakeCtx.lineWidth=.5;for(let x=0;x<360;x+=cell){snakeCtx.beginPath();snakeCtx.moveTo(x,0);snakeCtx.lineTo(x,216);snakeCtx.stroke();}for(let y=0;y<216;y+=cell){snakeCtx.beginPath();snakeCtx.moveTo(0,y);snakeCtx.lineTo(360,y);snakeCtx.stroke();}snakeCtx.shadowBlur=14;snakeCtx.shadowColor='#ff758f';snakeCtx.fillStyle='#ff758f';snakeCtx.beginPath();snakeCtx.arc(food.x*cell+9,food.y*cell+9,5,0,Math.PI*2);snakeCtx.fill();snake.forEach((p,i)=>{snakeCtx.shadowColor='#41f0b5';snakeCtx.shadowBlur=i===0?12:3;snakeCtx.fillStyle=i===0?'#b0ffe5':'#3dd2a1';snakeCtx.beginPath();if(snakeCtx.roundRect)snakeCtx.roundRect(p.x*cell+2,p.y*cell+2,14,14,4);else snakeCtx.rect(p.x*cell+2,p.y*cell+2,14,14);snakeCtx.fill();});snakeCtx.shadowBlur=0;}
+function drawSnake(){snakeCtx.fillStyle='#071523';snakeCtx.fillRect(0,0,360,216);snakeCtx.strokeStyle='#14304a';snakeCtx.lineWidth=.5;for(let x=0;x<360;x+=cell){snakeCtx.beginPath();snakeCtx.moveTo(x,0);snakeCtx.lineTo(x,216);snakeCtx.stroke();}for(let y=0;y<216;y+=cell){snakeCtx.beginPath();snakeCtx.moveTo(0,y);snakeCtx.lineTo(360,y);snakeCtx.stroke();}snakeCtx.shadowBlur=perfIsLow()?0:14;snakeCtx.shadowColor='#ff758f';snakeCtx.fillStyle='#ff758f';snakeCtx.beginPath();snakeCtx.arc(food.x*cell+9,food.y*cell+9,5,0,Math.PI*2);snakeCtx.fill();snake.forEach((p,i)=>{snakeCtx.shadowColor='#41f0b5';snakeCtx.shadowBlur=perfIsLow()?0:i===0?12:3;snakeCtx.fillStyle=i===0?'#b0ffe5':'#3dd2a1';snakeCtx.beginPath();if(snakeCtx.roundRect)snakeCtx.roundRect(p.x*cell+2,p.y*cell+2,14,14,4);else snakeCtx.rect(p.x*cell+2,p.y*cell+2,14,14);snakeCtx.fill();});snakeCtx.shadowBlur=0;}
 function resetSnake(){snake=[{x:7,y:6},{x:6,y:6},{x:5,y:6}];dir={x:1,y:0};nextDir=dir;food={x:12,y:6};snakeFood=0;snakePlaying=false;$('snake-score').textContent='Food: 0';$('snake-note').textContent=document.body.classList.contains('mobile-ui')?'Use arrows or swipe on the board':'Use arrow keys or WASD';drawSnake();}
 function startSnake(){if(!studentActive('games','snake'))return;resetSnake();snakePlaying=true;$('snake-note').textContent='Go! Eat the glowing food.';}
 function snakeTurn(x,y){if(x===-dir.x&&y===-dir.y)return;nextDir={x,y};}
 document.addEventListener('keydown',e=>{if(!studentActive('games','snake')||!snakePlaying||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;const keys={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]};const v=keys[e.key.toLowerCase()];if(v){e.preventDefault();snakeTurn(...v);}});
-setInterval(()=>{if(!snakePlaying||!studentActive('games','snake'))return;dir=nextDir;const h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};const eat=h.x===food.x&&h.y===food.y;if(h.x<0||h.x>=cols||h.y<0||h.y>=rows||snake.slice(0,eat?snake.length:-1).some(p=>p.x===h.x&&p.y===h.y)){snakePlaying=false;$('snake-note').textContent='Game over — restart to try again!';playBeep(180,'triangle',.2);return;}snake.unshift(h);if(eat){snakeFood++;$('snake-score').textContent='Food: '+snakeFood;awardPoints(4);const free=[];for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)if(!snake.some(p=>p.x===x&&p.y===y))free.push({x,y});if(!free.length){snakePlaying=false;$('snake-note').textContent='You win!';return;}food=free[Math.floor(Math.random()*free.length)];}else snake.pop();drawSnake();},135);
+runArcadeLoop(()=>{dir=nextDir;const h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};const eat=h.x===food.x&&h.y===food.y;if(h.x<0||h.x>=cols||h.y<0||h.y>=rows||snake.slice(0,eat?snake.length:-1).some(p=>p.x===h.x&&p.y===h.y)){snakePlaying=false;$('snake-note').textContent='Game over — restart to try again!';playBeep(180,'triangle',.2);return;}snake.unshift(h);if(eat){snakeFood++;$('snake-score').textContent='Food: '+snakeFood;awardPoints(4);const free=[];for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)if(!snake.some(p=>p.x===x&&p.y===y))free.push({x,y});if(!free.length){snakePlaying=false;$('snake-note').textContent='You win!';return;}food=free[Math.floor(Math.random()*free.length)];}else snake.pop();drawSnake();},()=>snakePlaying&&studentActive('games','snake'),135);
 // Reaction timer
 let reactState='idle',reactTimer=null,reactStart=0,reactBest=Infinity;
 function resetReaction(){clearTimeout(reactTimer);reactState='idle';$('reaction-pad').className='reaction-pad';$('reaction-pad').textContent='Click to begin';}
@@ -1451,13 +1499,13 @@ function toggleMusic(){if(!studentActive('music'))return;if(musicTimer!==null){s
 function chooseTrack(i){if(!studentActive('music'))return;const playing=musicTimer!==null;stopMusic();trackIndex=i;$('music-title').textContent=tracks[i].name;document.querySelectorAll('.track').forEach((e,j)=>e.classList.toggle('active',i===j));if(playing)toggleMusic();}
 // Simulated social feed
 const posts=[['Mia','🐱💻','When the computer updates right before the assignment is due.'],['Leonardo','🏀🔥','That one friend who thinks every paper toss is a championship shot.'],['Zoe','📚😴','Me trying to remember what page we are on.'],['Ethan','🎮🏆','New high score in Neon Snake!'],['Lily','🍕✨','Lunch period is the real main event.'],['Adrian','🧠⚡','Reaction Lab: can you beat 250 ms?'],['Ava','🐶🎧','Official study playlist supervisor.'],['Caleb','🚀🌙','My brain in math class.'],['Sophia','🎨🌈','Rate my imaginary masterpiece.'],['Mason','⏰😵','How is there still another minute left?']];let feedIndex=0;
-function appendFeed(){const post=posts[feedIndex++%posts.length];const div=document.createElement('article');div.className='feed-post';const name=document.createElement('div');name.className='poster';name.textContent=post[0]+' · Campus Feed';const art=document.createElement('div');art.className='feed-art';art.textContent=post[1];const caption=document.createElement('p');caption.textContent=post[2];const row=document.createElement('div');row.className='app-toolbar';const like=document.createElement('button');let count=3+Math.floor(Math.random()*20),rewarded=false;like.textContent='♡ '+count+' likes';like.onclick=()=>{if(!studentActive('feed'))return;const yes=like.classList.toggle('liked');count+=yes?1:-1;like.textContent=(yes?'♥ ':'♡ ')+count+' likes';if(yes&&!rewarded){rewarded=true;awardPoints(2);}};const react=document.createElement('button');react.textContent='😂 React';react.onclick=()=>{if(!studentActive('feed')||react.disabled)return;react.disabled=true;react.textContent='😂 Reacted';awardPoints(1);};row.append(like,react);div.append(name,art,caption,row);$('feed-posts').append(div);while($('feed-posts').children.length>12)$('feed-posts').firstChild.remove();}
+function appendFeed(){const post=posts[feedIndex++%posts.length];const div=document.createElement('article');div.className='feed-post';const name=document.createElement('div');name.className='poster';name.textContent=post[0]+' · Campus Feed';const art=document.createElement('div');art.className='feed-art';art.textContent=post[1];const caption=document.createElement('p');caption.textContent=post[2];const row=document.createElement('div');row.className='app-toolbar';const like=document.createElement('button');let count=3+Math.floor(Math.random()*20),rewarded=false;like.textContent='♡ '+count+' likes';like.onclick=()=>{if(!studentActive('feed'))return;const yes=like.classList.toggle('liked');count+=yes?1:-1;like.textContent=(yes?'♥ ':'♡ ')+count+' likes';if(yes&&!rewarded){rewarded=true;awardPoints(2);}};const react=document.createElement('button');react.textContent='😂 React';react.onclick=()=>{if(!studentActive('feed')||react.disabled)return;react.disabled=true;react.textContent='😂 Reacted';awardPoints(1);};row.append(like,react);div.append(name,art,caption,row);$('feed-posts').append(div);while($('feed-posts').children.length>(perfIsLow()?6:12))$('feed-posts').firstChild.remove();}
 function moreFeed(){if(!studentActive('feed'))return;appendFeed();appendFeed();}
 // Drawing canvas with undo
 const paint=$('paint-canvas'),paintCtx=paint.getContext('2d');let paintHistory=[],drawing=false,paintStrokes=0,strokeMoved=false;
 function paintLabel(){$('paint-note').textContent=paintStrokes+' strokes · draw with '+(document.body.classList.contains('mobile-ui')?'your finger':'your mouse');}
 function resetPaint(){paintCtx.clearRect(0,0,paint.width,paint.height);paintHistory=[];paintStrokes=0;drawing=false;paintLabel();}
-function snapshot(){paintHistory.push({pixels:paintCtx.getImageData(0,0,paint.width,paint.height),count:paintStrokes});if(paintHistory.length>20)paintHistory.shift();}
+function snapshot(){paintHistory.push({pixels:paintCtx.getImageData(0,0,paint.width,paint.height),count:paintStrokes});while(paintHistory.length>(perfIsLow()?6:20))paintHistory.shift();}
 function paintPoint(e){const r=paint.getBoundingClientRect();return [(e.clientX-r.left)*paint.width/r.width,(e.clientY-r.top)*paint.height/r.height];}
 paint.addEventListener('pointerdown',e=>{if(!studentActive('paint'))return;drawing=true;strokeMoved=false;try{if(paint.setPointerCapture)paint.setPointerCapture(e.pointerId);}catch(_){}snapshot();paintCtx.strokeStyle=$('paint-color').value;paintCtx.fillStyle=paintCtx.strokeStyle;paintCtx.lineWidth=Number($('paint-size').value);paintCtx.lineCap='round';paintCtx.lineJoin='round';const [x,y]=paintPoint(e);paintCtx.beginPath();paintCtx.arc(x,y,paintCtx.lineWidth/2,0,Math.PI*2);paintCtx.fill();paintCtx.beginPath();paintCtx.moveTo(x,y);});
 paint.addEventListener('pointermove',e=>{if(!drawing||!studentActive('paint'))return;strokeMoved=true;paintCtx.lineTo(...paintPoint(e));paintCtx.stroke();});
@@ -1545,7 +1593,7 @@ function quizTick(){if(!running||rotationPaused()||!quizMode||mode!=='teacher')r
  if(now>=quizNextIncident){quizNextIncident=now+Math.max(450,difficulty[0]*endlessPressure());const offTask=students.filter(s=>quizEligible(s)&&s.status==='bad').length;if(offTask){score=Math.max(0,score-offTask*(diff==='nightmare'?3:diff==='chaos'?2:1));updateScore(false);}for(let j=0;j<difficulty[2];j++){const candidates=students.filter(s=>quizEligible(s)&&s.status==='good');if(!candidates.length)break;const pick=quizFeatured.length?quizFeatured.shift():Math.random()<.68?quizCheats[Math.floor(Math.random()*quizCheats.length)]:badActivities[Math.floor(Math.random()*badActivities.length)];if(Math.random()>difficulty[1]&&!pick.evidence)continue;const student=quizFeatured.length?candidates[0]:candidates[Math.floor(Math.random()*candidates.length)];quizIncident(student,pick);}}
  for(const s of students){if(s.quizHideAt&&now>=s.quizHideAt&&s.status==='bad'){s.quizHidden=true;s.quizHideAt=0;}if(!quizSettled)quizSubmit(s,now);}
  renderQuizHost();renderTeacherView();}
-function renderQuizHost(){if(!quizMode||!quizQuestions.length)return;const q=quizQuestions[quizIndex],now=gameNow();$('quiz-number').textContent='Question '+(endlessMode?quizQuestionNumber+' · ∞':(quizIndex+1)+'/'+quizQuestions.length);$('quiz-answered').textContent=students.filter(s=>s.quizAnswered&&!s.quizKicked&&!s.office).length+'/'+students.filter(s=>!s.quizKicked&&!s.office).length+' answered';$('quiz-clock').textContent=quizSettled?'RESULTS':Math.max(0,Math.ceil((quizQuestionEnd-2300-now)/1000))+'s';$('quiz-time-bar').style.width=Math.max(0,Math.min(100,(quizQuestionEnd-now)/(quizQuestionEnd-quizQuestionStart)*100))+'%';$('quiz-question').textContent=q[0];$('quiz-answers').innerHTML=q[1].map((a,i)=>`<div class="quiz-answer ${quizSettled?(q[2]===i?'correct':'dim'):''}"><b>${quizSymbols[i]}</b>${a}${quizSettled&&q[2]===i?' ✓':''}</div>`).join('');$('quiz-leaders').innerHTML=quizRanked().slice(0,5).map((s,i)=>`<div class="quiz-rank-row"><span>${i+1}.</span><span>${s.name}</span><b>${s.quizPoints}</b></div>`).join('');$('quiz-stats').textContent=quizConfirmed+' confirmed penalties · '+students.filter(s=>s.quizKicked).length+' kicked';}
+function renderQuizHost(){if(!quizMode||!quizQuestions.length)return;const q=quizQuestions[quizIndex],now=gameNow();perfText($('quiz-number'),'Question '+(endlessMode?quizQuestionNumber+' · ∞':(quizIndex+1)+'/'+quizQuestions.length));perfText($('quiz-answered'),students.filter(s=>s.quizAnswered&&!s.quizKicked&&!s.office).length+'/'+students.filter(s=>!s.quizKicked&&!s.office).length+' answered');perfText($('quiz-clock'),quizSettled?'RESULTS':Math.max(0,Math.ceil((quizQuestionEnd-2300-now)/1000))+'s');perfWidth($('quiz-time-bar'),(quizQuestionEnd-now)/(quizQuestionEnd-quizQuestionStart)*100);perfText($('quiz-question'),q[0]);perfHTML($('quiz-answers'),q[1].map((a,i)=>`<div class="quiz-answer ${quizSettled?(q[2]===i?'correct':'dim'):''}"><b>${quizSymbols[i]}</b>${a}${quizSettled&&q[2]===i?' ✓':''}</div>`).join(''));perfHTML($('quiz-leaders'),quizRanked().slice(0,5).map((s,i)=>`<div class="quiz-rank-row"><span>${i+1}.</span><span>${s.name}</span><b>${s.quizPoints}</b></div>`).join(''));perfText($('quiz-stats'),quizConfirmed+' confirmed penalties · '+students.filter(s=>s.quizKicked).length+' kicked');}
 function startQuizSession(){if(running)return;running=true;quizQuestionNumber=0;quizQuestions=shuffleActivities(quizBank).slice(0,endlessMode?quizBank.length:roundDuration===50?4:10);quizConfirmed=0;quizFeatured=[quizCheats[0],quizCheats[1],...shuffleActivities(quizCheats.slice(2))];quizNextIncident=gameNow()+600;updateTeacherConduct();quizStartQuestion(0);startClassTimer();startLockClock();gameLoop=setInterval(quizTick,250);playBeep(660,'sine',.18);}
 function closeQuizInspector(){quizInspected=null;$('quiz-inspector').classList.remove('open');}
 function inspectQuizStudent(id){const s=students[id];if(!running||!quizMode||!s||!quizEligible(s))return;quizInspected=id;$('inspect-name').textContent=s.name+' · Screen inspection';if(s.quizEvidence&&Math.random()<.45){s.quizHidden=true;s.quizHideAt=0;renderTeacherView();}$('inspect-preview').innerHTML=getScreenVisual(s);$('inspect-evidence').textContent=s.quizEvidence?'CONFIRMED EVIDENCE: '+s.quizEvidence+(s.quizHidden?' The student closed the suspicious tab, but the activity log retained evidence.':''):s.status==='bad'?'OFF-TASK: '+s.label+'. No quiz cheating evidence was found. Use normal classroom controls.':s.quizFast?'SUSPICIOUS SPEED ONLY: A fast answer is not proof of cheating. No unauthorized activity found.':'CLEAR: No evidence of cheating or off-task activity.';$('inspect-warn').onclick=()=>{warnStudent(id);closeQuizInspector();};$('inspect-deduct').onclick=()=>{quizPunish(id,'deduct');closeQuizInspector();};$('inspect-kick').onclick=()=>{quizPunish(id,'kick');closeQuizInspector();};$('inspect-deduct').disabled=s.quizPenalized;$('quiz-inspector').classList.add('open');}
@@ -1602,16 +1650,16 @@ function radarRender(){if(!radarActive()||!running)return;const now=gameNow(),gr
 for(const s of students){const [status,label,clock]=radarStatus(s,now);if(s.office)office++;else if(quizMode&&s.quizKicked)kicked++;else if(s.locked)locked++;else if(s.status==='bad')bad++;else good++;
 let tile=$('radar-tile-'+s.id);if(!tile){tile=document.createElement('button');tile.type='button';tile.id='radar-tile-'+s.id;tile.innerHTML='<span class="radar-name"></span><span class="radar-activity"></span><span class="radar-time"></span>';tile.onclick=()=>radarSet(s.id);grid.appendChild(tile);}const cl='radar-tile '+status+(radarSelected===s.id?' selected':'');if(tile.className!==cl)tile.className=cl;
 const lastStatus=tile.dataset.visualStatus;
-if(lastStatus&&lastStatus!==status&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&!rotationPaused()&&typeof tile.animate==='function'){tile.getAnimations?.().forEach(a=>{if(a.id==='radar-status-change')a.cancel();});const flash=tile.animate([{opacity:.55},{opacity:1}],{duration:220,easing:'ease-out'});flash.id='radar-status-change';}
+if(!perfIsLow()&&lastStatus&&lastStatus!==status&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&!rotationPaused()&&typeof tile.animate==='function'){tile.getAnimations?.().forEach(a=>{if(a.id==='radar-status-change')a.cancel();});const flash=tile.animate([{opacity:.55},{opacity:1}],{duration:220,easing:'ease-out'});flash.id='radar-status-change';}
 tile.dataset.visualStatus=status;
 const seconds=parseInt(clock,10),fraction=(s.locked||s.status==='bad')&&clock.endsWith('s')?Math.max(0,Math.min(1,seconds/(s.locked?10:30))):0;
 const progress=String(fraction);if(tile.style.getPropertyValue('--radar-progress')!==progress)tile.style.setProperty('--radar-progress',progress);
-const vals=[s.name,label,clock+(s.lockCount?' · '+s.lockCount+'/3':'')];for(let i=0;i<3;i++)if(tile.children[i].textContent!==vals[i])tile.children[i].textContent=vals[i];tile.setAttribute('aria-label',s.name+', '+label+', '+clock+', '+s.lockCount+' strikes');tile.setAttribute('aria-pressed',String(radarSelected===s.id));}
+const vals=[s.name,label,clock+(s.lockCount?' · '+s.lockCount+'/3':'')];for(let i=0;i<3;i++)if(tile.children[i].textContent!==vals[i])tile.children[i].textContent=vals[i];const aria=s.name+', '+label+', '+clock+', '+s.lockCount+' strikes',pressed=String(radarSelected===s.id);if(tile.getAttribute('aria-label')!==aria)tile.setAttribute('aria-label',aria);if(tile.getAttribute('aria-pressed')!==pressed)tile.setAttribute('aria-pressed',pressed);}
 const put=(id,val)=>{if($(id).textContent!==val)$(id).textContent=val;};put('radar-good','✓ '+good+' working');put('radar-bad','! '+bad+' off-task');put('radar-locked','🔒 '+locked);put('radar-office','Office '+office+(kicked?' · '+kicked+' kicked':''));put('radar-unfair','Unfair '+unfairLocks+'/3');put('radar-neglect','Neglect '+neglectStrikes+'/5');const cooldown=Math.max(0,Math.ceil((teacherLockCooldownUntil-now)/1000));put('radar-cooldown',cooldown?'Locks paused '+cooldown+'s':'Locks ready');$('radar-cooldown').classList.toggle('danger-text',!!cooldown);$('radar-unfair').classList.toggle('danger-text',unfairLocks>=2);$('radar-neglect').classList.toggle('danger-text',neglectStrikes>=4);$('radar-next').disabled=!bad;$('radar-quiz-mini').hidden=!quizMode;$('radar-quiz-actions').hidden=!quizMode;if(quizMode)put('radar-quiz-text',$('quiz-number').textContent+' · '+$('quiz-clock').textContent+' · '+$('quiz-question').textContent);
 const s=students[radarSelected];if(!s)return;const [status,label,clock]=radarStatus(s,now);put('radar-selected-name',s.name+' · '+label);put('radar-selected-info',(clock?clock+' · ':'')+s.lockCount+'/3 locks'+(quizMode?' · '+s.quizPoints+' quiz pts':''));const unavailable=s.office||s.locked||(quizMode&&s.quizKicked);$('radar-warn').disabled=unavailable||s.warned;$('radar-force').disabled=unavailable||s.status!=='bad';$('radar-lock').disabled=unavailable||!!cooldown;put('radar-lock',cooldown?'Wait '+cooldown+'s':'Lock');$('radar-inspect').disabled=unavailable;$('radar-deduct').disabled=unavailable||s.quizPenalized;$('radar-kick').disabled=unavailable;
 if($('radar-preview').classList.contains('open')){const key=[s.id,s.screenType,s.status,s.locked,s.office,s.warned,s.quizHidden,s.quizAnswered,s.quizKicked].join('|');if(key!==radarPreviewKey){radarPreviewKey=key;$('radar-preview-body').innerHTML=getScreenVisual(s);}put('radar-preview-name',s.name+' · '+label);put('radar-preview-label',label+(clock?' · '+clock:''));}}
 const oldRadarRender=renderTeacherView;renderTeacherView=function(){if(radarActive()&&running){radarRender();return;}oldRadarRender();};
-const oldRadarLocks=updateLocks;updateLocks=function(){oldRadarLocks();radarRender();};
+const oldRadarLocks=updateLocks;let perfRadarLast=0;updateLocks=function(){oldRadarLocks();const now=performance.now();if(!perfIsLow()||now-perfRadarLast>=200){perfRadarLast=now;radarRender();}};
 const oldRadarLaunch=launchGameFromMenu;launchGameFromMenu=function(){if(running||!$('device-menu').hidden)return;radarSelected=0;radarClosePreview();radarShowQuiz(false);document.body.classList.toggle('radar-round',selectedDevice==='mobile'&&menuRole!=='student');oldRadarLaunch();if(radarActive()&&running){radarNext();radarRender();measureViewport();}};
 const oldRadarMenu=openMainMenu;openMainMenu=function(){radarClosePreview();radarShowQuiz(false);document.body.classList.remove('radar-round');oldRadarMenu();measureViewport();};
 const oldRadarFinish=finishRound;finishRound=function(...args){radarClosePreview();radarShowQuiz(false);document.body.classList.remove('radar-round');oldRadarFinish(...args);measureViewport();};
@@ -1670,7 +1718,8 @@ window.addEventListener('resize',syncRotation,{passive:true});window.addEventLis
 <dialog id="update-log" aria-labelledby="update-log-title">
   <div class="log-head"><h2 id="update-log-title">📋 Update Log</h2><button type="button" id="update-log-close" onclick="closeUpdateLog()" aria-label="Close update log">✕ Close</button></div>
   <div class="log-body">
-    <article><div class="log-latest">LATEST UPDATE · LINEWIZE ENDLESS UPDATE</div><h3>Endless survival mode</h3><ul><li>No time limit in Teacher, Student or Kahoot Mode. Survive until you lose or choose End Run.</li><li>Every 60 seconds, a new wave increases the difficulty and returns removed classmates for the new class period. Existing teacher strikes, active student strikes and cooldowns carry over.</li><li>Survival records are saved locally for each role and starting difficulty. Kahoot questions continue indefinitely.</li><li>Matthew’s 5% simulated System32 event remains one roll per teacher-controlled round. All regular modes are unchanged.</li></ul></article>
+    <article><div class="log-latest">LATEST UPDATE · LINEWIZE PERFORMANCE UPDATE</div><h3>School laptop optimization</h3><ul><li>Auto graphics settings use approximate RAM and logical CPU thread hints. Devices reporting 4 GB or less, or four threads or fewer, start in Low mode.</li><li>Balanced and High graphics remain available. Auto can reduce effects after repeated rendering slowdowns; manual selections are remembered locally.</li><li>Low mode removes costly animations, shadows and filters, simplifies backgrounds, and reduces canvas rendering. Quiz and status updates avoid redundant DOM writes.</li><li>Arcade loops idle when not in use, with bounded chat, feed and drawing history. All game modes, 16 students, difficulty and punishment rules are preserved.</li><li>Hardware estimates may be unavailable or imprecise. No hardware information is sent anywhere.</li></ul></article>
+    <article><div class="log-latest">LINEWIZE ENDLESS UPDATE</div><h3>Endless survival mode</h3><ul><li>No time limit in Teacher, Student or Kahoot Mode. Survive until you lose or choose End Run.</li><li>Every 60 seconds, a new wave increases the difficulty and returns removed classmates for the new class period. Existing teacher strikes, active student strikes and cooldowns carry over.</li><li>Survival records are saved locally for each role and starting difficulty. Kahoot questions continue indefinitely.</li><li>Matthew’s 5% simulated System32 event remains one roll per teacher-controlled round. All regular modes are unchanged.</li></ul></article>
     <article><div class="log-latest">LINEWIZE HACKED UPDATE</div><h3>Matthew’s hacking event</h3><ul><li>Matthew may start a fictional Linux installation during Teacher or Kahoot rounds.</li><li>Press Lock 12 times in 10 seconds to stop him and send him straight to the office, triggering the 30-second lock cooldown.</li><li>Failing the challenge ends the round. A separate 5% (1-in-20) roll per teacher-controlled round can trigger a simulated System32 game over.</li><li>Works with PC and mobile, including the landscape pause. No real files or operating systems are modified.</li></ul></article>
     <article><h3>Mobile animation update</h3><ul><li>Animated student status changes, urgent alerts and lock indicators.</li><li>Countdown bars for off-task and locked students.</li><li>Smoother screen previews, quiz panels, menus and touch feedback.</li><li>Added this Update Log for PC and mobile.</li></ul></article>
     <article><h3>Landscape &amp; Classroom Radar</h3><ul><li>All 16 students in a compact landscape radar with a shared action bar and Most Urgent button.</li><li>Rotate-phone warning and paused classroom timers in portrait.</li><li>Full animated student screen available by tapping Screen.</li></ul></article>
@@ -1751,6 +1800,11 @@ function pressHackLock(){
   closeHackChallenge();updateTeacherCooldown();score+=20;updateScore(true);renderTeacherView();if(quizMode)renderQuizHost();
   toast('Matthew was sent straight to the office! All locks paused for 30 seconds.','good');playBeep(880,'sine',.15);
 }
+</script>
+<script>
+updatePerformanceUI();
+setTimeout(perfSample,1500);
+setInterval(perfSample,10000);
 </script>
 </body>
 </html>
