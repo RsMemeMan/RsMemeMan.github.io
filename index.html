@@ -491,6 +491,15 @@ html:is([data-preview-motion="off"],[data-preview-motion="lite"]) :is(.monitor-b
 html[data-preview-motion="lite"] :is(.monitor-body,.inspect-preview) .tt-reels{animation-timing-function:steps(2,end)!important}
 .performance-settings .motion-label{padding-top:6px;border-top:1px solid #334a63}.performance-settings #screen-motion-mode{margin-top:4px}
 </style>
+
+<style id="chaos-preview-styles">
+.arcade-new{position:relative;width:100%;height:100%;overflow:hidden;background:#15243d}.arcade-new svg{position:absolute;width:100%;height:100%;inset:0;display:block}.arcade-new .preview-hud{z-index:2;font-size:clamp(6px,1vw,9px);text-shadow:0 1px 2px #000}.arcade-motion{transform-box:fill-box;transform-origin:center;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate}.arcade-hop{animation-name:arcadeHop;animation-duration:1.2s}.arcade-slide{animation-name:arcadeSlide;animation-duration:2s}.arcade-swing{animation-name:arcadeSwing;animation-duration:1s}.arcade-approach{animation-name:arcadeApproach;animation-duration:2.6s}.arcade-pop{animation-name:arcadePop;animation-duration:.8s}.arcade-shot{animation-name:arcadeShot;animation-duration:1.4s}
+@keyframes arcadeHop{0%{transform:translate(0,0)}50%{transform:translate(13px,-19px) rotate(12deg)}100%{transform:translate(26px,0)}}@keyframes arcadeSlide{from{transform:translateX(-7px)}to{transform:translateX(20px)}}@keyframes arcadeSwing{from{transform:rotate(-13deg)}to{transform:rotate(28deg)}}@keyframes arcadeApproach{from{transform:scale(.78)}to{transform:scale(1.17)}}@keyframes arcadePop{from{transform:scale(.91)}to{transform:scale(1.05)}}@keyframes arcadeShot{0%{transform:translate(0,0)}50%{transform:translate(27px,-25px)}100%{transform:translate(55px,-7px)}}
+html[data-preview-motion="lite"] :is(.monitor-body,.inspect-preview) .arcade-motion{animation:arcadeSlide 2.4s steps(12,end) infinite alternate!important}html[data-preview-motion="lite"] :is(.monitor-body,.inspect-preview) .arcade-hop{animation:arcadeHop 2s steps(14,end) infinite alternate!important}html[data-preview-motion="lite"] :is(.monitor-body,.inspect-preview) .arcade-swing{animation:arcadeSwing 1.6s steps(10,end) infinite alternate!important}html[data-preview-motion="lite"] :is(.monitor-body,.inspect-preview) .arcade-approach{animation:arcadeApproach 3s steps(12,end) infinite alternate!important}html[data-preview-motion="lite"] :is(.monitor-body,.inspect-preview) .arcade-pop{animation:arcadePop 1.3s steps(8,end) infinite alternate!important}html[data-preview-motion="lite"] :is(.monitor-body,.inspect-preview) .arcade-shot{animation:arcadeShot 2s steps(14,end) infinite alternate!important}
+.fake-verify{width:100%;margin-top:5px;background:#27547d;font-size:.78rem;padding:6px}.fake-lock-visual small{font-weight:bold}.fake-lock-visual .lock-progress i{background:#38bdf8}
+#dashboard-crash[hidden]{display:none!important}#dashboard-crash{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;background:#0755ac;color:white;padding:clamp(12px,5vw,45px);overflow:auto}#dashboard-crash .crash-content{width:min(580px,100%);font-family:'Segoe UI',sans-serif}#dashboard-crash h2{font-size:clamp(20px,5vw,35px);margin:6px 0}#dashboard-crash .crash-face{font-size:clamp(35px,9vw,74px);line-height:1}#dashboard-crash p{margin:9px 0;font-size:clamp(13px,2.3vw,19px)}#dashboard-crash .crash-track{height:6px;background:#ffffff4d;border-radius:8px;overflow:hidden;margin:12px 0}#dashboard-crash .crash-track i{display:block;width:0;height:100%;background:white}#dashboard-crash small{display:block;font-size:12px;color:#dbeafe}#dashboard-crash .crash-code{font:12px monospace;margin-top:12px}@media(max-height:420px){#dashboard-crash .crash-content{max-width:520px}#dashboard-crash .crash-face{font-size:36px}#dashboard-crash p{margin:5px 0}}
+</style>
+
 </head>
 <body>
 <section id="device-menu" aria-label="Choose your device"><div class="menu-card"><div class="menu-kicker">LINEWIZE SIMULATOR · FULL EDITION</div><div class="menu-logo">Choose your device</div><p class="menu-sub">Pick how you want to play. All three game modes are available on both devices.</p><div class="device-choices"><button type="button" id="device-pc" class="device-choice" onclick="chooseDevice('pc')"><span class="device-icon">🖥️</span><strong>PC</strong><small>Keyboard &amp; mouse</small></button><button type="button" id="device-mobile" class="device-choice" onclick="chooseDevice('mobile')"><span class="device-icon">📱</span><strong>Mobile</strong><small>iPhone, iPad &amp; Android</small></button></div><p id="device-recommendation" class="device-note"></p><p id="performance-device-note" class="performance-device-note"></p></div></section>
@@ -736,13 +745,24 @@ const badActivities = [
   { type: "tungtungs", url: "sim://five-nights-at-tung-tungs", label: "🌙 Playing Five Nights at Tung Tungs" },
   { type: "tiktok", url: "sim://tiktok", label: "📱 Scrolling TikTok" },
   { type: "flappybird", url: "sim://flappy-bird", label: "🐦 Playing Flappy Bird" },
-  { type: "baldisbasics", url: "sim://baldis-basics", label: "📏 Playing Baldi’s Basics" }
+  { type: "baldisbasics", url: "sim://baldis-basics", label: "📏 Playing Baldi’s Basics" },
+  {"type": "geometrydash", "url": "sim://geometry-dash", "label": "🔷 Playing Geometry Dash"},
+  {"type": "fortnite", "url": "sim://fortnite", "label": "🎮 Playing Fortnite"},
+  {"type": "minecraft", "url": "sim://minecraft", "label": "⛏️ Playing Minecraft"},
+  {"type": "subwaysurfers", "url": "sim://subway-surfers", "label": "🚆 Playing Subway Surfers"},
+  {"type": "granny", "url": "sim://granny", "label": "🕯️ Playing Granny"},
+  {"type": "cookieclicker", "url": "sim://cookie-clicker", "label": "🍪 Playing Cookie Clicker"},
+  {"type": "fnaf", "url": "sim://five-nights-at-freddys", "label": "🐻 Playing Five Nights at Freddy’s"},
+  {"type": "basketballstars", "url": "sim://basketball-stars", "label": "🏀 Playing Basketball Stars"},
+  {"type": "googlesnake", "url": "sim://google-snake", "label": "🐍 Playing Google Snake"}
 ];
 
 // Feature the two new previews early in every teacher round, then rotate
 // through all available activities in a shuffled, non-repeating deck.
 const featuredActivityTypes = new Set(['flappybird', 'baldisbasics']);
+const newArcadeTypes = new Set(["geometrydash", "fortnite", "minecraft", "subwaysurfers", "granny", "cookieclicker", "fnaf", "basketballstars", "googlesnake"]);
 let featuredActivityQueue = [];
+let quizArcadeDeck=[];
 let activityDeck = [];
 function shuffleActivities(items) {
   const shuffled = items.slice();
@@ -754,7 +774,7 @@ function shuffleActivities(items) {
 }
 function resetActivityRotation() {
   featuredActivityQueue = shuffleActivities(badActivities.filter(a => featuredActivityTypes.has(a.type)));
-  activityDeck = shuffleActivities(badActivities.filter(a => !featuredActivityTypes.has(a.type)));
+  activityDeck = [...shuffleActivities(badActivities.filter(a=>newArcadeTypes.has(a.type))),...shuffleActivities(badActivities.filter(a=>!featuredActivityTypes.has(a.type)&&!newArcadeTypes.has(a.type)))];
 }
 function nextTeacherActivity() {
   if (featuredActivityQueue.length) return featuredActivityQueue.shift();
@@ -762,6 +782,7 @@ function nextTeacherActivity() {
   return activityDeck.shift();
 }
 let students = [];
+let dashboardCrash=null,crashInert=[];
 let score = 100;
 const ROUND_LENGTHS = {standard:120, quick:50, endless:Infinity};
 let endlessMode=false,endlessStartedAt=0,endlessElapsed=0,endlessWave=1,quizQuestionNumber=0;
@@ -890,6 +911,7 @@ function stopLockClock(){clearInterval(lockClock);lockClock=null;}
 function startLockClock(){stopLockClock();lockClock=setInterval(updateLocks,100);}
 function updateLocks(){
   if(!running||rotationPaused())return;
+  if(dashboardCrash)updateDashboardCrash();
   if(hackChallenge){renderHackChallenge();if(!running)return;}
   const now=gameNow();
   if(mode==='teacher'){
@@ -958,6 +980,7 @@ function launchGameFromMenu() {
   document.getElementById("end-screen").style.display = "none";
   roundId++;
   clearPrincipalInspection();
+  clearDashboardCrash();
   quizMode=menuRole==="kahoot";
   closeQuizInspector();
   resetRound();
@@ -984,6 +1007,7 @@ function launchGameFromMenu() {
   if(quizMode)startQuizSession();else startSession();
   scheduleHackedEvents();
   schedulePrincipalInspection();
+  scheduleChaosEvents();
   document.body.classList.toggle("student-round",mode==="student"&&running);
   $("main").scrollTop=0;syncMobileHide();
 }
@@ -992,6 +1016,7 @@ function openMainMenu() {
   if(running&&endlessMode)saveEndlessBest(Math.max(0,Math.floor((gameNow()-endlessStartedAt)/1000)));
   updateEndlessMenuBest();
   clearPrincipalInspection();
+  clearDashboardCrash();
   closeHackChallenge();
   document.body.classList.remove("student-round");
   closeQuizInspector();
@@ -1020,6 +1045,7 @@ function finishRound(sentToOffice=false,fired=false,violation=""){
   if(!running)return;
   if(endlessMode)endlessElapsed=Math.max(0,Math.floor((gameNow()-endlessStartedAt)/1000));
   clearPrincipalInspection();
+  clearDashboardCrash();
   closeHackChallenge();
   const hackedLoss=violation==='matthew-hack'||violation==='system32';
   document.body.classList.remove("student-round");
@@ -1091,11 +1117,15 @@ function initStudents() {
   }));
   renderTeacherView();
 }
+const newArcadeArt = {"geometrydash":{"name":"Geometry Dash","hud":"LEVEL 7","svg":"<rect width=\"160\" height=\"90\" fill=\"#133a80\"/><path d=\"M0 25H160M0 45H160M0 65H160M20 0V90M40 0V90M60 0V90M80 0V90M100 0V90M120 0V90M140 0V90\" stroke=\"#3057a0\"/><path d=\"M0 76H160V90H0Z\" fill=\"#101b45\"/><path d=\"M83 76l10-20 10 20m10 0 10-20 10 20\" fill=\"#e8f8ff\" stroke=\"#46c9ff\"/><g class=\"arcade-motion arcade-hop\"><rect x=\"30\" y=\"53\" width=\"22\" height=\"22\" rx=\"2\" fill=\"#ffcf35\" stroke=\"#fff\" stroke-width=\"2\"/><path d=\"M35 60h4m4 0h4m-10 8h10\" stroke=\"#162d64\" stroke-width=\"3\"/></g>"},"fortnite":{"name":"Fortnite","hud":"TOP 12","svg":"<rect width=\"160\" height=\"90\" fill=\"#95d5f7\"/><path d=\"M0 55L32 32 62 55 108 24 160 55V90H0Z\" fill=\"#699a80\"/><path d=\"M0 64Q50 50 100 63T160 64V90H0Z\" fill=\"#579738\"/><path d=\"M120 20v50m-13-40 13-21 13 21z\" stroke=\"#215c3c\" stroke-width=\"5\" fill=\"#358553\"/><path d=\"M85 65h18V51H85zM102 65h18V39h-18z\" fill=\"#a67a51\" stroke=\"#664e3c\"/><g class=\"arcade-motion arcade-slide\"><circle cx=\"48\" cy=\"43\" r=\"7\" fill=\"#e9bc83\"/><path d=\"M40 51h16l5 21H36Z\" fill=\"#3a4556\"/><path d=\"M43 72l-3 13m14-13 7 13\" stroke=\"#29374b\" stroke-width=\"5\"/><path d=\"M56 54l17 8\" stroke=\"#ffe29a\" stroke-width=\"4\"/></g><path d=\"M8 82h38\" stroke=\"#41e076\" stroke-width=\"4\"/>"},"minecraft":{"name":"Minecraft","hud":"DAY 3","svg":"<rect width=\"160\" height=\"90\" fill=\"#89c8fb\"/><path d=\"M0 60h160v30H0z\" fill=\"#986742\"/><path d=\"M0 60h160v8H0z\" fill=\"#64a43e\"/><path d=\"M20 30h10v30H20z\" fill=\"#795338\"/><path d=\"M8 20h36v25H8z\" fill=\"#43873c\"/><path d=\"M103 39h27v21h-27zM130 17h30v43h-30z\" fill=\"#946843\"/><path d=\"M103 39h27v5h-27zM130 17h30v6h-30z\" fill=\"#6eaa42\"/><path d=\"M80 39v12m-6-6h12\" stroke=\"#fff\" stroke-width=\"1.5\"/><g class=\"arcade-motion arcade-swing\"><path d=\"M107 83l27-27\" stroke=\"#815b36\" stroke-width=\"7\"/><path d=\"M117 54l22-13 14 12\" fill=\"none\" stroke=\"#a5e5eb\" stroke-width=\"7\"/></g>"},"subwaysurfers":{"name":"Subway Surfers","hud":"2,480","svg":"<rect width=\"160\" height=\"90\" fill=\"#b6dff0\"/><path d=\"M0 0h32v61H0zm128 0h32v61h-32z\" fill=\"#b87d5a\"/><path d=\"M66 25L0 90h160l-66-65z\" fill=\"#6b6873\"/><path d=\"M70 29L37 90m53-61 33 61M80 29V90\" stroke=\"#f9d8a5\" stroke-width=\"3\"/><path d=\"M105 37h30v33h-30z\" fill=\"#d94c3d\" stroke=\"#f7e1c8\" stroke-width=\"2\"/><circle cx=\"81\" cy=\"35\" r=\"4\" fill=\"#ffd84a\"/><circle cx=\"81\" cy=\"48\" r=\"5\" fill=\"#ffd84a\"/><g class=\"arcade-motion arcade-hop\"><circle cx=\"67\" cy=\"57\" r=\"7\" fill=\"#f3bb83\"/><path d=\"M59 54h16v-4H61z\" fill=\"#eb434b\"/><path d=\"M59 65h16v13H59z\" fill=\"#72b7ed\"/><path d=\"M63 78l-3 9m11-9 5 9\" stroke=\"#253553\" stroke-width=\"4\"/></g>"},"granny":{"name":"Granny","hud":"DAY 2","svg":"<rect width=\"160\" height=\"90\" fill=\"#252523\"/><path d=\"M0 0L54 24v43L0 90M160 0L106 24v43l54 23\" fill=\"#494238\"/><path d=\"M54 24h52v43H54z\" fill=\"#161615\"/><path d=\"M0 90l54-23h52l54 23\" fill=\"#62564b\"/><path d=\"M17 19L39 31v40L17 83Z\" fill=\"#332b23\" stroke=\"#9c8363\"/><g class=\"arcade-motion arcade-approach\"><ellipse cx=\"81\" cy=\"39\" rx=\"9\" ry=\"12\" fill=\"#d5c2a9\"/><circle cx=\"77\" cy=\"37\" r=\"2\" fill=\"#fff\"/><circle cx=\"85\" cy=\"37\" r=\"2\" fill=\"#fff\"/><path d=\"M72 51h18l8 27H64z\" fill=\"#96908b\"/><path d=\"M91 54l14 23\" stroke=\"#8c6749\" stroke-width=\"5\"/></g>"},"cookieclicker":{"name":"Cookie Clicker","hud":"+12 / SEC","svg":"<rect width=\"160\" height=\"90\" fill=\"#52361f\"/><path d=\"M104 19h51v65h-51z\" fill=\"#775234\"/><path d=\"M110 27h38v13h-38zM110 45h38v13h-38zM110 63h38v13h-38z\" fill=\"#c29662\"/><g class=\"arcade-motion arcade-pop\"><circle cx=\"51\" cy=\"49\" r=\"29\" fill=\"#d29a50\" stroke=\"#f4c27b\" stroke-width=\"3\"/><path d=\"M35 34l5 4-5 5-5-4zm25-3 6 6-4 5-6-5zM48 54l7 3-1 7-8-3zm20 7 6 4-5 6-5-6zM31 56l5 3-4 5-4-3z\" fill=\"#57341e\"/></g>"},"fnaf":{"name":"Five Nights at Freddy’s","hud":"3 AM","svg":"<rect width=\"160\" height=\"90\" fill=\"#111722\"/><path d=\"M0 0L48 23v45L0 90M160 0L112 23v45l48 22\" fill=\"#36383d\"/><path d=\"M48 23h64v45H48z\" fill=\"#090b12\"/><path d=\"M0 76h160v14H0z\" fill=\"#4c4245\"/><path d=\"M0 72h160\" stroke=\"#b5a2a1\" stroke-dasharray=\"8 8\" stroke-width=\"4\"/><g class=\"arcade-motion arcade-approach\"><circle cx=\"64\" cy=\"31\" r=\"7\" fill=\"#99683d\"/><circle cx=\"95\" cy=\"31\" r=\"7\" fill=\"#99683d\"/><rect x=\"65\" y=\"24\" width=\"29\" height=\"39\" rx=\"12\" fill=\"#a67a4a\"/><path d=\"M68 23h24v4H68zm6-10h12v11H74z\" fill=\"#21232d\"/><circle cx=\"73\" cy=\"40\" r=\"4\" fill=\"#fff7db\"/><circle cx=\"86\" cy=\"40\" r=\"4\" fill=\"#fff7db\"/><circle cx=\"73\" cy=\"40\" r=\"2\" fill=\"#17202b\"/><circle cx=\"86\" cy=\"40\" r=\"2\" fill=\"#17202b\"/><ellipse cx=\"80\" cy=\"53\" rx=\"11\" ry=\"7\" fill=\"#c9a572\"/><path d=\"M75 49h10\" stroke=\"#251e18\" stroke-width=\"4\"/></g><path d=\"M0 16h160M0 48h160M0 65h160\" stroke=\"#ffffff\" opacity=\".08\"/>"},"basketballstars":{"name":"Basketball Stars","hud":"21 - 18","svg":"<rect width=\"160\" height=\"90\" fill=\"#2c405b\"/><path d=\"M0 56h160v34H0z\" fill=\"#c88c4f\"/><path d=\"M0 69h160M80 56v34M110 90q-18-17 0-34\" fill=\"none\" stroke=\"#f8e3ba\" stroke-width=\"2\"/><path d=\"M129 23v52\" stroke=\"#afbac7\" stroke-width=\"5\"/><rect x=\"112\" y=\"20\" width=\"28\" height=\"20\" fill=\"#dce5ed\" stroke=\"#64748b\"/><path d=\"M107 42h18l-4 10h-10z\" fill=\"none\" stroke=\"#f6eee1\" stroke-width=\"2\"/><path d=\"M107 41h18\" stroke=\"#ea634a\" stroke-width=\"3\"/><circle cx=\"43\" cy=\"49\" r=\"7\" fill=\"#c68e64\"/><path d=\"M36 56h15l5 18H30z\" fill=\"#e44f4d\"/><path d=\"M36 74l-4 10m17-10 8 10\" stroke=\"#24334a\" stroke-width=\"5\"/><g class=\"arcade-motion arcade-shot\"><circle cx=\"59\" cy=\"51\" r=\"7\" fill=\"#f59d36\" stroke=\"#663819\"/><path d=\"M52 51h14m-7-7v14\" stroke=\"#663819\"/></g>"},"googlesnake":{"name":"Google Snake","hud":"SCORE 18","svg":"<rect width=\"160\" height=\"90\" fill=\"#9bcc61\"/><path d=\"M0 30h160m0 20H0m0 20h160M20 0v90m20 0V0m20 0v90m20 0V0m20 0v90m20 0V0m20 0v90\" stroke=\"#85b44d\" stroke-width=\"2\"/><g class=\"arcade-motion arcade-slide\"><path d=\"M31 63h38V43h23\" fill=\"none\" stroke=\"#3675da\" stroke-width=\"13\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"90\" cy=\"39\" r=\"2\" fill=\"white\"/><circle cx=\"95\" cy=\"44\" r=\"2\" fill=\"white\"/></g><circle cx=\"133\" cy=\"52\" r=\"8\" fill=\"#e84a43\"/><path d=\"M133 43q4-8 9-4\" fill=\"none\" stroke=\"#377037\" stroke-width=\"3\"/>"}};
+function arcadeScreen(type){const a=newArcadeArt[type];return `<div class="game-preview arcade-new" role="img" aria-label="${a.name} simulated game preview"><svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${a.svg}</svg><div class="preview-hud"><span>${a.name}</span><span>${a.hud}</span></div></div>`;}
 function getScreenVisual(s) {
   let warnHtml = s.warned ? `<div class="warn-popup">⚠️ TEACHER MESSAGE:<br>"Get back on task now!"</div>` : "";
   if(s.office)return `<div class="scr-office"><span class="office-icon">🚪</span><span>SENT TO THE OFFICE</span><small>${s.hackReferral?'Security incident · Immediate referral':'3/3 strikes · Out of class'}</small></div>`;
   if(s.screenType==='matthew-hack')return `<div class="hack-mini"><b>🐧 Linux installation</b><span>Fictional security incident</span><i></i><small>LOCK RESISTANCE ACTIVE</small></div>`;
   if (s.locked) return `<div class="scr-locked"><div>🔒 LOCKED${s.lockCount>=MAX_STRIKES?' · FINAL STRIKE':''}</div><div class="lock-clock" id="lock-clock-${s.id}">${Math.ceil(Math.max(0,s.lockUntil-gameNow())/1000)}s</div><div class="lock-progress"><i id="lock-bar-${s.id}" style="width:${Math.max(0,s.lockUntil-gameNow())/LOCK_DURATION*100}%"></i></div><small>${s.lockCount>=MAX_STRIKES?'Office after countdown':'Auto unlock'}</small></div>`;
+  if(s.screenType==='fake-lock'&&s.status==='bad')return warnHtml+`<div class="scr-locked fake-lock-visual"><div>🔒 LOCKED BY TEACHER</div><div class="lock-clock">10s</div><div class="lock-progress"><i style="width:100%"></i></div><small>${s.fakeRevealed?'⚠ FAKE LOCK CONFIRMED':'Auto unlock'}</small></div>`;
+  if(newArcadeArt[s.screenType]&&s.status==='bad')return warnHtml+arcadeScreen(s.screenType);
   if(quizMode && s.quizKicked)return `<div class="quiz-mini"><b>⛔ REMOVED FROM QUIZ</b><small>Player kicked by host</small></div>`;
   if(quizMode && (s.status==="good" || s.quizHidden))return warnHtml+quizNormalVisual(s);
   if(quizMode && quizCheats.some(c=>c.type===s.screenType))return warnHtml+quizCheatVisual(s);
@@ -1188,14 +1218,14 @@ function renderTeacherView() {
   document.getElementById('count-good').textContent=good;document.getElementById('count-bad').textContent=bad;document.getElementById('count-locked').textContent=locked;document.getElementById('count-office').textContent=office;document.getElementById('count-focus').textContent=(students.length-office?Math.round((good+locked)/(students.length-office)*100):100)+'%';
   const cooldown=lockCooldownActive();
   students.forEach(s => {
-    let card=document.getElementById('student-card-'+s.id);const signature=[s.status,s.screenType,s.url,s.label,s.locked,s.warned,s.lockCount,s.office,s.lockUntil,s.hackReferral,cooldown,quizMode,s.quizPoints,s.quizAnswered,s.quizCorrect,s.quizFast,s.quizHidden,s.quizKicked,s.quizPenalized,quizMode?quizIndex:0].join('|');
+    let card=document.getElementById('student-card-'+s.id);const signature=[s.status,s.screenType,s.url,s.label,s.locked,s.warned,s.lockCount,s.office,s.lockUntil,s.hackReferral,s.fakeRevealed,cooldown,quizMode,s.quizPoints,s.quizAnswered,s.quizCorrect,s.quizFast,s.quizHidden,s.quizKicked,s.quizPenalized,quizMode?quizIndex:0].join('|');
     if(card && card.dataset.signature===signature) return;
     if(!card){card=document.createElement('div');card.id='student-card-'+s.id;grid.appendChild(card);}card.dataset.signature=signature;
     card.className = "card" + (quizMode&&s.quizKicked?" quiz-kicked":"") + (s.office ? " office" : s.locked ? " locked" : s.warned ? " warned" : s.status === "bad" ? " off-task" : "");
     card.innerHTML = `
       <div style="display:flex; justify-content:space-between; font-weight:bold; font-size:0.86rem;">
         <span>💻 ${s.name}</span>
-        <span class="status-tag">${s.office ? "🚪 IN OFFICE" : quizMode&&s.quizKicked ? "⛔ KICKED" : s.locked ? "🔒 LOCKED" : s.warned ? "⚠️ WARNED" : s.status === "bad" ? "🚨 OFF-TASK" : quizMode?(s.quizFast?"⚠️ FAST ANSWER":s.quizAnswered?"✅ ANSWERED":"💭 THINKING"):"✅ WORKING"}</span>
+        <span class="status-tag">${s.office ? "🚪 IN OFFICE" : quizMode&&s.quizKicked ? "⛔ KICKED" : s.locked ? "🔒 LOCKED" : s.screenType==='fake-lock'&&s.status==='bad'&&!s.fakeRevealed ? "🔒 LOCKED?" : s.warned ? "⚠️ WARNED" : s.status === "bad" ? "🚨 OFF-TASK" : quizMode?(s.quizFast?"⚠️ FAST ANSWER":s.quizAnswered?"✅ ANSWERED":"💭 THINKING"):"✅ WORKING"}</span>
       </div>
       ${quizMode?`<div class="quiz-chip">🏆 ${s.quizPoints} quiz pts${s.quizKicked?" · REMOVED":""}</div>`:""}
       <div class="strike-row">${strikeDots(s.lockCount)}<span class="strike-label">${s.lockCount}/${MAX_STRIKES} strikes</span></div>
@@ -1205,16 +1235,17 @@ function renderTeacherView() {
           <span class="dot" style="background:#ef4444;"></span>
           <span class="dot" style="background:#f59e0b;"></span>
           <span class="dot" style="background:#22c55e;"></span>
-          <span style="margin-left:4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${s.office ? "office://principal" : s.locked ? "locked://linewize" : quizMode&&(s.status==="good"||s.quizHidden)?"sim://quiz-classroom":s.url}</span>
+          <span style="margin-left:4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${s.office ? "office://principal" : s.locked || (s.screenType==='fake-lock'&&s.status==='bad'&&!s.fakeRevealed) ? "locked://linewize" : quizMode&&(s.status==="good"||s.quizHidden)?"sim://quiz-classroom":s.url}</span>
         </div>
         <div class="monitor-body">${getScreenVisual(s)}</div>
-        <div class="monitor-label">${s.office ? "Removed for this round" : s.locked ? "10-second screen lock" : quizMode?(s.quizKicked?"Removed by host":s.quizHidden?"Quiz tab reopened · inspect activity":s.status==="good"?(s.quizFast?"Fast answer · not proof of cheating":s.quizAnswered?"Answer submitted":"Waiting for answer"):s.label):s.label}</div>
+        <div class="monitor-label">${s.office ? "Removed for this round" : s.locked ? "10-second screen lock" : s.screenType==='fake-lock'&&s.status==='bad' ? (s.fakeRevealed?"Fake lock confirmed · student off-task":"Screen says locked · verify timer") : quizMode?(s.quizKicked?"Removed by host":s.quizHidden?"Quiz tab reopened · inspect activity":s.status==="good"?(s.quizFast?"Fast answer · not proof of cheating":s.quizAnswered?"Answer submitted":"Waiting for answer"):s.label):s.label}</div>
       </div>
       <div class="card-btns">
         <button class="msg-btn" onclick="warnStudent(${s.id})" ${s.locked||s.office||(quizMode&&s.quizKicked)?'disabled':''}>💬 Warn</button>
         <button class="warn" onclick="forceBack(${s.id})" ${s.locked||s.office||(quizMode&&s.quizKicked)?'disabled':''}>↩️ Force</button>
         <button class="danger${cooldown&&!s.locked&&!s.office?' cooldown-disabled':''}" onclick="toggleLock(${s.id})" ${s.locked||s.office||cooldown||(quizMode&&s.quizKicked)?'disabled':''} ${cooldown?'title="Wait for the classroom lock cooldown to finish"':''}>${s.office?'🚪 Office':s.locked?'🔒 Wait':cooldown?'⏳ Cooldown':'🔒 Lock'}</button>
       </div>
+      ${s.screenType==='fake-lock'&&s.status==='bad'&&!s.fakeRevealed?`<button class="fake-verify" onclick="verifyFakeLock(${s.id})">🔍 Verify lock</button>`:''}
       ${quizMode?`<div class="quiz-tools"><button onclick="inspectQuizStudent(${s.id})" ${s.office||s.locked||s.quizKicked?'disabled':''}>🔍 Inspect</button><button onclick="quizPunish(${s.id},'deduct')" ${s.office||s.locked||s.quizKicked||s.quizPenalized?'disabled':''}>−500 pts</button><button onclick="quizPunish(${s.id},'kick')" ${s.office||s.locked||s.quizKicked?'disabled':''}>Kick</button></div>`:''}
     `;
     renderNeglectTimer(s);
@@ -1223,7 +1254,7 @@ function renderTeacherView() {
 
 function warnStudent(id) {
   const s = students[id];
-  if (!running || mode!=="teacher" || !s || s.office || s.locked || s.warned || (quizMode&&s.quizKicked) || hackChallenge?.student===s) return;
+  if (!running || dashboardCrash || mode!=="teacher" || !s || s.office || s.locked || s.warned || (quizMode&&s.quizKicked) || hackChallenge?.student===s) return;
   updateNeglect();if(!running)return;
   if(s.status==='bad')s.neglectDeadline=gameNow()+NEGLECT_LIMIT;
   const currentRound=roundId;
@@ -1250,7 +1281,7 @@ function warnStudent(id) {
 }
 
 function forceBack(id) {
-  if(!running || mode!=="teacher") return;
+  if(!running || dashboardCrash || mode!=="teacher") return;
   const s = students[id];
   if(!s || s.office || s.locked||(quizMode&&s.quizKicked)||hackChallenge?.student===s)return;
   updateNeglect();if(!running)return;
@@ -1269,7 +1300,7 @@ function forceBack(id) {
 }
 
 function lockStudent(s,notify=true){
-  if(!running||mode!=='teacher'||!s||hackChallenge||rotationPaused())return false;
+  if(!running||dashboardCrash||mode!=='teacher'||!s||hackChallenge||rotationPaused())return false;
   // Process any just-expired locks before accepting a new one.
   if(students.some(student=>student.locked&&student.lockUntil<=gameNow()))updateLocks();
   if(!running||lockCooldownActive()||s.office||s.locked||(quizMode&&s.quizKicked))return false;
@@ -1288,7 +1319,7 @@ function toggleLock(id){
   if(lockStudent(students[id])&&running){if(students[id].lockWasFair)playBeep(400,'square',.15);renderTeacherView();}
 }
 function lockAllStudents(){
-  if(!running||mode!=='teacher'||lockCooldownActive()||hackChallenge)return;
+  if(!running||dashboardCrash||mode!=='teacher'||lockCooldownActive()||hackChallenge)return;
   let count=0;for(const s of students){if(!running)break;if(lockStudent(s,false))count++;}
   if(count&&running){playBeep(300,'square',.3);toast(count+' students locked for 10 seconds.');renderTeacherView();}
 }
@@ -1656,14 +1687,14 @@ function settleQuizQuestion(){if(quizSettled||!quizQuestions.length)return;quizS
 function quizIncident(s,pick){s.status='bad';s.neglectDeadline=gameNow()+NEGLECT_LIMIT;s.screenType=pick.type;s.url=pick.url;s.label=pick.label;s.quizEvidence=pick.evidence||'';s.quizHidden=false;s.quizPenalized=false;s.quizHideAt=pick.evidence&&Math.random()<.4?gameNow()+2200+Math.random()*1800:0;}
 function quizTick(){if(!running||rotationPaused()||!quizMode||mode!=='teacher')return;const now=gameNow();if(now>=quizQuestionEnd-2300&&!quizSettled)settleQuizQuestion();if(now>=quizQuestionEnd){if(quizIndex+1<quizQuestions.length)quizStartQuestion(quizIndex+1);else if(endlessMode){const previous=quizQuestions[quizIndex];quizQuestions=shuffleActivities(quizBank);if(quizQuestions[0]===previous&&quizQuestions.length>1)[quizQuestions[0],quizQuestions[1]]=[quizQuestions[1],quizQuestions[0]];quizStartQuestion(0);}}
  const diff=currentDifficulty(),difficulty={chill:[3500,.52,1],normal:[2300,.8,1],chaos:[1400,.95,2],nightmare:[850,1,4]}[diff];
- if(now>=quizNextIncident){quizNextIncident=now+Math.max(450,difficulty[0]*endlessPressure());const offTask=students.filter(s=>quizEligible(s)&&s.status==='bad').length;if(offTask){score=Math.max(0,score-offTask*(diff==='nightmare'?3:diff==='chaos'?2:1));updateScore(false);}for(let j=0;j<difficulty[2];j++){const candidates=students.filter(s=>quizEligible(s)&&s.status==='good');if(!candidates.length)break;const pick=quizFeatured.length?quizFeatured.shift():Math.random()<.68?quizCheats[Math.floor(Math.random()*quizCheats.length)]:badActivities[Math.floor(Math.random()*badActivities.length)];if(Math.random()>difficulty[1]&&!pick.evidence)continue;const student=quizFeatured.length?candidates[0]:candidates[Math.floor(Math.random()*candidates.length)];quizIncident(student,pick);}}
+ if(now>=quizNextIncident){quizNextIncident=now+Math.max(450,difficulty[0]*endlessPressure());const offTask=students.filter(s=>quizEligible(s)&&s.status==='bad').length;if(offTask){score=Math.max(0,score-offTask*(diff==='nightmare'?3:diff==='chaos'?2:1));updateScore(false);}for(let j=0;j<difficulty[2];j++){const candidates=students.filter(s=>quizEligible(s)&&s.status==='good');if(!candidates.length)break;const pick=quizFeatured.length?quizFeatured.shift():Math.random()<.68?quizCheats[Math.floor(Math.random()*quizCheats.length)]:(quizArcadeDeck.length?quizArcadeDeck.shift():badActivities[Math.floor(Math.random()*badActivities.length)]);if(Math.random()>difficulty[1]&&!pick.evidence)continue;const student=quizFeatured.length?candidates[0]:candidates[Math.floor(Math.random()*candidates.length)];quizIncident(student,pick);}}
  for(const s of students){if(s.quizHideAt&&now>=s.quizHideAt&&s.status==='bad'){s.quizHidden=true;s.quizHideAt=0;}if(!quizSettled)quizSubmit(s,now);}
  renderQuizHost();renderTeacherView();}
 function renderQuizHost(){if(!quizMode||!quizQuestions.length)return;const q=quizQuestions[quizIndex],now=gameNow();perfText($('quiz-number'),'Question '+(endlessMode?quizQuestionNumber+' · ∞':(quizIndex+1)+'/'+quizQuestions.length));perfText($('quiz-answered'),students.filter(s=>s.quizAnswered&&!s.quizKicked&&!s.office).length+'/'+students.filter(s=>!s.quizKicked&&!s.office).length+' answered');perfText($('quiz-clock'),quizSettled?'RESULTS':Math.max(0,Math.ceil((quizQuestionEnd-2300-now)/1000))+'s');perfWidth($('quiz-time-bar'),(quizQuestionEnd-now)/(quizQuestionEnd-quizQuestionStart)*100);perfText($('quiz-question'),q[0]);perfHTML($('quiz-answers'),q[1].map((a,i)=>`<div class="quiz-answer ${quizSettled?(q[2]===i?'correct':'dim'):''}"><b>${quizSymbols[i]}</b>${a}${quizSettled&&q[2]===i?' ✓':''}</div>`).join(''));perfHTML($('quiz-leaders'),quizRanked().slice(0,5).map((s,i)=>`<div class="quiz-rank-row"><span>${i+1}.</span><span>${s.name}</span><b>${s.quizPoints}</b></div>`).join(''));perfText($('quiz-stats'),quizConfirmed+' confirmed penalties · '+students.filter(s=>s.quizKicked).length+' kicked');}
-function startQuizSession(){if(running)return;running=true;quizQuestionNumber=0;quizQuestions=shuffleActivities(quizBank).slice(0,endlessMode?quizBank.length:roundDuration===50?4:10);quizConfirmed=0;quizFeatured=[quizCheats[0],quizCheats[1],...shuffleActivities(quizCheats.slice(2))];quizNextIncident=gameNow()+600;updateTeacherConduct();quizStartQuestion(0);startClassTimer();startLockClock();gameLoop=setInterval(quizTick,250);playBeep(660,'sine',.18);}
+function startQuizSession(){if(running)return;running=true;quizQuestionNumber=0;quizQuestions=shuffleActivities(quizBank).slice(0,endlessMode?quizBank.length:roundDuration===50?4:10);quizConfirmed=0;quizFeatured=[quizCheats[0],quizCheats[1],...shuffleActivities(quizCheats.slice(2))];quizArcadeDeck=shuffleActivities(badActivities.filter(a=>newArcadeTypes.has(a.type)));quizNextIncident=gameNow()+600;updateTeacherConduct();quizStartQuestion(0);startClassTimer();startLockClock();gameLoop=setInterval(quizTick,250);playBeep(660,'sine',.18);}
 function closeQuizInspector(){quizInspected=null;$('quiz-inspector').classList.remove('open');}
-function inspectQuizStudent(id){const s=students[id];if(!running||!quizMode||!s||!quizEligible(s))return;quizInspected=id;$('inspect-name').textContent=s.name+' · Screen inspection';if(s.quizEvidence&&Math.random()<.45){s.quizHidden=true;s.quizHideAt=0;renderTeacherView();}$('inspect-preview').innerHTML=getScreenVisual(s);$('inspect-evidence').textContent=s.quizEvidence?'CONFIRMED EVIDENCE: '+s.quizEvidence+(s.quizHidden?' The student closed the suspicious tab, but the activity log retained evidence.':''):s.status==='bad'?'OFF-TASK: '+s.label+'. No quiz cheating evidence was found. Use normal classroom controls.':s.quizFast?'SUSPICIOUS SPEED ONLY: A fast answer is not proof of cheating. No unauthorized activity found.':'CLEAR: No evidence of cheating or off-task activity.';$('inspect-warn').onclick=()=>{warnStudent(id);closeQuizInspector();};$('inspect-deduct').onclick=()=>{quizPunish(id,'deduct');closeQuizInspector();};$('inspect-kick').onclick=()=>{quizPunish(id,'kick');closeQuizInspector();};$('inspect-deduct').disabled=s.quizPenalized;$('quiz-inspector').classList.add('open');}
-function quizPunish(id,action){const s=students[id];if(hackChallenge?.student===s)return;if(!running||!quizMode||!s||!quizEligible(s)||!['deduct','kick'].includes(action)||(action==='deduct'&&s.quizPenalized))return;updateNeglect();if(!running)return;if(!s.quizEvidence){recordUnfairLock(s);if(running)toast('No confirmed quiz cheating: unfair punishment.','bad');return;}quizConfirmed++;score+=action==='kick'?12:8;updateScore(true);if(action==='kick'){s.quizKicked=true;s.status='good';s.neglectDeadline=0;s.warned=false;clearQuizIncident(s);toast(s.name+' was kicked for confirmed cheating.','good');}else{s.quizPoints=Math.max(0,s.quizPoints-500);s.status='good';s.neglectDeadline=0;s.warned=false;clearQuizIncident(s);s.quizPenalized=true;toast(s.name+' lost 500 quiz points.','good');}renderQuizHost();renderTeacherView();}
+function inspectQuizStudent(id){const s=students[id];if(!running||dashboardCrash||!quizMode||!s||!quizEligible(s))return;if(s.screenType==='fake-lock')verifyFakeLock(id);quizInspected=id;$('inspect-name').textContent=s.name+' · Screen inspection';if(s.quizEvidence&&Math.random()<.45){s.quizHidden=true;s.quizHideAt=0;renderTeacherView();}$('inspect-preview').innerHTML=getScreenVisual(s);$('inspect-evidence').textContent=s.quizEvidence?'CONFIRMED EVIDENCE: '+s.quizEvidence+(s.quizHidden?' The student closed the suspicious tab, but the activity log retained evidence.':''):s.status==='bad'?'OFF-TASK: '+s.label+'. No quiz cheating evidence was found. Use normal classroom controls.':s.quizFast?'SUSPICIOUS SPEED ONLY: A fast answer is not proof of cheating. No unauthorized activity found.':'CLEAR: No evidence of cheating or off-task activity.';$('inspect-warn').onclick=()=>{warnStudent(id);closeQuizInspector();};$('inspect-deduct').onclick=()=>{quizPunish(id,'deduct');closeQuizInspector();};$('inspect-kick').onclick=()=>{quizPunish(id,'kick');closeQuizInspector();};$('inspect-deduct').disabled=s.quizPenalized;$('quiz-inspector').classList.add('open');}
+function quizPunish(id,action){const s=students[id];if(dashboardCrash||hackChallenge?.student===s)return;if(!running||!quizMode||!s||!quizEligible(s)||!['deduct','kick'].includes(action)||(action==='deduct'&&s.quizPenalized))return;updateNeglect();if(!running)return;if(!s.quizEvidence){recordUnfairLock(s);if(running)toast('No confirmed quiz cheating: unfair punishment.','bad');return;}quizConfirmed++;score+=action==='kick'?12:8;updateScore(true);if(action==='kick'){s.quizKicked=true;s.status='good';s.neglectDeadline=0;s.warned=false;clearQuizIncident(s);toast(s.name+' was kicked for confirmed cheating.','good');}else{s.quizPoints=Math.max(0,s.quizPoints-500);s.status='good';s.neglectDeadline=0;s.warned=false;clearQuizIncident(s);s.quizPenalized=true;toast(s.name+' lost 500 quiz points.','good');}renderQuizHost();renderTeacherView();}
 function renderQuizPodium(show){const el=$('quiz-podium');el.classList.toggle('active',show);el.innerHTML=show?quizRanked().slice(0,3).map((s,i)=>`<div><span class="podium-medal">${['🥇','🥈','🥉'][i]}</span><b>${s.name}</b><small>${s.quizPoints} points</small></div>`).join(''):'';}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&quizInspected!==null)closeQuizInspector();});
 
@@ -1709,9 +1740,9 @@ function radarSet(id){radarSelected=id;radarRender();}
 function radarNext(){const bad=students.filter(s=>s.status==='bad'&&!s.locked&&!s.office&&!s.quizKicked).sort((a,b)=>(a.neglectDeadline||Infinity)-(b.neglectDeadline||Infinity)||a.id-b.id);if(bad.length)radarSet(bad[0].id);}
 function radarAction(action){if(!running||!radarActive())return;const id=radarSelected;if(action==='warn')warnStudent(id);else if(action==='force')forceBack(id);else if(action==='lock')toggleLock(id);else if(action==='inspect')inspectQuizStudent(id);else quizPunish(id,action);radarRender();}
 function radarShowQuiz(show){$('quiz-host').classList.toggle('radar-quiz-open',!!show&&quizMode&&radarActive());}
-function radarShowPreview(){if(!running||!radarActive())return;radarPreviewKey='';$('radar-preview').classList.add('open');radarRender();}
+function radarShowPreview(){if(!running||dashboardCrash||!radarActive())return;if(students[radarSelected]?.screenType==='fake-lock')verifyFakeLock(radarSelected);radarPreviewKey='';$('radar-preview').classList.add('open');radarRender();}
 function radarClosePreview(){$('radar-preview').classList.remove('open');radarPreviewKey='';}
-function radarStatus(s,now){if(s.office)return ['office','In office',''];if(s.quizKicked&&quizMode)return ['kicked','Kicked',''];if(s.locked)return ['locked','Locked',Math.max(0,Math.ceil((s.lockUntil-now)/1000))+'s'];if(s.status==='bad'){let secs=Math.max(0,Math.ceil(((s.neglectDeadline||now+NEGLECT_LIMIT)-now)/1000));let name=quizMode&&s.quizHidden?'Tab closed':s.label.replace(/^[^\p{L}\p{N}]+/u,'').replace(/^(Playing|Watching|Scrolling through|Using|Chatting on|Streaming|Searching for)\s+/i,'');return [s.warned?'warned':secs<=10?'bad urgent':'bad',name,secs+'s'];}if(s.warned)return ['warned','Warned',''];if(quizMode)return [s.quizFast?'fast':'good',s.quizFast?'Fast answer':s.quizAnswered?'Answered':'Thinking',s.quizPoints+' pts'];return ['good','Working',''];}
+function radarStatus(s,now){if(s.office)return ['office','In office',''];if(s.quizKicked&&quizMode)return ['kicked','Kicked',''];if(s.locked)return ['locked','Locked',Math.max(0,Math.ceil((s.lockUntil-now)/1000))+'s'];if(s.screenType==='fake-lock'&&s.status==='bad'&&!s.fakeRevealed)return ['locked','Locked?','Verify'];if(s.status==='bad'){let secs=Math.max(0,Math.ceil(((s.neglectDeadline||now+NEGLECT_LIMIT)-now)/1000));let name=quizMode&&s.quizHidden?'Tab closed':s.label.replace(/^[^\p{L}\p{N}]+/u,'').replace(/^(Playing|Watching|Scrolling through|Using|Chatting on|Streaming|Searching for)\s+/i,'');return [s.warned?'warned':secs<=10?'bad urgent':'bad',name,secs+'s'];}if(s.warned)return ['warned','Warned',''];if(quizMode)return [s.quizFast?'fast':'good',s.quizFast?'Fast answer':s.quizAnswered?'Answered':'Thinking',s.quizPoints+' pts'];return ['good','Working',''];}
 function radarRender(){if(!radarActive()||!running)return;const now=gameNow(),grid=$('radar-grid');let bad=0,good=0,locked=0,office=0,kicked=0;
 for(const s of students){const [status,label,clock]=radarStatus(s,now);if(s.office)office++;else if(quizMode&&s.quizKicked)kicked++;else if(s.locked)locked++;else if(s.status==='bad')bad++;else good++;
 let tile=$('radar-tile-'+s.id);if(!tile){tile=document.createElement('button');tile.type='button';tile.id='radar-tile-'+s.id;tile.innerHTML='<span class="radar-name"></span><span class="radar-activity"></span><span class="radar-time"></span>';tile.onclick=()=>radarSet(s.id);grid.appendChild(tile);}const cl='radar-tile '+status+(radarSelected===s.id?' selected':'');if(tile.className!==cl)tile.className=cl;
@@ -1723,7 +1754,7 @@ const progress=String(fraction);if(tile.style.getPropertyValue('--radar-progress
 const vals=[s.name,label,clock+(s.lockCount?' · '+s.lockCount+'/3':'')];for(let i=0;i<3;i++)if(tile.children[i].textContent!==vals[i])tile.children[i].textContent=vals[i];const aria=s.name+', '+label+', '+clock+', '+s.lockCount+' strikes',pressed=String(radarSelected===s.id);if(tile.getAttribute('aria-label')!==aria)tile.setAttribute('aria-label',aria);if(tile.getAttribute('aria-pressed')!==pressed)tile.setAttribute('aria-pressed',pressed);}
 const put=(id,val)=>{if($(id).textContent!==val)$(id).textContent=val;};put('radar-good','✓ '+good+' working');put('radar-bad','! '+bad+' off-task');put('radar-locked','🔒 '+locked);put('radar-office','Office '+office+(kicked?' · '+kicked+' kicked':''));put('radar-unfair','Unfair '+unfairLocks+'/3');put('radar-neglect','Neglect '+neglectStrikes+'/5');const cooldown=Math.max(0,Math.ceil((teacherLockCooldownUntil-now)/1000));put('radar-cooldown',cooldown?'Locks paused '+cooldown+'s':'Locks ready');$('radar-cooldown').classList.toggle('danger-text',!!cooldown);$('radar-unfair').classList.toggle('danger-text',unfairLocks>=2);$('radar-neglect').classList.toggle('danger-text',neglectStrikes>=4);$('radar-next').disabled=!bad;$('radar-quiz-mini').hidden=!quizMode;$('radar-quiz-actions').hidden=!quizMode;if(quizMode)put('radar-quiz-text',$('quiz-number').textContent+' · '+$('quiz-clock').textContent+' · '+$('quiz-question').textContent);
 const s=students[radarSelected];if(!s)return;const [status,label,clock]=radarStatus(s,now);put('radar-selected-name',s.name+' · '+label);put('radar-selected-info',(clock?clock+' · ':'')+s.lockCount+'/3 locks'+(quizMode?' · '+s.quizPoints+' quiz pts':''));const unavailable=s.office||s.locked||(quizMode&&s.quizKicked);$('radar-warn').disabled=unavailable||s.warned;$('radar-force').disabled=unavailable||s.status!=='bad';$('radar-lock').disabled=unavailable||!!cooldown;put('radar-lock',cooldown?'Wait '+cooldown+'s':'Lock');$('radar-inspect').disabled=unavailable;$('radar-deduct').disabled=unavailable||s.quizPenalized;$('radar-kick').disabled=unavailable;
-if($('radar-preview').classList.contains('open')){const key=[s.id,s.screenType,s.status,s.locked,s.office,s.warned,s.quizHidden,s.quizAnswered,s.quizKicked].join('|');if(key!==radarPreviewKey){radarPreviewKey=key;$('radar-preview-body').innerHTML=getScreenVisual(s);}put('radar-preview-name',s.name+' · '+label);put('radar-preview-label',label+(clock?' · '+clock:''));}}
+if($('radar-preview').classList.contains('open')){const key=[s.id,s.screenType,s.status,s.locked,s.office,s.warned,s.quizHidden,s.quizAnswered,s.quizKicked,s.fakeRevealed].join('|');if(key!==radarPreviewKey){radarPreviewKey=key;$('radar-preview-body').innerHTML=getScreenVisual(s);}put('radar-preview-name',s.name+' · '+label);put('radar-preview-label',label+(clock?' · '+clock:''));}}
 const oldRadarRender=renderTeacherView;renderTeacherView=function(){if(radarActive()&&running){radarRender();return;}oldRadarRender();};
 const oldRadarLocks=updateLocks;let perfRadarLast=0;updateLocks=function(){oldRadarLocks();const now=performance.now();if(!perfIsLow()||now-perfRadarLast>=200){perfRadarLast=now;radarRender();}};
 const oldRadarLaunch=launchGameFromMenu;launchGameFromMenu=function(){if(running||!$('device-menu').hidden)return;radarSelected=0;radarClosePreview();radarShowQuiz(false);document.body.classList.toggle('radar-round',selectedDevice==='mobile'&&menuRole!=='student');oldRadarLaunch();if(radarActive()&&running){radarNext();radarRender();measureViewport();}};
@@ -1784,7 +1815,8 @@ window.addEventListener('resize',syncRotation,{passive:true});window.addEventLis
 <dialog id="update-log" aria-labelledby="update-log-title">
   <div class="log-head"><h2 id="update-log-title">📋 Update Log</h2><button type="button" id="update-log-close" onclick="closeUpdateLog()" aria-label="Close update log">✕ Close</button></div>
   <div class="log-body">
-    <article><div class="log-latest">LATEST UPDATE · LINEWIZE BUGFIX UPDATE</div><h3>Student-screen animation fix</h3><ul><li>Fixed the Low graphics profile disabling all student screen motion. School laptops now use lightweight animations while heavy visual effects stay disabled.</li><li>New Student screen animations setting: Auto follows the device's reduced-motion preference; On enables motion even on those devices, using lightweight effects; Off shows static screens.</li><li>The setting is saved locally and works in desktop classroom monitors, mobile screen previews and quiz inspections. Flappy Bird's pipes remain visible even with animations off.</li></ul></article>
+    <article><div class="log-latest">LATEST UPDATE · LINEWIZE CLASSROOM CHAOS UPDATE</div><h3>Nine new games &amp; two random events</h3><ul><li>Animated classroom previews: Geometry Dash, Fortnite, Minecraft, Subway Surfers, Granny, Cookie Clicker, Five Nights at Freddy’s, Basketball Stars and Google Snake. They are fictional screen simulations, not standalone playable games.</li><li>5% chance per Teacher or Kahoot round: a fictional blue screen blocks your dashboard for five seconds. Class activity and the timer continue; the dashboard recovers automatically.</li><li>8% chance per Teacher or Kahoot round: an off-task student fakes a lock screen. Check the frozen countdown, verify the lock, or use classroom controls to stop them. Fake locks never count as real locks.</li><li>Compatible with lightweight preview animations, mobile screen inspection, Quick, Standard and Endless rounds.</li></ul></article>
+    <article><div class="log-latest">LINEWIZE BUGFIX UPDATE</div><h3>Student-screen animation fix</h3><ul><li>Fixed the Low graphics profile disabling all student screen motion. School laptops now use lightweight animations while heavy visual effects stay disabled.</li><li>New Student screen animations setting: Auto follows the device's reduced-motion preference; On enables motion even on those devices, using lightweight effects; Off shows static screens.</li><li>The setting is saved locally and works in desktop classroom monitors, mobile screen previews and quiz inspections. Flappy Bird's pipes remain visible even with animations off.</li></ul></article>
     <article><div class="log-latest">PRINCIPAL INSPECTION &amp; MATTHEW'S REVENGE</div><h3>Unexpected classroom events</h3><ul><li>15% chance per Teacher or Kahoot round: a 15-second principal inspection. Keep every present, unlocked student on task at each of three five-second checks. Pass all three to earn 25 points; fail any check and receive one neglect strike at the end.</li><li>4% chance per Matthew office referral: he returns after five seconds with a fresh student strike count and starts playing a game. The existing 30-second lock cooldown still applies.</li><li>Both events work with Quick, Standard and Endless rounds, mobile orientation pauses and low-end graphics settings. The existing 5% fictional System32 event is unchanged.</li></ul></article>
     <article><div class="log-latest">LINEWIZE PERFORMANCE UPDATE</div><h3>School laptop optimization</h3><ul><li>Auto graphics settings use approximate RAM and logical CPU thread hints. Devices reporting 4 GB or less, or four threads or fewer, start in Low mode.</li><li>Balanced and High graphics remain available. Auto can reduce effects after repeated rendering slowdowns; manual selections are remembered locally.</li><li>Low mode removes costly interface animations, shadows and filters, simplifies backgrounds, and reduces canvas rendering. The Bugfix Update preserves lightweight student-screen motion. Quiz and status updates avoid redundant DOM writes.</li><li>Arcade loops idle when not in use, with bounded chat, feed and drawing history. All game modes, 16 students, difficulty and punishment rules are preserved.</li><li>Hardware estimates may be unavailable or imprecise. No hardware information is sent anywhere.</li></ul></article>
     <article><div class="log-latest">LINEWIZE ENDLESS UPDATE</div><h3>Endless survival mode</h3><ul><li>No time limit in Teacher, Student or Kahoot Mode. Survive until you lose or choose End Run.</li><li>Every 60 seconds, a new wave increases the difficulty and returns removed classmates for the new class period. Existing teacher strikes, active student strikes and cooldowns carry over.</li><li>Survival records are saved locally for each role and starting difficulty. Kahoot questions continue indefinitely.</li><li>Matthew’s 5% simulated System32 event remains one roll per teacher-controlled round. All regular modes are unchanged.</li></ul></article>
@@ -1830,13 +1862,13 @@ function tryMatthewEvent(){
   if(!running||mode!=='teacher'||timeLeft<=12||hackChallenge)return;
   const s=students.find(x=>x.name==='Matthew');
   if(!s||s.office||s.quizKicked)return;
-  if(principalInspection||s.locked||lockCooldownActive()||students.some(x=>x.locked&&x.lockCount>=MAX_STRIKES)){
+  if(dashboardCrash||principalInspection||s.locked||lockCooldownActive()||students.some(x=>x.locked&&x.lockCount>=MAX_STRIKES)){
     roundGameTimeout(tryMatthewEvent,1000);return;
   }
   beginMatthewChallenge(s);
 }
 function beginMatthewChallenge(s){
-  if(!running||mode!=='teacher'||rotationPaused()||hackChallenge||principalInspection||!s||s.name!=='Matthew'||s.office||s.locked||s.quizKicked||lockCooldownActive()||students.some(x=>x.locked&&x.lockCount>=MAX_STRIKES)||timeLeft<=10)return false;
+  if(!running||mode!=='teacher'||rotationPaused()||dashboardCrash||hackChallenge||principalInspection||!s||s.name!=='Matthew'||s.office||s.locked||s.quizKicked||lockCooldownActive()||students.some(x=>x.locked&&x.lockCount>=MAX_STRIKES)||timeLeft<=10)return false;
   s.status='bad';s.warned=false;clearQuizIncident(s);s.screenType='matthew-hack';s.url='sim://linux-install';s.label='⚠ Installing Linux';s.neglectDeadline=gameNow()+NEGLECT_LIMIT;
   hackChallenge={student:s,deadline:gameNow()+HACK_DURATION,presses:0,round:roundId};
   if(radarActive()){radarSelected=s.id;radarClosePreview();radarShowQuiz(false);}
@@ -1881,11 +1913,11 @@ function schedulePrincipalInspection(){
 }
 function tryPrincipalInspection(){
   if(!running||mode!=='teacher'||principalInspection||timeLeft<17)return false;
-  if(hackChallenge){roundGameTimeout(tryPrincipalInspection,500);return false;}
+  if(hackChallenge||dashboardCrash){roundGameTimeout(tryPrincipalInspection,500);return false;}
   return beginPrincipalInspection();
 }
 function beginPrincipalInspection(){
-  if(!running||mode!=='teacher'||rotationPaused()||hackChallenge||principalInspection||timeLeft<17)return false;
+  if(!running||mode!=='teacher'||rotationPaused()||dashboardCrash||hackChallenge||principalInspection||timeLeft<17)return false;
   const now=gameNow();principalInspection={start:now,deadline:now+INSPECTION_DURATION,checks:0,misses:0};
   $('principal-inspection').hidden=false;
   if(radarActive()){radarClosePreview();radarShowQuiz(false);radarNext();}
@@ -1935,6 +1967,24 @@ function returnMatthewFromOffice(s){
   renderTeacherView();if(quizMode)renderQuizHost();return true;
 }
 </script>
+
+<section id="dashboard-crash" hidden role="alertdialog" aria-modal="true" aria-labelledby="crash-title"><div class="crash-content"><div class="crash-face" aria-hidden="true">:(</div><h2 id="crash-title">Your virtual teacher PC ran into a problem.</h2><p>LineWize dashboard is recovering. Classroom activity continues.</p><p><strong id="crash-countdown">5 seconds remaining</strong> · <span id="crash-percent">0%</span> complete</p><div class="crash-track"><i id="crash-progress"></i></div><div class="crash-code">STOP CODE: CLASSROOM_DASHBOARD_CRASH</div><small>Simulated event only. Your real computer is safe.</small></div></section>
+<script>
+const BLUE_SCREEN_CHANCE=.05,FAKE_LOCK_CHANCE=.08,BLUE_SCREEN_DURATION=5000;
+function clearDashboardCrash(){dashboardCrash=null;const overlay=$('dashboard-crash');if(overlay)overlay.hidden=true;for(const el of crashInert)el.inert=false;crashInert=[];}
+function scheduleChaosEvents(){
+ if(!running||mode!=='teacher')return;
+ if(Math.random()<BLUE_SCREEN_CHANCE)roundGameTimeout(tryDashboardCrash,8000+Math.random()*(roundDuration===50?22000:45000));
+ if(Math.random()<FAKE_LOCK_CHANCE)roundGameTimeout(tryFakeLock,5000+Math.random()*(roundDuration===50?18000:40000));
+}
+function tryDashboardCrash(){if(!running||mode!=='teacher'||timeLeft<7||dashboardCrash)return false;if(hackChallenge||principalInspection){roundGameTimeout(tryDashboardCrash,500);return false;}return beginDashboardCrash();}
+function beginDashboardCrash(){if(!running||mode!=='teacher'||rotationPaused()||dashboardCrash||hackChallenge||principalInspection||timeLeft<6)return false;const overlay=$('dashboard-crash');dashboardCrash={deadline:gameNow()+BLUE_SCREEN_DURATION};radarClosePreview();radarShowQuiz(false);closeQuizInspector();overlay.hidden=false;for(const el of document.body.children){if(el!==overlay&&el.id!=='rotate-warning'&&el.tagName!=='SCRIPT'&&el.tagName!=='STYLE'&&!el.inert){el.inert=true;crashInert.push(el);}}updateDashboardCrash();playBeep(180,'triangle',.14);return true;}
+function updateDashboardCrash(){if(!dashboardCrash||!running||rotationPaused())return;const remaining=Math.max(0,dashboardCrash.deadline-gameNow());if(!remaining){clearDashboardCrash();toast('Dashboard recovered! Classroom controls restored.','good');renderTeacherView();return;}perfText($('crash-countdown'),Math.ceil(remaining/1000)+'s remaining');const pct=Math.floor((1-remaining/BLUE_SCREEN_DURATION)*100);perfText($('crash-percent'),pct+'%');perfWidth($('crash-progress'),pct);}
+function tryFakeLock(){if(!running||mode!=='teacher'||timeLeft<7)return false;if(dashboardCrash||hackChallenge||principalInspection){roundGameTimeout(tryFakeLock,500);return false;}const candidates=students.filter(s=>!s.office&&!s.locked&&!s.quizKicked&&s.screenType!=='fake-lock');if(!candidates.length){roundGameTimeout(tryFakeLock,1000);return false;}return beginFakeLock(candidates[Math.floor(Math.random()*candidates.length)]);}
+function beginFakeLock(s){if(!running||mode!=='teacher'||rotationPaused()||dashboardCrash||hackChallenge||principalInspection||!s||s.office||s.locked||s.quizKicked||s.screenType==='fake-lock')return false;clearQuizIncident(s);Object.assign(s,{status:'bad',screenType:'fake-lock',url:'sim://fake-lock',label:'🥸 Faking a locked screen',fakeRevealed:false,warned:false,neglectDeadline:gameNow()+NEGLECT_LIMIT});toast('Unusual lock display detected. Check for a frozen countdown.','bad');renderTeacherView();return true;}
+function verifyFakeLock(id){const s=students[id];if(!running||rotationPaused()||dashboardCrash||hackChallenge||!s||s.office||s.locked||s.screenType!=='fake-lock'||s.status!=='bad')return false;if(!s.fakeRevealed){s.fakeRevealed=true;toast(s.name+' is faking a lock! Warn, force or lock normally.','bad');renderTeacherView();}return true;}
+</script>
+
 <script>
 updatePerformanceUI();
 setTimeout(perfSample,1500);
