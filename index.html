@@ -432,6 +432,16 @@ function perfRecordWindow(frames,slow){if(perfPreference!=='auto'||perfTier==='l
 function perfSample(){if(perfPreference!=='auto'||perfTier==='low'||document.hidden||typeof requestAnimationFrame!=='function')return;let first=null,last=null,frames=0,slow=0;function frame(t){if(document.hidden||perfPreference!=='auto'||perfTier==='low')return;if(first===null){first=last=t;}else{frames++;if(t-last>45)slow++;last=t;}if(t-first<1200)requestAnimationFrame(frame);else perfRecordWindow(frames,slow);}requestAnimationFrame(frame);}
 function runArcadeLoop(tick,active,period){function step(){if(document.hidden){setTimeout(step,1000);return;}const ready=active();if(ready)tick();setTimeout(step,ready?period:250);}setTimeout(step,period);}
 </script>
+<style>
+#principal-inspection[hidden]{display:none!important}
+#principal-inspection{flex-shrink:0;margin:0 0 9px;padding:9px 12px;background:#3a2b13;border:1px solid #eab308;border-radius:9px;color:#fef3c7;}
+.inspection-line{display:flex;align-items:center;gap:10px;min-width:0;font-size:.82rem;font-weight:700;}
+#inspection-title{color:#fde68a;white-space:nowrap;}#inspection-detail{flex:1;min-width:0;}#inspection-clock{font-size:1.15rem;font-variant-numeric:tabular-nums;color:#fbbf24;white-space:nowrap;}
+.inspection-track{height:4px;background:#6b4c21;border-radius:6px;overflow:hidden;margin-top:5px;}.inspection-track i{display:block;height:100%;background:#fbbf24;width:100%;}
+#principal-inspection.inspection-missed{background:#44232a;border-color:#fb7185;}#principal-inspection.inspection-missed #inspection-title{color:#fecdd3;}
+body.radar-round #principal-inspection{margin:0 0 3px;padding:3px 5px;border-radius:5px;}body.radar-round .inspection-line{font-size:10px;gap:5px;}body.radar-round #inspection-clock{font-size:12px;}body.radar-round .inspection-track{height:2px;margin-top:2px;}body.radar-round #inspection-detail{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+@media(orientation:landscape) and (max-height:450px){body.radar-round #principal-inspection{padding:2px 5px;}body.radar-round #mobile-radar{gap:2px;}}
+</style>
 </head>
 <body>
 <section id="device-menu" aria-label="Choose your device"><div class="menu-card"><div class="menu-kicker">LINEWIZE SIMULATOR · FULL EDITION</div><div class="menu-logo">Choose your device</div><p class="menu-sub">Pick how you want to play. All three game modes are available on both devices.</p><div class="device-choices"><button type="button" id="device-pc" class="device-choice" onclick="chooseDevice('pc')"><span class="device-icon">🖥️</span><strong>PC</strong><small>Keyboard &amp; mouse</small></button><button type="button" id="device-mobile" class="device-choice" onclick="chooseDevice('mobile')"><span class="device-icon">📱</span><strong>Mobile</strong><small>iPhone, iPad &amp; Android</small></button></div><p id="device-recommendation" class="device-note"></p><p id="performance-device-note" class="performance-device-note"></p></div></section>
@@ -498,6 +508,7 @@ function runArcadeLoop(tick,active,period){function step(){if(document.hidden){s
 </header>
 <div class="round-track"><div id="round-progress"></div></div>
 <div id="main">
+  <section id="principal-inspection" hidden aria-label="Principal inspection"><div class="inspection-line"><b id="inspection-title">🏫 PRINCIPAL INSPECTION</b><span id="inspection-detail">All students on task at each 5-second check.</span><strong id="inspection-clock">15s</strong></div><div class="inspection-track"><i id="inspection-bar"></i></div></section>
   <div id="teacher-dashboard"><div class="dash-label"><b>Classroom overview</b><small>16 simulated live screens</small></div><div class="metric good">ON TASK<b id="count-good">16</b></div><div class="metric bad">OFF TASK<b id="count-bad">0</b></div><div class="metric locked">LOCKED<b id="count-locked">0</b></div><div class="metric office">IN OFFICE<b id="count-office">0</b></div><div class="metric">FOCUS<b id="count-focus">100%</b></div><div class="metric cooldown" id="teacher-lock-cooldown"><span>LOCK COOLDOWN</span><b id="lock-cooldown-label" role="status">READY</b><div class="cooldown-track" aria-hidden="true"><i id="lock-cooldown-bar"></i></div></div></div>
   <div id="teacher-conduct" aria-live="polite">
     <div class="conduct-info"><b>🏫 PRINCIPAL OVERSIGHT</b><small id="conduct-message">Only lock off-task students. Each unfair lock costs 10 points.</small></div>
@@ -719,7 +730,7 @@ function advanceEndlessWave(wave){
     // A new period begins each minute. Only students removed in the previous
     // period return; active students, their strikes, and teacher penalties persist.
     let returned=0;
-    for(const student of students){if(!student.office&&!student.quizKicked)continue;Object.assign(student,{status:'good',screenType:'doc',url:goodTasks[student.id%goodTasks.length],label:'📝 Typing Assignment',locked:false,warned:false,lockCount:0,lockUntil:0,office:false,hackReferral:false,neglectDeadline:0,quizKicked:false,quizAnswered:false,quizCorrect:false,quizFast:false,quizPoints:0,quizAnswerAt:gameNow()+1200,quizSkill:.5+((student.id*7)%11)/25});clearQuizIncident(student);returned++;}
+    for(const student of students){if(!student.office&&!student.quizKicked)continue;student.officeReturnToken=(student.officeReturnToken||0)+1;Object.assign(student,{status:'good',screenType:'doc',url:goodTasks[student.id%goodTasks.length],label:'📝 Typing Assignment',locked:false,warned:false,lockCount:0,lockUntil:0,office:false,hackReferral:false,neglectDeadline:0,quizKicked:false,quizAnswered:false,quizCorrect:false,quizFast:false,quizPoints:0,quizAnswerAt:gameNow()+1200,quizSkill:.5+((student.id*7)%11)/25});clearQuizIncident(student);returned++;}
     if(returned)renderTeacherView();
   }
   document.getElementById('round-length-badge').textContent='♾️ Endless · Wave '+wave;
@@ -838,7 +849,7 @@ function updateLocks(){
       if(!s.locked)return;
       const remaining=Math.max(0,s.lockUntil-now);
       if(remaining===0){s.locked=false;s.lockUntil=0;changed=true;
-        if(s.lockCount>=MAX_STRIKES){s.office=true;s.warned=false;teacherLockCooldownUntil=now+OFFICE_LOCK_COOLDOWN;toast(s.name+' was sent to the office! All locks paused for 30 seconds.','bad');}
+        if(s.lockCount>=MAX_STRIKES){s.office=true;s.warned=false;teacherLockCooldownUntil=now+OFFICE_LOCK_COOLDOWN;toast(s.name+' was sent to the office! All locks paused for 30 seconds.','bad');scheduleMatthewReturn(s);}
       }else{
         const el=document.getElementById('lock-clock-'+s.id),bar=document.getElementById('lock-bar-'+s.id);
         perfText(el,Math.ceil(remaining/1000)+'s');perfWidth(bar,remaining/LOCK_DURATION*100);
@@ -847,6 +858,7 @@ function updateLocks(){
     const cooldownChanged=updateTeacherCooldown(now);
     if(changed||cooldownChanged)renderTeacherView();
     updateNeglect(now);
+    if(running)updatePrincipalInspection(now);
   }else if(studentLocked){
     const remaining=Math.max(0,playerLockUntil-now);
     perfText(document.getElementById('player-lock-countdown'),Math.ceil(remaining/1000)+'s');
@@ -896,6 +908,7 @@ function launchGameFromMenu() {
   document.getElementById("start-menu").style.display = "none";
   document.getElementById("end-screen").style.display = "none";
   roundId++;
+  clearPrincipalInspection();
   quizMode=menuRole==="kahoot";
   closeQuizInspector();
   resetRound();
@@ -921,6 +934,7 @@ function launchGameFromMenu() {
   applyMenuRole();
   if(quizMode)startQuizSession();else startSession();
   scheduleHackedEvents();
+  schedulePrincipalInspection();
   document.body.classList.toggle("student-round",mode==="student"&&running);
   $("main").scrollTop=0;syncMobileHide();
 }
@@ -928,6 +942,7 @@ function launchGameFromMenu() {
 function openMainMenu() {
   if(running&&endlessMode)saveEndlessBest(Math.max(0,Math.floor((gameNow()-endlessStartedAt)/1000)));
   updateEndlessMenuBest();
+  clearPrincipalInspection();
   closeHackChallenge();
   document.body.classList.remove("student-round");
   closeQuizInspector();
@@ -955,6 +970,7 @@ function updateTimerDisplay() {
 function finishRound(sentToOffice=false,fired=false,violation=""){
   if(!running)return;
   if(endlessMode)endlessElapsed=Math.max(0,Math.floor((gameNow()-endlessStartedAt)/1000));
+  clearPrincipalInspection();
   closeHackChallenge();
   const hackedLoss=violation==='matthew-hack'||violation==='system32';
   document.body.classList.remove("student-round");
@@ -962,7 +978,7 @@ function finishRound(sentToOffice=false,fired=false,violation=""){
   if(quizMode&&!fired&&!hackedLoss)settleQuizQuestion();
   clearInterval(timerLoop);clearInterval(gameLoop);stopLockClock();
   running=false;roundId++;stopMusic();resetReaction();unlockStudentScreen();
-  const firedForNeglect=fired&&violation==='neglect';
+  const firedForNeglect=fired&&(violation==='neglect'||violation==='inspection');
   const banned=violation==='ph'||violation==='bonnie blue';
   showRoundResults(!fired&&!violation);
   const end=document.getElementById('end-screen');end.classList.toggle('office-result',sentToOffice);end.classList.toggle('fired-result',fired);end.classList.toggle('language-result',violation==='language');end.classList.toggle('banned-result',banned);
@@ -983,6 +999,7 @@ function finishRound(sentToOffice=false,fired=false,violation=""){
   }
   renderQuizPodium(quizMode&&!fired&&!sentToOffice&&!violation);
   if(quizMode&&!fired&&!violation){document.getElementById('end-title').textContent='🏆 QUIZ COMPLETE!';document.getElementById('end-summary').textContent=quizQuestions.length+' quiz questions · '+quizConfirmed+' confirmed cheating penalties · '+students.filter(s=>s.quizKicked).length+' kicked from the quiz.';document.getElementById('end-extra-label').firstChild.textContent='CHEAT PENALTIES';document.getElementById('end-extra').textContent=quizConfirmed;}
+  if(fired&&violation==='inspection'){document.getElementById('end-summary').textContent='The principal’s inspection failed and you reached 5/5 neglect strikes. Your employment has been terminated.';}
   if(quizMode&&fired&&!firedForNeglect){document.getElementById('end-summary').textContent='The principal fired you after 3 unfair punishments on innocent students.';document.getElementById('end-award').textContent='EMPLOYMENT TERMINATED · 3/3 UNFAIR PUNISHMENTS';document.getElementById('end-extra-label').firstChild.textContent='UNFAIR PUNISHMENTS';}
   end.classList.toggle('hacked-result',hackedLoss);
   if(hackedLoss){
@@ -1718,7 +1735,8 @@ window.addEventListener('resize',syncRotation,{passive:true});window.addEventLis
 <dialog id="update-log" aria-labelledby="update-log-title">
   <div class="log-head"><h2 id="update-log-title">📋 Update Log</h2><button type="button" id="update-log-close" onclick="closeUpdateLog()" aria-label="Close update log">✕ Close</button></div>
   <div class="log-body">
-    <article><div class="log-latest">LATEST UPDATE · LINEWIZE PERFORMANCE UPDATE</div><h3>School laptop optimization</h3><ul><li>Auto graphics settings use approximate RAM and logical CPU thread hints. Devices reporting 4 GB or less, or four threads or fewer, start in Low mode.</li><li>Balanced and High graphics remain available. Auto can reduce effects after repeated rendering slowdowns; manual selections are remembered locally.</li><li>Low mode removes costly animations, shadows and filters, simplifies backgrounds, and reduces canvas rendering. Quiz and status updates avoid redundant DOM writes.</li><li>Arcade loops idle when not in use, with bounded chat, feed and drawing history. All game modes, 16 students, difficulty and punishment rules are preserved.</li><li>Hardware estimates may be unavailable or imprecise. No hardware information is sent anywhere.</li></ul></article>
+    <article><div class="log-latest">LATEST UPDATE · PRINCIPAL INSPECTION &amp; MATTHEW'S REVENGE</div><h3>Unexpected classroom events</h3><ul><li>15% chance per Teacher or Kahoot round: a 15-second principal inspection. Keep every present, unlocked student on task at each of three five-second checks. Pass all three to earn 25 points; fail any check and receive one neglect strike at the end.</li><li>4% chance per Matthew office referral: he returns after five seconds with a fresh student strike count and starts playing a game. The existing 30-second lock cooldown still applies.</li><li>Both events work with Quick, Standard and Endless rounds, mobile orientation pauses and low-end graphics settings. The existing 5% fictional System32 event is unchanged.</li></ul></article>
+    <article><div class="log-latest">LINEWIZE PERFORMANCE UPDATE</div><h3>School laptop optimization</h3><ul><li>Auto graphics settings use approximate RAM and logical CPU thread hints. Devices reporting 4 GB or less, or four threads or fewer, start in Low mode.</li><li>Balanced and High graphics remain available. Auto can reduce effects after repeated rendering slowdowns; manual selections are remembered locally.</li><li>Low mode removes costly animations, shadows and filters, simplifies backgrounds, and reduces canvas rendering. Quiz and status updates avoid redundant DOM writes.</li><li>Arcade loops idle when not in use, with bounded chat, feed and drawing history. All game modes, 16 students, difficulty and punishment rules are preserved.</li><li>Hardware estimates may be unavailable or imprecise. No hardware information is sent anywhere.</li></ul></article>
     <article><div class="log-latest">LINEWIZE ENDLESS UPDATE</div><h3>Endless survival mode</h3><ul><li>No time limit in Teacher, Student or Kahoot Mode. Survive until you lose or choose End Run.</li><li>Every 60 seconds, a new wave increases the difficulty and returns removed classmates for the new class period. Existing teacher strikes, active student strikes and cooldowns carry over.</li><li>Survival records are saved locally for each role and starting difficulty. Kahoot questions continue indefinitely.</li><li>Matthew’s 5% simulated System32 event remains one roll per teacher-controlled round. All regular modes are unchanged.</li></ul></article>
     <article><div class="log-latest">LINEWIZE HACKED UPDATE</div><h3>Matthew’s hacking event</h3><ul><li>Matthew may start a fictional Linux installation during Teacher or Kahoot rounds.</li><li>Press Lock 12 times in 10 seconds to stop him and send him straight to the office, triggering the 30-second lock cooldown.</li><li>Failing the challenge ends the round. A separate 5% (1-in-20) roll per teacher-controlled round can trigger a simulated System32 game over.</li><li>Works with PC and mobile, including the landscape pause. No real files or operating systems are modified.</li></ul></article>
     <article><h3>Mobile animation update</h3><ul><li>Animated student status changes, urgent alerts and lock indicators.</li><li>Countdown bars for off-task and locked students.</li><li>Smoother screen previews, quiz panels, menus and touch feedback.</li><li>Added this Update Log for PC and mobile.</li></ul></article>
@@ -1762,13 +1780,13 @@ function tryMatthewEvent(){
   if(!running||mode!=='teacher'||timeLeft<=12||hackChallenge)return;
   const s=students.find(x=>x.name==='Matthew');
   if(!s||s.office||s.quizKicked)return;
-  if(s.locked||lockCooldownActive()||students.some(x=>x.locked&&x.lockCount>=MAX_STRIKES)){
+  if(principalInspection||s.locked||lockCooldownActive()||students.some(x=>x.locked&&x.lockCount>=MAX_STRIKES)){
     roundGameTimeout(tryMatthewEvent,1000);return;
   }
   beginMatthewChallenge(s);
 }
 function beginMatthewChallenge(s){
-  if(!running||mode!=='teacher'||rotationPaused()||hackChallenge||!s||s.name!=='Matthew'||s.office||s.locked||s.quizKicked||lockCooldownActive()||students.some(x=>x.locked&&x.lockCount>=MAX_STRIKES)||timeLeft<=10)return false;
+  if(!running||mode!=='teacher'||rotationPaused()||hackChallenge||principalInspection||!s||s.name!=='Matthew'||s.office||s.locked||s.quizKicked||lockCooldownActive()||students.some(x=>x.locked&&x.lockCount>=MAX_STRIKES)||timeLeft<=10)return false;
   s.status='bad';s.warned=false;clearQuizIncident(s);s.screenType='matthew-hack';s.url='sim://linux-install';s.label='⚠ Installing Linux';s.neglectDeadline=gameNow()+NEGLECT_LIMIT;
   hackChallenge={student:s,deadline:gameNow()+HACK_DURATION,presses:0,round:roundId};
   if(radarActive()){radarSelected=s.id;radarClosePreview();radarShowQuiz(false);}
@@ -1798,7 +1816,73 @@ function pressHackLock(){
   clearQuizIncident(s);s.screenType='doc';s.label='🚪 Immediate office referral';
   teacherLockCooldownUntil=gameNow()+OFFICE_LOCK_COOLDOWN;
   closeHackChallenge();updateTeacherCooldown();score+=20;updateScore(true);renderTeacherView();if(quizMode)renderQuizHost();
-  toast('Matthew was sent straight to the office! All locks paused for 30 seconds.','good');playBeep(880,'sine',.15);
+  toast('Matthew was sent straight to the office! All locks paused for 30 seconds.','good');playBeep(880,'sine',.15);scheduleMatthewReturn(s);
+}
+</script>
+<script>
+// One inspection roll per teacher-controlled round. No external services.
+const PRINCIPAL_INSPECTION_CHANCE=.15,INSPECTION_DURATION=15000,INSPECTION_CHECK=5000,MATTHEW_RETURN_CHANCE=.04,MATTHEW_RETURN_DELAY=5000;
+let principalInspection=null;
+function clearPrincipalInspection(){principalInspection=null;$('principal-inspection').hidden=true;$('principal-inspection').classList.remove('inspection-missed');}
+function schedulePrincipalInspection(){
+  if(!running||mode!=='teacher'||Math.random()>=PRINCIPAL_INSPECTION_CHANCE)return;
+  const first=roundDuration===50?8000:18000,span=roundDuration===50?14000:50000;
+  roundGameTimeout(tryPrincipalInspection,first+Math.random()*span);
+}
+function tryPrincipalInspection(){
+  if(!running||mode!=='teacher'||principalInspection||timeLeft<17)return false;
+  if(hackChallenge){roundGameTimeout(tryPrincipalInspection,500);return false;}
+  return beginPrincipalInspection();
+}
+function beginPrincipalInspection(){
+  if(!running||mode!=='teacher'||rotationPaused()||hackChallenge||principalInspection||timeLeft<17)return false;
+  const now=gameNow();principalInspection={start:now,deadline:now+INSPECTION_DURATION,checks:0,misses:0};
+  $('principal-inspection').hidden=false;
+  if(radarActive()){radarClosePreview();radarShowQuiz(false);radarNext();}
+  closeQuizInspector();
+  toast('PRINCIPAL INSPECTION! Everyone on task at the 5s, 10s and 15s checks.','bad');
+  playBeep(460,'triangle',.22);updatePrincipalInspection(now);return true;
+}
+function updatePrincipalInspection(now=gameNow()){
+  const p=principalInspection;if(!p||!running||rotationPaused())return;
+  const offTask=students.filter(s=>!s.office&&!s.locked&&!(quizMode&&s.quizKicked)&&s.status==='bad').length;
+  const elapsed=Math.max(0,now-p.start);
+  while(p.checks<3&&elapsed>=(p.checks+1)*INSPECTION_CHECK){
+    p.checks++;if(offTask){p.misses++;toast('Inspection check '+p.checks+'/3 failed: '+offTask+' off-task.','bad');}
+    else toast('Inspection check '+p.checks+'/3 passed!','good');
+  }
+  if(p.checks===3){
+    const failed=p.misses>0;clearPrincipalInspection();
+    if(!failed){score+=25;updateScore(true);toast('PRINCIPAL INSPECTION PASSED! +25 points.','good');playBeep(880,'triangle',.18);return;}
+    neglectStrikes++;updateNeglectMeter();$('neglect-message').textContent='Principal inspection failed: '+neglectStrikes+'/'+MAX_NEGLECT_STRIKES+' neglect strikes.';
+    toast('PRINCIPAL INSPECTION FAILED! +1 neglect strike ('+neglectStrikes+'/5).','bad');playBeep(150,'triangle',.25);
+    if(neglectStrikes>=MAX_NEGLECT_STRIKES)finishRound(false,true,'inspection');
+    return;
+  }
+  $('principal-inspection').classList.toggle('inspection-missed',p.misses>0);
+  const next=Math.max(0,Math.ceil(((p.checks+1)*INSPECTION_CHECK-elapsed)/1000));
+  perfText($('inspection-detail'),offTask+' off-task · Next check '+next+'s · '+(p.checks-p.misses)+'/3 passed'+(p.misses?' · FAILED CHECK':''));
+  perfText($('inspection-clock'),Math.max(0,Math.ceil((p.deadline-now)/1000))+'s');
+  perfWidth($('inspection-bar'),(p.deadline-now)/INSPECTION_DURATION*100);
+}
+function scheduleMatthewReturn(s){
+  if(!running||mode!=='teacher'||!s||s.name!=='Matthew'||!s.office)return;
+  const token=s.officeReturnToken=(s.officeReturnToken||0)+1;
+  if(Math.random()>=MATTHEW_RETURN_CHANCE)return;
+  roundGameTimeout(()=>{
+    if(!s.office||s.officeReturnToken!==token||students[s.id]!==s)return;
+    returnMatthewFromOffice(s);
+  },MATTHEW_RETURN_DELAY);
+}
+function returnMatthewFromOffice(s){
+  if(!running||rotationPaused()||mode!=='teacher'||!s||s.name!=='Matthew'||!s.office)return false;
+  s.officeReturnToken=(s.officeReturnToken||0)+1;
+  Object.assign(s,{office:false,locked:false,lockUntil:0,lockCount:0,hackReferral:false,warned:false,quizKicked:false});
+  clearQuizIncident(s);
+  const pick=badActivities.find(a=>a.type==='luatools');
+  if(quizMode)quizIncident(s,pick);else Object.assign(s,{status:'bad',screenType:pick.type,url:pick.url,label:pick.label,neglectDeadline:gameNow()+NEGLECT_LIMIT});
+  toast('MATTHEW’S REVENGE! Matthew escaped the office and is playing luatools!','bad');playBeep(260,'triangle',.2);
+  renderTeacherView();if(quizMode)renderQuizHost();return true;
 }
 </script>
 <script>
