@@ -500,13 +500,22 @@ html[data-preview-motion="lite"] :is(.monitor-body,.inspect-preview) .arcade-mot
 #dashboard-crash[hidden]{display:none!important}#dashboard-crash{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;background:#0755ac;color:white;padding:clamp(12px,5vw,45px);overflow:auto}#dashboard-crash .crash-content{width:min(580px,100%);font-family:'Segoe UI',sans-serif}#dashboard-crash h2{font-size:clamp(20px,5vw,35px);margin:6px 0}#dashboard-crash .crash-face{font-size:clamp(35px,9vw,74px);line-height:1}#dashboard-crash p{margin:9px 0;font-size:clamp(13px,2.3vw,19px)}#dashboard-crash .crash-track{height:6px;background:#ffffff4d;border-radius:8px;overflow:hidden;margin:12px 0}#dashboard-crash .crash-track i{display:block;width:0;height:100%;background:white}#dashboard-crash small{display:block;font-size:12px;color:#dbeafe}#dashboard-crash .crash-code{font:12px monospace;margin-top:12px}@media(max-height:420px){#dashboard-crash .crash-content{max-width:520px}#dashboard-crash .crash-face{font-size:36px}#dashboard-crash p{margin:5px 0}}
 </style>
 
+<style>
+/* Economy UI is static, with bounded local data and no background animation loops. */
+#eco-store,#eco-abilities{color:#e2e8f0;background:#111d30;border:1px solid #4c6688;border-radius:15px;width:min(740px,94vw);max-width:94vw;max-height:88vh;max-height:88dvh;padding:0;overflow:auto;box-shadow:0 18px 65px #0009;}
+#eco-abilities{width:min(460px,94vw)}#eco-store::backdrop,#eco-abilities::backdrop{background:#030812ba}
+.eco-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 16px;border-bottom:1px solid #334155;background:#17253b;position:sticky;top:0;z-index:2}.eco-head h2{margin:0;font-size:1.2rem;flex:1}.eco-balance{color:#fbbf24;font-weight:900;font-variant-numeric:tabular-nums}.eco-head button,.eco-tabs button{background:#334155}.eco-body{padding:14px 16px}.eco-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.eco-tabs button{flex:1;min-height:40px}.eco-tabs .selected{background:#1d4ed8;outline:1px solid #60a5fa}.eco-note{font-size:.78rem;color:#9fb2cd;margin:7px 0}.eco-status{color:#fde68a;font-size:.82rem;min-height:1em;margin:5px 0}.eco-products{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:10px}.eco-product{background:#1b2a41;border:1px solid #3b506f;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}.eco-product-head{display:flex;gap:9px;align-items:center}.eco-icon{font-size:1.5rem;flex:none}.eco-product h3,.eco-earn h3{font-size:1rem;margin:0}.eco-product small{font-size:.7rem;color:#b5c6db}.eco-product p,.eco-earn p{font-size:.85rem;line-height:1.45;margin:0;color:#cbd5e1}.eco-product-actions{display:flex;gap:6px;margin-top:auto}.eco-product button{min-height:42px;flex:1;background:#3654a2;font-size:.82rem}.eco-product button.eco-secondary{background:#334155}.eco-product button.equipped{background:#166534}.eco-product button:disabled{opacity:.45;cursor:not-allowed;transform:none}.eco-swatch{background:var(--sw-bg);border:1px solid var(--sw-line);padding:9px;border-radius:7px;display:grid;gap:7px}.eco-swatch>span{height:7px;border-radius:3px;background:var(--sw-accent)}.eco-swatch>div{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.eco-swatch i{height:16px;background:var(--sw-panel);border:1px solid var(--sw-line);border-radius:3px}.eco-rgb>span{background:linear-gradient(90deg,#f87171,#c084fc,#38bdf8,#4ade80)}.eco-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;grid-column:1/-1}.eco-stats div{background:#1b2a41;padding:10px;border-radius:8px;display:grid;gap:4px}.eco-stats small{color:#9fb2cd}.eco-stats b{font-size:1.1rem}.eco-earn{grid-column:1/-1;background:#1b2a41;padding:12px;border-radius:8px}.eco-earn h3{margin-bottom:5px}.eco-menu-store{width:100%;background:#60481d;border:1px solid #d4a548;color:#fff4cf;display:flex;justify-content:space-between;align-items:center;min-height:42px;margin-bottom:8px;font-weight:900}.eco-menu-store:hover{background:#785b24}.eco-menu-store span{color:#fde68a}#eco-ability-btn[hidden]{display:none!important}#eco-ability-btn{background:#665022;color:#fff2ca;white-space:nowrap}#eco-end-reward{background:#3f3215;border:1px solid #a17d34;padding:9px;margin:10px 0;border-radius:8px;color:#fde68a;font-weight:800;font-size:.85rem}#eco-ability-list{display:grid;gap:8px}#eco-abilities .eco-head h2{font-size:1rem}
+html[data-economy-theme]:not([data-economy-theme="default"]) body,html[data-economy-theme]:not([data-economy-theme="default"]) #start-menu,html[data-economy-theme]:not([data-economy-theme="default"]) #device-menu{background:var(--eco-bg)!important}html[data-economy-theme]:not([data-economy-theme="default"]) header,html[data-economy-theme]:not([data-economy-theme="default"]) .menu-card,html[data-economy-theme]:not([data-economy-theme="default"]) .card:not(.off-task):not(.locked):not(.office):not(.warned),html[data-economy-theme]:not([data-economy-theme="default"]) #teacher-dashboard,html[data-economy-theme]:not([data-economy-theme="default"]) #teacher-conduct,html[data-economy-theme]:not([data-economy-theme="default"]) .radar-actions,html[data-economy-theme]:not([data-economy-theme="default"]) .simulator-footer,html[data-economy-theme]:not([data-economy-theme="default"]) .distraction-panel{background:var(--eco-panel)!important;border-color:var(--eco-line)!important}html[data-economy-theme]:not([data-economy-theme="default"]) .title,html[data-economy-theme]:not([data-economy-theme="default"]) #start-menu .menu-logo,html[data-economy-theme]:not([data-economy-theme="default"]) .simulator-footer .creator{color:var(--eco-accent)!important;text-shadow:none}html[data-economy-theme]:not([data-economy-theme="default"]) #start-menu .play-big-btn{background:var(--eco-line);border:1px solid var(--eco-accent)}html[data-economy-theme="rgb"] header{border-image:linear-gradient(90deg,#f87171,#c084fc,#38bdf8,#4ade80) 1}html[data-performance="low"] #eco-store,html[data-performance="low"] #eco-abilities{box-shadow:none}
+@media(max-width:600px){.eco-head,.eco-body{padding:10px}.eco-tabs button{font-size:.75rem;padding:7px}.eco-products{grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))}.eco-product{padding:9px}.eco-product button{min-height:44px}#eco-store,#eco-abilities{max-height:90dvh}}@media(orientation:landscape) and (max-height:450px){#eco-store,#eco-abilities{max-height:94dvh}.eco-head{padding:6px 10px}.eco-body{padding:8px 10px}.eco-product{gap:5px}.eco-product button{min-height:36px}body.radar-round #eco-ability-btn{padding:4px 6px}}
+
+</style>
 </head>
 <body>
 <section id="device-menu" aria-label="Choose your device"><div class="menu-card"><div class="menu-kicker">LINEWIZE SIMULATOR · FULL EDITION</div><div class="menu-logo">Choose your device</div><p class="menu-sub">Pick how you want to play. All three game modes are available on both devices.</p><div class="device-choices"><button type="button" id="device-pc" class="device-choice" onclick="chooseDevice('pc')"><span class="device-icon">🖥️</span><strong>PC</strong><small>Keyboard &amp; mouse</small></button><button type="button" id="device-mobile" class="device-choice" onclick="chooseDevice('mobile')"><span class="device-icon">📱</span><strong>Mobile</strong><small>iPhone, iPad &amp; Android</small></button></div><p id="device-recommendation" class="device-note"></p><p id="performance-device-note" class="performance-device-note"></p></div></section>
 <button type="button" id="mobile-hide" onclick="mobileQuickHide()">🙈 Quick Hide</button>
 <div id="start-menu">
   <div class="menu-card">
-    <div class="menu-kicker hacked-update-tag">🛠️ LINEWIZE BUGFIX UPDATE</div>
+    <div class="menu-kicker hacked-update-tag">🪙 LINEWIZE ECONOMY UPDATE</div>
     <div class="menu-logo">🛡️ LineWize Simulator <span class="beta-tag">FULL EDITION</span></div>
     <div class="menu-sub">Survive a 50-second Quick Mode, a full 2-minute class period, or an unlimited Endless Mode with escalating difficulty! Your role, difficulty and round length are locked once the period starts. Return to Menu to change them. Every screen lock lasts 10 seconds; three locks send a student to the office. Teachers are fired after 3 unfair locks or 5 neglect strikes. Respond to each off-task student within 30 seconds. Each office referral disables all screen locks for 30 seconds. Student text is monitored: swearing means an immediate office referral; typing PH or Bonnie Blue means lifetime expulsion.</div>
     
@@ -532,6 +541,7 @@ html[data-preview-motion="lite"] :is(.monitor-body,.inspect-preview) .arcade-mot
       <button type="button" class="choice-btn endless-sel" id="duration-endless" aria-pressed="false" onclick="selectMenuDuration('endless')">♾️ Endless Mode<br><small>Survive escalating waves · No time limit</small><span id="endless-menu-best">Best: —</span></button>
     </div>
     <div class="performance-settings"><label for="performance-mode">⚡ Graphics &amp; performance</label><select id="performance-mode" onchange="choosePerformance(this.value)"><option value="auto">Auto (recommended)</option><option value="low">Low / School Laptop</option><option value="balanced">Balanced</option><option value="high">High / Full Effects</option></select><small id="performance-info" aria-live="polite">Detecting performance…</small><label class="motion-label" for="screen-motion-mode">🎞 Student screen animations</label><select id="screen-motion-mode" onchange="chooseScreenMotion(this.value)"><option value="auto">Auto / System preference</option><option value="on">On / Always animate</option><option value="off">Off / Static screens</option></select><small id="screen-motion-info" aria-live="polite">Checking animation settings…</small></div>
+    <button class="eco-menu-store" onclick="ecoOpenStore()" type="button">🛒 Store &amp; Inventory <span id="eco-menu-coins">🪙 0</span></button>
     <button class="play-big-btn" id="start-round-btn" onclick="launchGameFromMenu()">▶ Start 2:00 Class Period</button>
     <div class="menu-bottom">16 simulated classmates · 6 playable mini-games · Offline arcade</div><div class="menu-tools"><button type="button" class="device-switch" id="device-switch" onclick="showDeviceMenu()">Change device</button><button type="button" id="update-log-btn" onclick="openUpdateLog()">📋 Update Log <span class="new-dot">● NEW</span></button></div>
   </div>
@@ -544,6 +554,7 @@ html[data-preview-motion="lite"] :is(.monitor-body,.inspect-preview) .arcade-mot
     <h1 id="end-final-score" style="font-size:2.6rem; color:#4ade80; margin:10px 0 22px;">Final Score: 100</h1>
     <div id="end-survival" hidden></div><div class="award" id="end-award"></div><div class="end-details"><div><span id="end-best-label">PERSONAL BEST</span><b id="end-best">—</b></div><div id="end-extra-label">ROUND ACTIONS<b id="end-extra">0</b></div></div>
     <div id="quiz-podium" class="quiz-podium"></div>
+    <div id="eco-end-reward" aria-live="polite"></div>
     <button class="play-big-btn" onclick="openMainMenu()">🔄 Return to Main Menu</button>
   </div>
 </div>
@@ -560,7 +571,7 @@ html[data-preview-motion="lite"] :is(.monitor-body,.inspect-preview) .arcade-mot
   </div>
   <div class="controls">
     <button id="round-exit-btn" onclick="endlessMode&&running?finishRound(false):openMainMenu()" style="background:#334155;">🏠 Exit to Menu</button>
-    <button class="danger" id="lock-class-btn" onclick="lockAllStudents()" title="Each on-task student you lock counts as a separate misconduct strike.">🔒 Lock Class</button><button id="sound-btn" onclick="toggleSound()" title="Toggle game sound">🔊</button>
+    <button class="danger" id="lock-class-btn" onclick="lockAllStudents()" title="Each on-task student you lock counts as a separate misconduct strike.">🔒 Lock Class</button><button type="button" id="eco-ability-btn" hidden onclick="ecoOpenAbilities()" aria-label="Round abilities">🎒 0</button><button id="sound-btn" onclick="toggleSound()" title="Toggle game sound">🔊</button>
     <span class="role-locked-badge" id="role-locked-badge" title="Return to the main menu to change roles">🔒 Teacher Mode</span>
   </div>
 </header>
@@ -861,7 +872,7 @@ function updateTeacherConduct(studentName=''){
   panel.classList.remove('conduct-pulse');if(studentName&&!perfIsLow()){void panel.offsetWidth;panel.classList.add('conduct-pulse');}
 }
 function recordUnfairLock(s){
-  unfairLocks++;
+  unfairLocks++;ecoMarkStrike();
   score=Math.max(0,score-UNFAIR_LOCK_PENALTY);updateScore(false);
   updateTeacherConduct(s.name);
   if(unfairLocks>=MAX_UNFAIR_LOCKS){renderTeacherView();finishRound(false,true);return;}
@@ -896,7 +907,8 @@ function updateNeglect(now=gameNow()){
     if(!s.neglectDeadline)s.neglectDeadline=now+NEGLECT_LIMIT;
     while(now>=s.neglectDeadline&&running){
       s.neglectDeadline+=NEGLECT_LIMIT;
-      neglectStrikes++;updateNeglectMeter(s.name);
+      if(ecoConsume('strike'))continue;
+      neglectStrikes++;ecoMarkStrike();updateNeglectMeter(s.name);
       if(neglectStrikes>=MAX_NEGLECT_STRIKES){finishRound(false,true,'neglect');return;}
       toast('PRINCIPAL WARNING: '+s.name+' left off-task for 30 seconds ('+neglectStrikes+'/'+MAX_NEGLECT_STRIKES+' neglect strikes).','bad');
       playBeep(180,'sawtooth',.22);
@@ -904,7 +916,7 @@ function updateNeglect(now=gameNow()){
     renderNeglectTimer(s,now);
   }
 }
-let lockClock=null, playerLockUntil=0;
+let lockClock=null, playerLockUntil=0,playerLockDuration=LOCK_DURATION;
 function strikeDots(n){return Array.from({length:MAX_STRIKES},(_,i)=>'<span class="strike-dot'+(i<n?' used':'')+'"></span>').join(' ');}
 function updatePlayerStrikes(){document.getElementById('player-strike-dots').innerHTML=strikeDots(teacherCatches);document.getElementById('player-strike-count').textContent=teacherCatches+'/'+MAX_STRIKES;document.getElementById('lock-strike-dots').innerHTML=strikeDots(teacherCatches);document.getElementById('lock-strike-count').textContent=teacherCatches+'/'+MAX_STRIKES+' strikes';}
 function stopLockClock(){clearInterval(lockClock);lockClock=null;}
@@ -923,7 +935,7 @@ function updateLocks(){
         if(s.lockCount>=MAX_STRIKES){s.office=true;s.warned=false;teacherLockCooldownUntil=now+OFFICE_LOCK_COOLDOWN;toast(s.name+' was sent to the office! All locks paused for 30 seconds.','bad');scheduleMatthewReturn(s);}
       }else{
         const el=document.getElementById('lock-clock-'+s.id),bar=document.getElementById('lock-bar-'+s.id);
-        perfText(el,Math.ceil(remaining/1000)+'s');perfWidth(bar,remaining/LOCK_DURATION*100);
+        perfText(el,Math.ceil(remaining/1000)+'s');perfWidth(bar,remaining/(s.lockDuration||LOCK_DURATION)*100);
       }
     });
     const cooldownChanged=updateTeacherCooldown(now);
@@ -933,10 +945,10 @@ function updateLocks(){
   }else if(studentLocked){
     const remaining=Math.max(0,playerLockUntil-now);
     perfText(document.getElementById('player-lock-countdown'),Math.ceil(remaining/1000)+'s');
-    perfWidth(document.getElementById('player-lock-progress'),remaining/LOCK_DURATION*100);
+    perfWidth(document.getElementById('player-lock-progress'),remaining/playerLockDuration*100);
     if(remaining===0){
-      if(teacherCatches>=MAX_STRIKES){finishRound(true);return;}
-      unlockStudentScreen();toast('Screen unlocked. Stay out of trouble!','good');playBeep(660,'sine',.12);
+      if(teacherCatches>=MAX_STRIKES){if(ecoConsume('escape')){teacherCatches=MAX_STRIKES-1;updatePlayerStrikes();toast('Office Escape: one extra chance!','good');}else{finishRound(true);return;}}
+      unlockStudentScreen();if(!endlessMode&&timeLeft===0){finishRound(false);return;}toast('Screen unlocked. Stay out of trouble!','good');playBeep(660,'sine',.12);
     }
   }
 }
@@ -1123,7 +1135,7 @@ function getScreenVisual(s) {
   let warnHtml = s.warned ? `<div class="warn-popup">⚠️ TEACHER MESSAGE:<br>"Get back on task now!"</div>` : "";
   if(s.office)return `<div class="scr-office"><span class="office-icon">🚪</span><span>SENT TO THE OFFICE</span><small>${s.hackReferral?'Security incident · Immediate referral':'3/3 strikes · Out of class'}</small></div>`;
   if(s.screenType==='matthew-hack')return `<div class="hack-mini"><b>🐧 Linux installation</b><span>Fictional security incident</span><i></i><small>LOCK RESISTANCE ACTIVE</small></div>`;
-  if (s.locked) return `<div class="scr-locked"><div>🔒 LOCKED${s.lockCount>=MAX_STRIKES?' · FINAL STRIKE':''}</div><div class="lock-clock" id="lock-clock-${s.id}">${Math.ceil(Math.max(0,s.lockUntil-gameNow())/1000)}s</div><div class="lock-progress"><i id="lock-bar-${s.id}" style="width:${Math.max(0,s.lockUntil-gameNow())/LOCK_DURATION*100}%"></i></div><small>${s.lockCount>=MAX_STRIKES?'Office after countdown':'Auto unlock'}</small></div>`;
+  if (s.locked) return `<div class="scr-locked"><div>🔒 LOCKED${s.lockCount>=MAX_STRIKES?' · FINAL STRIKE':''}</div><div class="lock-clock" id="lock-clock-${s.id}">${Math.ceil(Math.max(0,s.lockUntil-gameNow())/1000)}s</div><div class="lock-progress"><i id="lock-bar-${s.id}" style="width:${Math.max(0,s.lockUntil-gameNow())/(s.lockDuration||LOCK_DURATION)*100}%"></i></div><small>${s.lockCount>=MAX_STRIKES?'Office after countdown':'Auto unlock'}</small></div>`;
   if(s.screenType==='fake-lock'&&s.status==='bad')return warnHtml+`<div class="scr-locked fake-lock-visual"><div>🔒 LOCKED BY TEACHER</div><div class="lock-clock">10s</div><div class="lock-progress"><i style="width:100%"></i></div><small>${s.fakeRevealed?'⚠ FAKE LOCK CONFIRMED':'Auto unlock'}</small></div>`;
   if(newArcadeArt[s.screenType]&&s.status==='bad')return warnHtml+arcadeScreen(s.screenType);
   if(quizMode && s.quizKicked)return `<div class="quiz-mini"><b>⛔ REMOVED FROM QUIZ</b><small>Player kicked by host</small></div>`;
@@ -1202,6 +1214,7 @@ function startSession() {
 
 function updateScore(animate) {
   const el = document.getElementById("score-display");
+  if(running&&mode==='student'&&ecoDoubleUntil>gameNow()&&score>lastScore)score+=score-lastScore;
   perfText(el,"Score: " + score);
   if (animate && running && score>lastScore) {roundActions++;toast("+"+(score-lastScore)+" points","good");}
   lastScore=score;
@@ -1307,7 +1320,7 @@ function lockStudent(s,notify=true){
   updateNeglect();if(!running)return false;
   s.neglectDeadline=0;
   const unfair=s.status==='good';s.lockWasFair=!unfair;
-  s.warned=false;s.locked=true;s.lockCount++;s.lockUntil=gameNow()+LOCK_DURATION;
+  s.warned=false;s.locked=true;s.lockCount++;s.lockDuration=!unfair&&ecoConsume('extended')?20000:LOCK_DURATION;s.lockUntil=gameNow()+s.lockDuration;
   if(!unfair){score+=3;updateScore(true);}
   s.status='good';clearQuizIncident(s);s.screenType='doc';s.url=goodTasks[s.id%goodTasks.length];s.label='📝 Typing Assignment';
   if(unfair)recordUnfairLock(s);
@@ -1321,7 +1334,7 @@ function toggleLock(id){
 function lockAllStudents(){
   if(!running||dashboardCrash||mode!=='teacher'||lockCooldownActive()||hackChallenge)return;
   let count=0;for(const s of students){if(!running)break;if(lockStudent(s,false))count++;}
-  if(count&&running){playBeep(300,'square',.3);toast(count+' students locked for 10 seconds.');renderTeacherView();}
+  if(count&&running){playBeep(300,'square',.3);toast(count+' students locked.');renderTeacherView();}
 }
 let activeApp = "chat";
 let activeTab = "general";
@@ -1533,12 +1546,14 @@ function runStudentModeTick(diff) {
     playBeep(220, "sawtooth", 0.3);
     setTimeout(() => {
       if(!running || currentRound!==roundId)return;
-      if (teacherWatching && !panelHidden && mode === "student") {
-        studentLocked = true;teacherCatches++;playerLockUntil=gameNow()+LOCK_DURATION;stopMusic();resetReaction();updatePlayerStrikes();
+      if (teacherWatching && !panelHidden && mode === "student" && ecoConsume('stealth')) {
+        toast('Stealth Shield blocked the lock!','good');
+      } else if (teacherWatching && !panelHidden && mode === "student") {
+        ecoCloseAbilities();studentLocked = true;teacherCatches++;ecoMarkStrike();playerLockDuration=ecoConsume('faster')?5000:LOCK_DURATION;playerLockUntil=gameNow()+playerLockDuration;stopMusic();resetReaction();updatePlayerStrikes();
         document.getElementById('student-view').inert=true;
         document.getElementById('player-lock-card').classList.toggle('final-lock',teacherCatches>=MAX_STRIKES);
         document.getElementById('lock-next').textContent=teacherCatches>=MAX_STRIKES?'Third strike! You will be sent to the office when the countdown ends.':'Your screen will unlock automatically.';
-        document.getElementById('player-lock-countdown').textContent='10s';document.getElementById('player-lock-progress').style.width='100%';
+        document.getElementById('player-lock-countdown').textContent=(playerLockDuration/1000)+'s';document.getElementById('player-lock-progress').style.width='100%';
         const reasons = { chat: "Caught in group chat!", games: "Caught playing arcade games!", youtube: "Caught watching videos!", music:"Caught listening to music!",feed:"Caught scrolling the feed!",paint:"Caught drawing doodles!" };
         document.getElementById("caught-reason").innerText = reasons[activeApp];
         document.getElementById("locked-overlay").style.display = "flex";
@@ -1749,7 +1764,7 @@ let tile=$('radar-tile-'+s.id);if(!tile){tile=document.createElement('button');t
 const lastStatus=tile.dataset.visualStatus;
 if(!perfIsLow()&&lastStatus&&lastStatus!==status&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&!rotationPaused()&&typeof tile.animate==='function'){tile.getAnimations?.().forEach(a=>{if(a.id==='radar-status-change')a.cancel();});const flash=tile.animate([{opacity:.55},{opacity:1}],{duration:220,easing:'ease-out'});flash.id='radar-status-change';}
 tile.dataset.visualStatus=status;
-const seconds=parseInt(clock,10),fraction=(s.locked||s.status==='bad')&&clock.endsWith('s')?Math.max(0,Math.min(1,seconds/(s.locked?10:30))):0;
+const seconds=parseInt(clock,10),fraction=(s.locked||s.status==='bad')&&clock.endsWith('s')?Math.max(0,Math.min(1,seconds/(s.locked?(s.lockDuration||LOCK_DURATION)/1000:30))):0;
 const progress=String(fraction);if(tile.style.getPropertyValue('--radar-progress')!==progress)tile.style.setProperty('--radar-progress',progress);
 const vals=[s.name,label,clock+(s.lockCount?' · '+s.lockCount+'/3':'')];for(let i=0;i<3;i++)if(tile.children[i].textContent!==vals[i])tile.children[i].textContent=vals[i];const aria=s.name+', '+label+', '+clock+', '+s.lockCount+' strikes',pressed=String(radarSelected===s.id);if(tile.getAttribute('aria-label')!==aria)tile.setAttribute('aria-label',aria);if(tile.getAttribute('aria-pressed')!==pressed)tile.setAttribute('aria-pressed',pressed);}
 const put=(id,val)=>{if($(id).textContent!==val)$(id).textContent=val;};put('radar-good','✓ '+good+' working');put('radar-bad','! '+bad+' off-task');put('radar-locked','🔒 '+locked);put('radar-office','Office '+office+(kicked?' · '+kicked+' kicked':''));put('radar-unfair','Unfair '+unfairLocks+'/3');put('radar-neglect','Neglect '+neglectStrikes+'/5');const cooldown=Math.max(0,Math.ceil((teacherLockCooldownUntil-now)/1000));put('radar-cooldown',cooldown?'Locks paused '+cooldown+'s':'Locks ready');$('radar-cooldown').classList.toggle('danger-text',!!cooldown);$('radar-unfair').classList.toggle('danger-text',unfairLocks>=2);$('radar-neglect').classList.toggle('danger-text',neglectStrikes>=4);$('radar-next').disabled=!bad;$('radar-quiz-mini').hidden=!quizMode;$('radar-quiz-actions').hidden=!quizMode;if(quizMode)put('radar-quiz-text',$('quiz-number').textContent+' · '+$('quiz-clock').textContent+' · '+$('quiz-question').textContent);
@@ -1783,7 +1798,7 @@ function showRotationWarning(activeRound){
   $('rotate-status').textContent=activeRound?'ROUND PAUSED':'LANDSCAPE REQUIRED';
   $('rotate-message').textContent=activeRound?'Turn your phone horizontally to continue. All game timers are paused.':'Turn your phone horizontally to see all 16 students at once.';
   if(!rotateOverlay.hidden)return;
-  rotateOverlay.hidden=false;
+  ecoCloseAbilities();rotateOverlay.hidden=false;
   for(const el of document.body.children){if(el!==rotateOverlay&&el.tagName!=='SCRIPT'&&!el.inert){el.inert=true;rotationInert.push(el);}}
   $('rotate-back').focus({preventScroll:true});
 }
@@ -1815,7 +1830,8 @@ window.addEventListener('resize',syncRotation,{passive:true});window.addEventLis
 <dialog id="update-log" aria-labelledby="update-log-title">
   <div class="log-head"><h2 id="update-log-title">📋 Update Log</h2><button type="button" id="update-log-close" onclick="closeUpdateLog()" aria-label="Close update log">✕ Close</button></div>
   <div class="log-body">
-    <article><div class="log-latest">LATEST UPDATE · LINEWIZE CLASSROOM CHAOS UPDATE</div><h3>Nine new games &amp; two random events</h3><ul><li>Animated classroom previews: Geometry Dash, Fortnite, Minecraft, Subway Surfers, Granny, Cookie Clicker, Five Nights at Freddy’s, Basketball Stars and Google Snake. They are fictional screen simulations, not standalone playable games.</li><li>5% chance per Teacher or Kahoot round: a fictional blue screen blocks your dashboard for five seconds. Class activity and the timer continue; the dashboard recovers automatically.</li><li>8% chance per Teacher or Kahoot round: an off-task student fakes a lock screen. Check the frozen countdown, verify the lock, or use classroom controls to stop them. Fake locks never count as real locks.</li><li>Compatible with lightweight preview animations, mobile screen inspection, Quick, Standard and Endless rounds.</li></ul></article>
+    <article><div class="log-latest">LATEST UPDATE · LINEWIZE ECONOMY UPDATE</div><h3>Store, coins &amp; loadouts</h3><ul><li>Earn coins from timed wins, difficulty bonuses, strike-free wins, each completed Endless minute, successful Matthew challenges and principal inspections.</li><li>Buy six teacher and five student consumable abilities. Equip up to three distinct abilities per role; each is consumed only when it activates. Kahoot uses the teacher loadout.</li><li>Six permanent cosmetic themes, inventory and lifetime statistics are saved locally. No real money or exclusive items.</li><li>Automatic abilities protect against their specified event. Manual abilities are activated from the in-round bag. Existing punishments remain unchanged unless an equipped ability is consumed.</li></ul></article>
+    <article><div class="log-latest">LINEWIZE CLASSROOM CHAOS UPDATE</div><h3>Nine new games &amp; two random events</h3><ul><li>Animated classroom previews: Geometry Dash, Fortnite, Minecraft, Subway Surfers, Granny, Cookie Clicker, Five Nights at Freddy’s, Basketball Stars and Google Snake. They are fictional screen simulations, not standalone playable games.</li><li>5% chance per Teacher or Kahoot round: a fictional blue screen blocks your dashboard for five seconds. Class activity and the timer continue; the dashboard recovers automatically.</li><li>8% chance per Teacher or Kahoot round: an off-task student fakes a lock screen. Check the frozen countdown, verify the lock, or use classroom controls to stop them. Fake locks never count as real locks.</li><li>Compatible with lightweight preview animations, mobile screen inspection, Quick, Standard and Endless rounds.</li></ul></article>
     <article><div class="log-latest">LINEWIZE BUGFIX UPDATE</div><h3>Student-screen animation fix</h3><ul><li>Fixed the Low graphics profile disabling all student screen motion. School laptops now use lightweight animations while heavy visual effects stay disabled.</li><li>New Student screen animations setting: Auto follows the device's reduced-motion preference; On enables motion even on those devices, using lightweight effects; Off shows static screens.</li><li>The setting is saved locally and works in desktop classroom monitors, mobile screen previews and quiz inspections. Flappy Bird's pipes remain visible even with animations off.</li></ul></article>
     <article><div class="log-latest">PRINCIPAL INSPECTION &amp; MATTHEW'S REVENGE</div><h3>Unexpected classroom events</h3><ul><li>15% chance per Teacher or Kahoot round: a 15-second principal inspection. Keep every present, unlocked student on task at each of three five-second checks. Pass all three to earn 25 points; fail any check and receive one neglect strike at the end.</li><li>4% chance per Matthew office referral: he returns after five seconds with a fresh student strike count and starts playing a game. The existing 30-second lock cooldown still applies.</li><li>Both events work with Quick, Standard and Endless rounds, mobile orientation pauses and low-end graphics settings. The existing 5% fictional System32 event is unchanged.</li></ul></article>
     <article><div class="log-latest">LINEWIZE PERFORMANCE UPDATE</div><h3>School laptop optimization</h3><ul><li>Auto graphics settings use approximate RAM and logical CPU thread hints. Devices reporting 4 GB or less, or four threads or fewer, start in Low mode.</li><li>Balanced and High graphics remain available. Auto can reduce effects after repeated rendering slowdowns; manual selections are remembered locally.</li><li>Low mode removes costly interface animations, shadows and filters, simplifies backgrounds, and reduces canvas rendering. The Bugfix Update preserves lightweight student-screen motion. Quiz and status updates avoid redundant DOM writes.</li><li>Arcade loops idle when not in use, with bounded chat, feed and drawing history. All game modes, 16 students, difficulty and punishment rules are preserved.</li><li>Hardware estimates may be unavailable or imprecise. No hardware information is sent anywhere.</li></ul></article>
@@ -1850,7 +1866,7 @@ function scheduleHackedEvents(){
   if(!running||mode!=='teacher')return;
   // One independent rare-event roll per teacher-controlled round.
   if(Math.random()<RARE_SYSTEM32_CHANCE){
-    roundGameTimeout(()=>finishRound(false,false,'system32'),(5+Math.random()*((endlessMode?120:roundDuration)-15))*1000);
+    roundGameTimeout(()=>{if(ecoConsume('system32')){toast('System32 protected! Keep teaching.','good');return;}finishRound(false,false,'system32');},(5+Math.random()*((endlessMode?120:roundDuration)-15))*1000);
     return;
   }
   const chance={chill:.35,normal:.55,chaos:.75,nightmare:.90}[activeDiff];
@@ -1873,7 +1889,7 @@ function beginMatthewChallenge(s){
   hackChallenge={student:s,deadline:gameNow()+HACK_DURATION,presses:0,round:roundId};
   if(radarActive()){radarSelected=s.id;radarClosePreview();radarShowQuiz(false);}
   closeQuizInspector();renderTeacherView();
-  const overlay=$('hack-alert');overlay.hidden=false;
+  ecoCloseAbilities();const overlay=$('hack-alert');overlay.hidden=false;
   // The dedicated challenge owns input; other locks remain unavailable until it resolves.
   for(const el of document.body.children){if(el!==overlay&&el.id!=='rotate-warning'&&el.tagName!=='SCRIPT'&&el.tagName!=='STYLE'&&!el.inert){el.inert=true;hackInert.push(el);}}
   renderHackChallenge();playBeep(250,'triangle',.18);
@@ -1882,22 +1898,26 @@ function beginMatthewChallenge(s){
 function renderHackChallenge(){
   const h=hackChallenge;if(!h||!running||rotationPaused())return;
   const left=Math.max(0,h.deadline-gameNow());
-  if(!left){finishRound(false,false,'matthew-hack');return;}
+  if(!left){if(!ecoStopHacker())finishRound(false,false,'matthew-hack');return;}
   $('hack-clock').textContent=Math.ceil(left/1000)+'s';$('hack-time').style.width=left/HACK_DURATION*100+'%';
   $('hack-count').textContent=h.presses+' / '+HACK_PRESSES;$('hack-progress').style.width=h.presses/HACK_PRESSES*100+'%';
   $('hack-stage').textContent='Installation progress: '+Math.floor(100-left/HACK_DURATION*100)+'%';
 }
 function pressHackLock(){
   const h=hackChallenge;if(!h||!running||rotationPaused()||h.round!==roundId)return;
-  if(gameNow()>=h.deadline){finishRound(false,false,'matthew-hack');return;}
+  if(gameNow()>=h.deadline){if(!ecoStopHacker())finishRound(false,false,'matthew-hack');return;}
   h.presses++;playBeep(380+20*h.presses,'sine',.035);
   if(h.presses<HACK_PRESSES){renderHackChallenge();return;}
+  completeMatthewChallenge(false);
+}
+function completeMatthewChallenge(protectedByShield=false){
+  const h=hackChallenge;if(!h||!running)return;
   const s=h.student;
   // Immediate office referral, without incrementing his ordinary strike count.
   s.office=true;s.hackReferral=true;s.locked=false;s.lockUntil=0;s.warned=false;s.status='good';s.neglectDeadline=0;
   clearQuizIncident(s);s.screenType='doc';s.label='🚪 Immediate office referral';
   teacherLockCooldownUntil=gameNow()+OFFICE_LOCK_COOLDOWN;
-  closeHackChallenge();updateTeacherCooldown();score+=20;updateScore(true);renderTeacherView();if(quizMode)renderQuizHost();
+  closeHackChallenge();updateTeacherCooldown();if(!protectedByShield){score+=20;updateScore(true);eco.stats.hacks++;ecoAward(75,'Matthew stopped');}renderTeacherView();if(quizMode)renderQuizHost();
   toast('Matthew was sent straight to the office! All locks paused for 30 seconds.','good');playBeep(880,'sine',.15);scheduleMatthewReturn(s);
 }
 </script>
@@ -1935,8 +1955,9 @@ function updatePrincipalInspection(now=gameNow()){
   }
   if(p.checks===3){
     const failed=p.misses>0;clearPrincipalInspection();
-    if(!failed){score+=25;updateScore(true);toast('PRINCIPAL INSPECTION PASSED! +25 points.','good');playBeep(880,'triangle',.18);return;}
-    neglectStrikes++;updateNeglectMeter();$('neglect-message').textContent='Principal inspection failed: '+neglectStrikes+'/'+MAX_NEGLECT_STRIKES+' neglect strikes.';
+    if(!failed){score+=25;updateScore(true);eco.stats.inspections++;ecoAward(50,'Principal inspection passed');toast('PRINCIPAL INSPECTION PASSED! +25 points.','good');playBeep(880,'triangle',.18);return;}
+    if(ecoConsume('strike')){toast('Strike Protection blocked the inspection penalty.','good');return;}
+    neglectStrikes++;ecoMarkStrike();updateNeglectMeter();$('neglect-message').textContent='Principal inspection failed: '+neglectStrikes+'/'+MAX_NEGLECT_STRIKES+' neglect strikes.';
     toast('PRINCIPAL INSPECTION FAILED! +1 neglect strike ('+neglectStrikes+'/5).','bad');playBeep(150,'triangle',.25);
     if(neglectStrikes>=MAX_NEGLECT_STRIKES)finishRound(false,true,'inspection');
     return;
@@ -1978,7 +1999,7 @@ function scheduleChaosEvents(){
  if(Math.random()<FAKE_LOCK_CHANCE)roundGameTimeout(tryFakeLock,5000+Math.random()*(roundDuration===50?18000:40000));
 }
 function tryDashboardCrash(){if(!running||mode!=='teacher'||timeLeft<7||dashboardCrash)return false;if(hackChallenge||principalInspection){roundGameTimeout(tryDashboardCrash,500);return false;}return beginDashboardCrash();}
-function beginDashboardCrash(){if(!running||mode!=='teacher'||rotationPaused()||dashboardCrash||hackChallenge||principalInspection||timeLeft<6)return false;const overlay=$('dashboard-crash');dashboardCrash={deadline:gameNow()+BLUE_SCREEN_DURATION};radarClosePreview();radarShowQuiz(false);closeQuizInspector();overlay.hidden=false;for(const el of document.body.children){if(el!==overlay&&el.id!=='rotate-warning'&&el.tagName!=='SCRIPT'&&el.tagName!=='STYLE'&&!el.inert){el.inert=true;crashInert.push(el);}}updateDashboardCrash();playBeep(180,'triangle',.14);return true;}
+function beginDashboardCrash(){if(!running||mode!=='teacher'||rotationPaused()||dashboardCrash||hackChallenge||principalInspection||timeLeft<6)return false;ecoCloseAbilities();const overlay=$('dashboard-crash');dashboardCrash={deadline:gameNow()+BLUE_SCREEN_DURATION};radarClosePreview();radarShowQuiz(false);closeQuizInspector();overlay.hidden=false;for(const el of document.body.children){if(el!==overlay&&el.id!=='rotate-warning'&&el.tagName!=='SCRIPT'&&el.tagName!=='STYLE'&&!el.inert){el.inert=true;crashInert.push(el);}}updateDashboardCrash();playBeep(180,'triangle',.14);return true;}
 function updateDashboardCrash(){if(!dashboardCrash||!running||rotationPaused())return;const remaining=Math.max(0,dashboardCrash.deadline-gameNow());if(!remaining){clearDashboardCrash();toast('Dashboard recovered! Classroom controls restored.','good');renderTeacherView();return;}perfText($('crash-countdown'),Math.ceil(remaining/1000)+'s remaining');const pct=Math.floor((1-remaining/BLUE_SCREEN_DURATION)*100);perfText($('crash-percent'),pct+'%');perfWidth($('crash-progress'),pct);}
 function tryFakeLock(){if(!running||mode!=='teacher'||timeLeft<7)return false;if(dashboardCrash||hackChallenge||principalInspection){roundGameTimeout(tryFakeLock,500);return false;}const candidates=students.filter(s=>!s.office&&!s.locked&&!s.quizKicked&&s.screenType!=='fake-lock');if(!candidates.length){roundGameTimeout(tryFakeLock,1000);return false;}return beginFakeLock(candidates[Math.floor(Math.random()*candidates.length)]);}
 function beginFakeLock(s){if(!running||mode!=='teacher'||rotationPaused()||dashboardCrash||hackChallenge||principalInspection||!s||s.office||s.locked||s.quizKicked||s.screenType==='fake-lock')return false;clearQuizIncident(s);Object.assign(s,{status:'bad',screenType:'fake-lock',url:'sim://fake-lock',label:'🥸 Faking a locked screen',fakeRevealed:false,warned:false,neglectDeadline:gameNow()+NEGLECT_LIMIT});toast('Unusual lock display detected. Check for a frozen countdown.','bad');renderTeacherView();return true;}
@@ -1989,6 +2010,78 @@ function verifyFakeLock(id){const s=students[id];if(!running||rotationPaused()||
 updatePerformanceUI();
 setTimeout(perfSample,1500);
 setInterval(perfSample,10000);
+</script>
+<dialog id="eco-store" aria-labelledby="eco-store-title"><div class="eco-head"><h2 id="eco-store-title">🛒 LineWize Store</h2><strong class="eco-balance" id="eco-store-coins">🪙 0</strong><button onclick="$('eco-store').close()">Close ✕</button></div><div class="eco-body"><nav class="eco-tabs" aria-label="Store categories"><button data-eco-tab="teacher" onclick="ecoSetTab('teacher')">👨‍🏫 Teacher</button><button data-eco-tab="student" onclick="ecoSetTab('student')">🎒 Student</button><button data-eco-tab="themes" onclick="ecoSetTab('themes')">🎨 Themes</button><button data-eco-tab="stats" onclick="ecoSetTab('stats')">📊 Stats</button></nav><p class="eco-note" id="eco-loadout"></p><p class="eco-status" id="eco-store-status" aria-live="polite"></p><div id="eco-products" class="eco-products"></div><p class="eco-note" id="eco-save-note">Saved on this browser · No real money</p></div></dialog>
+<dialog id="eco-abilities" aria-labelledby="eco-abilities-title"><div class="eco-head"><h2 id="eco-abilities-title">🎒 Round abilities</h2><button onclick="ecoCloseAbilities()">Close ✕</button></div><div class="eco-body"><p class="eco-note">The round clock continues. Auto abilities trigger when needed; tap Activate for manual ones.</p><div id="eco-ability-list"></div></div></dialog>
+
+<script>
+// Economy Update: local-only coins, inventory, loadouts and permanent themes.
+const ECO_KEY='linewize-economy-v1';
+const ecoItems=[
+ ['strike','teacher','🛡️','Strike Protection',250,'Automatically blocks one neglect strike, including a failed inspection.','auto'],
+ ['cooldown','teacher','⚡','Instant Cooldown',350,'Clear an active 30-second classroom lock cooldown.','manual'],
+ ['extended','teacher','🔒','Extended Lock',500,'Automatically extends your next fair screen lock to 20 seconds.','auto'],
+ ['hacker','teacher','🐧','Anti-Hacker Shield',750,'Automatically saves you if Matthew’s 10-second hacking challenge fails.','auto'],
+ ['system32','teacher','💻','System32 Protection',1000,'Automatically blocks one fictional System32 game-over event.','auto'],
+ ['control','teacher','🛎️','Emergency Class Control',400,'Instantly return all present, unlocked off-task students to work.','manual'],
+ ['second','student','💙','Second Chance',200,'Remove one existing lock strike. Use after your screen unlocks.','manual'],
+ ['stealth','student','🥷','Stealth Shield',300,'Automatically prevents one teacher detection from becoming a lock.','auto'],
+ ['faster','student','⏱️','Faster Unlock',150,'Automatically reduces your next screen lock to five seconds.','auto'],
+ ['escape','student','🚪','Office Escape',600,'Automatically gives one extra chance after a third lock. Does not prevent language penalties or expulsion.','auto'],
+ ['double','student','✖️','Double Points',400,'Double all points earned during the next 15 seconds.','manual']
+].map(([id,role,icon,name,price,desc,trigger])=>({id,role,icon,name,price,desc,trigger}));
+const ecoThemes=[
+ ['default','Original',0,'#0f172a','#1e293b','#38bdf8','#334155'],
+ ['rgb','RGB Gaming',500,'#161222','#24213d','#c084fc','#4e447f'],
+ ['matrix','Matrix Hacker',750,'#03160c','#0a2819','#4ade80','#21583a'],
+ ['black','Pure Black',200,'#050505','#171717','#e2e8f0','#454545'],
+ ['gold','Golden Elite',1500,'#211a0d','#362b16','#facc15','#806428'],
+ ['ice','Ice Cold',400,'#0b2134','#15354d','#7dd3fc','#3b759b'],
+ ['red','Red Nightmare',1000,'#240d15','#361b27','#fb7185','#864453']
+].map(([id,name,price,bg,panel,accent,line])=>({id,name,price,bg,panel,accent,line}));
+const ecoFresh=()=>({coins:0,inventory:{},equipped:{teacher:[],student:[]},themes:['default'],theme:'default',stats:{earned:0,spent:0,rounds:0,wins:0,seconds:0,hacks:0,inspections:0,used:0}});
+let ecoStorageOK=true;
+function ecoLoad(){const base=ecoFresh();try{const raw=localStorage.getItem(ECO_KEY);if(!raw)return base;const d=JSON.parse(raw);const n=x=>Math.min(Number.MAX_SAFE_INTEGER,Math.max(0,Math.floor(Number(x)||0)));base.coins=n(d.coins);for(const i of ecoItems)base.inventory[i.id]=n(d.inventory?.[i.id]);for(const role of ['teacher','student'])base.equipped[role]=[...new Set(Array.isArray(d.equipped?.[role])?d.equipped[role]:[])].filter(id=>ecoItems.some(i=>i.id===id&&i.role===role)&&base.inventory[id]>0).slice(0,3);base.themes=ecoThemes.filter(t=>t.id==='default'||(Array.isArray(d.themes)&&d.themes.includes(t.id))).map(t=>t.id);base.theme=base.themes.includes(d.theme)?d.theme:'default';for(const k of Object.keys(base.stats))base.stats[k]=n(d.stats?.[k]);return base;}catch(e){ecoStorageOK=false;return base;}}
+let eco=ecoLoad(),ecoTab='teacher',ecoRound=null,ecoDoubleUntil=0,ecoMessage='';
+function ecoSave(){try{localStorage.setItem(ECO_KEY,JSON.stringify(eco));ecoStorageOK=true;}catch(e){ecoStorageOK=false;}ecoRefresh();}
+function ecoRefresh(){perfText($('eco-menu-coins'),'🪙 '+eco.coins.toLocaleString());perfText($('eco-store-coins'),'🪙 '+eco.coins.toLocaleString());const n=ecoRound?ecoRound.slots.filter(id=>!ecoRound.used.has(id)).length:0;const b=$('eco-ability-btn');b.hidden=!running||n===0;perfText(b,'🎒 '+n);b.title='Round abilities ('+n+' ready)';perfText($('eco-save-note'),ecoStorageOK?'Saved on this browser · No real money':'Browser storage is unavailable. Progress may be lost on refresh.');if($('eco-store').open)ecoRenderStore();if($('eco-abilities').open)ecoRenderAbilities();}
+function ecoApplyTheme(){const t=ecoThemes.find(x=>x.id===eco.theme)||ecoThemes[0];const root=document.documentElement;root.dataset.economyTheme=t.id;for(const k of ['bg','panel','accent','line'])root.style.setProperty('--eco-'+k,t[k]);}
+function ecoBuy(id){if(running)return;const i=ecoItems.find(x=>x.id===id);if(!i||eco.coins<i.price)return;eco.coins-=i.price;eco.stats.spent+=i.price;eco.inventory[id]=(eco.inventory[id]||0)+1;ecoMessage=i.name+' purchased. Equip it to use next round.';ecoSave();}
+function ecoToggleEquip(id){if(running)return;const i=ecoItems.find(x=>x.id===id);if(!i||!eco.inventory[id])return;const a=eco.equipped[i.role];if(a.includes(id)){eco.equipped[i.role]=a.filter(x=>x!==id);ecoMessage=i.name+' unequipped.';}else if(a.length<3){a.push(id);ecoMessage=i.name+' equipped.';}else{ecoMessage='All three slots are full. Unequip another ability first.';}ecoSave();}
+function ecoBuyTheme(id){if(running)return;const t=ecoThemes.find(x=>x.id===id);if(!t||eco.themes.includes(id)||eco.coins<t.price)return;eco.coins-=t.price;eco.stats.spent+=t.price;eco.themes.push(id);eco.theme=id;ecoApplyTheme();ecoMessage=t.name+' purchased and equipped permanently.';ecoSave();}
+function ecoEquipTheme(id){if(running||!eco.themes.includes(id))return;eco.theme=id;ecoApplyTheme();ecoMessage='Theme equipped.';ecoSave();}
+function ecoOpenStore(){if(running||!$('device-menu').hidden)return;ecoTab=menuRole==='student'?'student':'teacher';ecoMessage='';$('eco-store').showModal();ecoRenderStore();}
+function ecoSetTab(tab){if(!['teacher','student','themes','stats'].includes(tab))return;ecoTab=tab;ecoMessage='';ecoRenderStore();}
+function ecoRenderStore(){const a=eco.equipped[ecoTab]||[];document.querySelectorAll('[data-eco-tab]').forEach(b=>{const on=b.dataset.ecoTab===ecoTab;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on));});perfText($('eco-store-coins'),'🪙 '+eco.coins.toLocaleString());perfText($('eco-store-status'),ecoMessage);perfText($('eco-loadout'),ecoTab==='teacher'||ecoTab==='student'?'Loadout: '+a.length+'/3 · Equip one charge of each ability per round.':ecoTab==='themes'?'Purchase once. Switch themes anytime in the menu.':'Coins and lifetime statistics are saved in this browser.');
+ const el=$('eco-products');if(ecoTab==='teacher'||ecoTab==='student')el.innerHTML=ecoItems.filter(i=>i.role===ecoTab).map(i=>{const count=eco.inventory[i.id]||0,on=a.includes(i.id);return `<article class="eco-product"><div class="eco-product-head"><span class="eco-icon">${i.icon}</span><div><h3>${i.name}</h3><small>${i.trigger==='auto'?'AUTO TRIGGER':'MANUAL'} · Owned: ${count}</small></div></div><p>${i.desc}</p><div class="eco-product-actions"><button onclick="ecoBuy('${i.id}')" ${eco.coins<i.price?'disabled':''}>Buy · 🪙 ${i.price}</button><button class="eco-secondary ${on?'equipped':''}" onclick="ecoToggleEquip('${i.id}')" ${!count||(!on&&a.length>=3)?'disabled':''}>${on?'✓ Unequip':'Equip'}</button></div></article>`;}).join('');
+ else if(ecoTab==='themes')el.innerHTML=ecoThemes.map(t=>{const owned=eco.themes.includes(t.id),on=eco.theme===t.id;return `<article class="eco-product"><div class="eco-swatch ${t.id==='rgb'?'eco-rgb':''}" style="--sw-bg:${t.bg};--sw-panel:${t.panel};--sw-accent:${t.accent};--sw-line:${t.line}"><span></span><div>${'<i></i>'.repeat(8)}</div></div><h3>${t.name}</h3><small>${on?'EQUIPPED':owned?'OWNED':'PERMANENT THEME'}</small><button ${on||(!owned&&eco.coins<t.price)?'disabled':''} onclick="${owned?'ecoEquipTheme':'ecoBuyTheme'}('${t.id}')">${on?'✓ Equipped':owned?'Equip':'Buy · 🪙 '+t.price}</button></article>`;}).join('');
+ else el.innerHTML=`<div class="eco-stats">${[['Coins earned',eco.stats.earned],['Coins spent',eco.stats.spent],['Rounds finished',eco.stats.rounds],['Timed wins',eco.stats.wins],['Play time',endlessTime(eco.stats.seconds)],['Hacks stopped',eco.stats.hacks],['Inspections passed',eco.stats.inspections],['Abilities used',eco.stats.used]].map(([k,v])=>`<div><small>${k}</small><b>${typeof v==='number'?v.toLocaleString():v}</b></div>`).join('')}</div><div class="eco-earn"><h3>How to earn coins</h3><p>Quick win +25 · Standard win +60 · Chaos win +50 · Nightmare win +100 · Completed Endless minute +30 · Stop Matthew +75 · Pass inspection +50 · Strike-free timed win +100. No completion reward for a loss or abandoned round. Event and minute rewards are earned when achieved.</p></div>`;
+}
+function ecoBeginRound(){const role=mode==='student'?'student':'teacher';ecoRound={id:roundId,role,slots:eco.equipped[role].filter(id=>eco.inventory[id]>0).slice(0,3),used:new Set(),hadStrike:false,earned:0,minutes:0,started:gameNow(),duration:menuDuration,diff:activeDiff};ecoDoubleUntil=0;ecoRefresh();}
+function ecoMarkStrike(){if(ecoRound&&ecoRound.id===roundId)ecoRound.hadStrike=true;}
+function ecoReady(id){return !!(running&&ecoRound&&ecoRound.id===roundId&&ecoRound.slots.includes(id)&&!ecoRound.used.has(id)&&eco.inventory[id]>0);}
+function ecoConsume(id){if(!ecoReady(id))return false;ecoRound.used.add(id);eco.inventory[id]--;eco.stats.used++;if(!eco.inventory[id])eco.equipped[ecoRound.role]=eco.equipped[ecoRound.role].filter(x=>x!==id);ecoSave();toast(ecoItems.find(x=>x.id===id).name+' used!','good');return true;}
+function ecoAward(amount,reason){if(!ecoRound||ecoRound.id!==roundId||amount<=0)return;eco.coins+=amount;eco.stats.earned+=amount;ecoRound.earned+=amount;ecoSave();toast('🪙 +'+amount+' · '+reason,'good');}
+function ecoMinute(elapsed){if(!ecoRound||!endlessMode)return;const minutes=Math.floor(elapsed/60);if(minutes>ecoRound.minutes){const delta=minutes-ecoRound.minutes;ecoRound.minutes=minutes;ecoAward(delta*30,'Endless survival');}}
+function ecoFinish(office,fired,violation){if(!running||!ecoRound||ecoRound.id!==roundId)return;const elapsed=Math.max(0,Math.floor((gameNow()-ecoRound.started)/1000));eco.stats.rounds++;eco.stats.seconds+=elapsed;ecoMinute(elapsed);const win=!endlessMode&&timeLeft===0&&!office&&!fired&&!violation;if(win){eco.stats.wins++;ecoAward(ecoRound.duration==='quick'?25:60,'Round won');if(ecoRound.diff==='chaos'||ecoRound.diff==='nightmare')ecoAward(ecoRound.diff==='chaos'?50:100,'Difficulty bonus');if(!ecoRound.hadStrike&&(mode==='student'?teacherCatches===0:unfairLocks===0&&neglectStrikes===0))ecoAward(100,'Strike-free win');}ecoSave();perfText($('eco-end-reward'),'🪙 '+ecoRound.earned.toLocaleString()+' coins earned this run · Balance '+eco.coins.toLocaleString());}
+function ecoManualReason(id){if(!ecoReady(id))return 'Unavailable';if(rotationPaused()||dashboardCrash||hackChallenge||studentLocked)return 'Wait until gameplay resumes';if(id==='cooldown'&&!lockCooldownActive())return 'No active cooldown';if(id==='control'&&!students.some(s=>s.status==='bad'&&!s.office&&!s.locked&&!s.quizKicked))return 'Everyone is on task';if(id==='second'&&teacherCatches===0)return 'No strikes to remove';if(id==='double'&&gameNow()<ecoDoubleUntil)return 'Already active';return '';}
+function ecoOpenAbilities(){if(!running||rotationPaused()||dashboardCrash||hackChallenge||studentLocked||!ecoRound)return;$('eco-abilities').showModal();ecoRenderAbilities();}
+function ecoCloseAbilities(){if($('eco-abilities').open)$('eco-abilities').close();}
+function ecoRenderAbilities(){const el=$('eco-ability-list');if(!ecoRound){el.textContent='No active round.';return;}el.innerHTML=ecoRound.slots.map(id=>{const i=ecoItems.find(x=>x.id===id),used=ecoRound.used.has(id),why=i.trigger==='manual'?ecoManualReason(id):'';return `<article class="eco-product"><h3>${i.icon} ${i.name}</h3><p>${i.desc}</p>${used?'<small>✓ USED THIS ROUND</small>':i.trigger==='auto'?'<small>ARMED · TRIGGERS AUTOMATICALLY</small>':`<button data-eco-manual="${id}" onclick="ecoUse('${id}')" ${why?'disabled':''}>${why||'Activate'}</button>`}</article>`;}).join('')||'<p>No abilities equipped. Visit the store before your next round.</p>';}
+function ecoUse(id){if(ecoManualReason(id)||!['cooldown','control','second','double'].includes(id))return;if(!ecoConsume(id))return;ecoCloseAbilities();if(id==='cooldown'){teacherLockCooldownUntil=0;updateTeacherCooldown();renderTeacherView();}if(id==='control'){for(const s of students){if(s.status!=='bad'||s.office||s.locked||s.quizKicked)continue;Object.assign(s,{status:'good',warned:false,neglectDeadline:0,screenType:'doc',url:goodTasks[s.id%goodTasks.length],label:'📝 Back on Task!',fakeRevealed:false});clearQuizIncident(s);}renderTeacherView();if(quizMode)renderQuizHost();}if(id==='second'){teacherCatches=Math.max(0,teacherCatches-1);updatePlayerStrikes();}if(id==='double'){ecoDoubleUntil=gameNow()+15000;toast('Double points active for 15 seconds!','good');}}
+function ecoStopHacker(){if(!ecoConsume('hacker'))return false;completeMatthewChallenge(true);return true;}
+// Hooks run only at real game transitions, not on menu previews.
+const ecoStartSession=startSession;startSession=function(){ecoStartSession();if(running)ecoBeginRound();};
+const ecoStartQuiz=startQuizSession;startQuizSession=function(){ecoStartQuiz();if(running)ecoBeginRound();};
+const ecoOldFinish=finishRound;finishRound=function(office=false,fired=false,violation=''){if(!running)return;ecoCloseAbilities();ecoFinish(office,fired,violation);ecoOldFinish(office,fired,violation);ecoRound=null;ecoDoubleUntil=0;ecoRefresh();};
+const ecoOldMenu=openMainMenu;openMainMenu=function(){ecoCloseAbilities();if(running&&ecoRound){const elapsed=Math.max(0,Math.floor((gameNow()-ecoRound.started)/1000));ecoMinute(elapsed);eco.stats.seconds+=elapsed;ecoSave();}ecoOldMenu();ecoRound=null;ecoDoubleUntil=0;ecoRefresh();};
+const ecoOldUpdateLocks=updateLocks;updateLocks=function(){ecoOldUpdateLocks();if(!running)return;if(rotationPaused()||dashboardCrash||hackChallenge||studentLocked)ecoCloseAbilities();if($('eco-abilities').open&&(!ecoRound||ecoRound.slots.every(id=>ecoRound.used.has(id))))ecoCloseAbilities();};
+const ecoOldRole=selectMenuRole;selectMenuRole=function(role){ecoOldRole(role);ecoRefresh();};
+const ecoOldWave=advanceEndlessWave;advanceEndlessWave=function(wave){ecoMinute(Math.max(0,Math.floor((gameNow()-endlessStartedAt)/1000)));ecoOldWave(wave);};
+// For live cooldown/strike changes, refresh only while an abilities dialog is open.
+setInterval(()=>{if($('eco-abilities').open){if(!running||rotationPaused()||dashboardCrash||hackChallenge||studentLocked){ecoCloseAbilities();return;}for(const b of $('eco-ability-list').querySelectorAll('button[data-eco-manual]')){const reason=ecoManualReason(b.dataset.ecoManual);b.disabled=!!reason;perfText(b,reason||'Activate');}}},500);
+ecoApplyTheme();ecoRefresh();
+
 </script>
 </body>
 </html>
