@@ -571,7 +571,7 @@ html[data-economy-theme]:not([data-economy-theme="default"]) body,html[data-econ
   </div>
   <div class="controls">
     <button id="round-exit-btn" onclick="endlessMode&&running?finishRound(false):openMainMenu()" style="background:#334155;">🏠 Exit to Menu</button>
-    <button class="danger" id="lock-class-btn" onclick="lockAllStudents()" title="Each on-task student you lock counts as a separate misconduct strike.">🔒 Lock Class</button><button type="button" id="eco-ability-btn" hidden onclick="ecoOpenAbilities()" aria-label="Round abilities">🎒 0</button><button id="sound-btn" onclick="toggleSound()" title="Toggle game sound">🔊</button>
+    <button class="danger" id="lock-class-btn" onclick="lockAllStudents()" title="1,000 coins to unlock Lock All for the current round. Unfair locks still count as misconduct.">🔒 Lock All · 1k</button><button type="button" id="eco-ability-btn" hidden onclick="ecoOpenAbilities()" aria-label="Round abilities">🎒 0</button><button id="sound-btn" onclick="toggleSound()" title="Toggle game sound">🔊</button>
     <span class="role-locked-badge" id="role-locked-badge" title="Return to the main menu to change roles">🔒 Teacher Mode</span>
   </div>
 </header>
@@ -851,11 +851,7 @@ function updateTeacherCooldown(now=gameNow()){
   const value=active?seconds+'s remaining':'READY';
   if(label.textContent!==value)label.textContent=value;
   perfWidth(document.getElementById('lock-cooldown-bar'),remaining/OFFICE_LOCK_COOLDOWN*100);
-  const button=document.getElementById('lock-class-btn');
-  button.disabled=active;
-  const buttonLabel=active?'⏳ Lock Class ('+seconds+'s)':'🔒 Lock Class';
-  if(button.textContent!==buttonLabel)button.textContent=buttonLabel;
-  button.title=active?'Screen locks are temporarily disabled after an office referral.':'Each on-task student you lock counts as a separate misconduct strike.';
+  if(typeof refreshLockAllButton==='function')refreshLockAllButton(now);
   if(wasActive&&!active&&running&&mode==='teacher'){toast('Lock cooldown complete. Screen locks are available again.','good');playBeep(660,'sine',.12);}
   return wasActive!==active;
 }
@@ -1312,12 +1308,13 @@ function forceBack(id) {
   }
 }
 
-function lockStudent(s,notify=true){
+function lockStudent(s,notify=true,beforeLock=null){
   if(!running||dashboardCrash||mode!=='teacher'||!s||hackChallenge||rotationPaused())return false;
   // Process any just-expired locks before accepting a new one.
   if(students.some(student=>student.locked&&student.lockUntil<=gameNow()))updateLocks();
   if(!running||lockCooldownActive()||s.office||s.locked||(quizMode&&s.quizKicked))return false;
   updateNeglect();if(!running)return false;
+  if(beforeLock&&!beforeLock())return false;
   s.neglectDeadline=0;
   const unfair=s.status==='good';s.lockWasFair=!unfair;
   s.warned=false;s.locked=true;s.lockCount++;s.lockDuration=!unfair&&ecoConsume('extended')?20000:LOCK_DURATION;s.lockUntil=gameNow()+s.lockDuration;
@@ -1332,9 +1329,11 @@ function toggleLock(id){
   if(lockStudent(students[id])&&running){if(students[id].lockWasFair)playBeep(400,'square',.15);renderTeacherView();}
 }
 function lockAllStudents(){
-  if(!running||dashboardCrash||mode!=='teacher'||lockCooldownActive()||hackChallenge)return;
-  let count=0;for(const s of students){if(!running)break;if(lockStudent(s,false))count++;}
-  if(count&&running){playBeep(300,'square',.3);toast(count+' students locked.');renderTeacherView();}
+  if(!running||dashboardCrash||mode!=='teacher'||lockCooldownActive()||hackChallenge||rotationPaused())return;
+  if(!lockAllPaid()&&eco.coins<LOCK_ALL_PRICE){toast('Lock All costs 1,000 coins per round. Not enough coins.','bad');refreshLockAllButton();return;}
+  // Unlock on the first successful lock; repeat activations are free this round.
+  let count=0;for(const s of students){if(!running)break;if(lockStudent(s,false,count===0?chargeLockAll:null))count++;}
+  if(count&&running){playBeep(300,'square',.3);toast(count+' students locked. Lock All unlocked for this round.');renderTeacherView();}
 }
 let activeApp = "chat";
 let activeTab = "general";
@@ -1830,7 +1829,8 @@ window.addEventListener('resize',syncRotation,{passive:true});window.addEventLis
 <dialog id="update-log" aria-labelledby="update-log-title">
   <div class="log-head"><h2 id="update-log-title">📋 Update Log</h2><button type="button" id="update-log-close" onclick="closeUpdateLog()" aria-label="Close update log">✕ Close</button></div>
   <div class="log-body">
-    <article><div class="log-latest">LATEST UPDATE · LINEWIZE ECONOMY UPDATE</div><h3>Store, coins &amp; loadouts</h3><ul><li>Earn coins from timed wins, difficulty bonuses, strike-free wins, each completed Endless minute, successful Matthew challenges and principal inspections.</li><li>Buy six teacher and five student consumable abilities. Equip up to three distinct abilities per role; each is consumed only when it activates. Kahoot uses the teacher loadout.</li><li>Six permanent cosmetic themes, inventory and lifetime statistics are saved locally. No real money or exclusive items.</li><li>Automatic abilities protect against their specified event. Manual abilities are activated from the in-round bag. Existing punishments remain unchanged unless an equipped ability is consumed.</li></ul></article>
+    <article><div class="log-latest">LATEST UPDATE · LOCK ALL PRICING</div><h3>Paid classroom-wide locks</h3><ul><li>Lock All costs 1,000 virtual coins on the first successful activation each round. Repeat uses in that round and individual student locks are free.</li><li>No charge for blocked actions or when no eligible students can be locked. Classroom cooldowns and unfair-lock penalties still apply.</li></ul></article>
+    <article><div class="log-latest">LINEWIZE ECONOMY UPDATE</div><h3>Store, coins &amp; loadouts</h3><ul><li>Earn coins from timed wins, difficulty bonuses, strike-free wins, each completed Endless minute, successful Matthew challenges and principal inspections.</li><li>Buy six teacher and five student consumable abilities. Equip up to three distinct abilities per role; each is consumed only when it activates. Kahoot uses the teacher loadout.</li><li>Six permanent cosmetic themes, inventory and lifetime statistics are saved locally. No real money or exclusive items.</li><li>Automatic abilities protect against their specified event. Manual abilities are activated from the in-round bag. Existing punishments remain unchanged unless an equipped ability is consumed.</li></ul></article>
     <article><div class="log-latest">LINEWIZE CLASSROOM CHAOS UPDATE</div><h3>Nine new games &amp; two random events</h3><ul><li>Animated classroom previews: Geometry Dash, Fortnite, Minecraft, Subway Surfers, Granny, Cookie Clicker, Five Nights at Freddy’s, Basketball Stars and Google Snake. They are fictional screen simulations, not standalone playable games.</li><li>5% chance per Teacher or Kahoot round: a fictional blue screen blocks your dashboard for five seconds. Class activity and the timer continue; the dashboard recovers automatically.</li><li>8% chance per Teacher or Kahoot round: an off-task student fakes a lock screen. Check the frozen countdown, verify the lock, or use classroom controls to stop them. Fake locks never count as real locks.</li><li>Compatible with lightweight preview animations, mobile screen inspection, Quick, Standard and Endless rounds.</li></ul></article>
     <article><div class="log-latest">LINEWIZE BUGFIX UPDATE</div><h3>Student-screen animation fix</h3><ul><li>Fixed the Low graphics profile disabling all student screen motion. School laptops now use lightweight animations while heavy visual effects stay disabled.</li><li>New Student screen animations setting: Auto follows the device's reduced-motion preference; On enables motion even on those devices, using lightweight effects; Off shows static screens.</li><li>The setting is saved locally and works in desktop classroom monitors, mobile screen previews and quiz inspections. Flappy Bird's pipes remain visible even with animations off.</li></ul></article>
     <article><div class="log-latest">PRINCIPAL INSPECTION &amp; MATTHEW'S REVENGE</div><h3>Unexpected classroom events</h3><ul><li>15% chance per Teacher or Kahoot round: a 15-second principal inspection. Keep every present, unlocked student on task at each of three five-second checks. Pass all three to earn 25 points; fail any check and receive one neglect strike at the end.</li><li>4% chance per Matthew office referral: he returns after five seconds with a fresh student strike count and starts playing a game. The existing 30-second lock cooldown still applies.</li><li>Both events work with Quick, Standard and Endless rounds, mobile orientation pauses and low-end graphics settings. The existing 5% fictional System32 event is unchanged.</li></ul></article>
@@ -2017,6 +2017,7 @@ setInterval(perfSample,10000);
 <script>
 // Economy Update: local-only coins, inventory, loadouts and permanent themes.
 const ECO_KEY='linewize-economy-v1';
+const LOCK_ALL_PRICE=1000;
 const ecoItems=[
  ['strike','teacher','🛡️','Strike Protection',250,'Automatically blocks one neglect strike, including a failed inspection.','auto'],
  ['cooldown','teacher','⚡','Instant Cooldown',350,'Clear an active 30-second classroom lock cooldown.','manual'],
@@ -2044,7 +2045,16 @@ let ecoStorageOK=true;
 function ecoLoad(){const base=ecoFresh();try{const raw=localStorage.getItem(ECO_KEY);if(!raw)return base;const d=JSON.parse(raw);const n=x=>Math.min(Number.MAX_SAFE_INTEGER,Math.max(0,Math.floor(Number(x)||0)));base.coins=n(d.coins);for(const i of ecoItems)base.inventory[i.id]=n(d.inventory?.[i.id]);for(const role of ['teacher','student'])base.equipped[role]=[...new Set(Array.isArray(d.equipped?.[role])?d.equipped[role]:[])].filter(id=>ecoItems.some(i=>i.id===id&&i.role===role)&&base.inventory[id]>0).slice(0,3);base.themes=ecoThemes.filter(t=>t.id==='default'||(Array.isArray(d.themes)&&d.themes.includes(t.id))).map(t=>t.id);base.theme=base.themes.includes(d.theme)?d.theme:'default';for(const k of Object.keys(base.stats))base.stats[k]=n(d.stats?.[k]);return base;}catch(e){ecoStorageOK=false;return base;}}
 let eco=ecoLoad(),ecoTab='teacher',ecoRound=null,ecoDoubleUntil=0,ecoMessage='';
 function ecoSave(){try{localStorage.setItem(ECO_KEY,JSON.stringify(eco));ecoStorageOK=true;}catch(e){ecoStorageOK=false;}ecoRefresh();}
-function ecoRefresh(){perfText($('eco-menu-coins'),'🪙 '+eco.coins.toLocaleString());perfText($('eco-store-coins'),'🪙 '+eco.coins.toLocaleString());const n=ecoRound?ecoRound.slots.filter(id=>!ecoRound.used.has(id)).length:0;const b=$('eco-ability-btn');b.hidden=!running||n===0;perfText(b,'🎒 '+n);b.title='Round abilities ('+n+' ready)';perfText($('eco-save-note'),ecoStorageOK?'Saved on this browser · No real money':'Browser storage is unavailable. Progress may be lost on refresh.');if($('eco-store').open)ecoRenderStore();if($('eco-abilities').open)ecoRenderAbilities();}
+function lockAllPaid(){return !!(running&&ecoRound&&ecoRound.id===roundId&&ecoRound.lockAllPaid);}
+function refreshLockAllButton(now=gameNow()){
+  const b=$('lock-class-btn'),remaining=Math.max(0,teacherLockCooldownUntil-now),active=remaining>0,paid=lockAllPaid(),affordable=paid||eco.coins>=LOCK_ALL_PRICE;
+  const label=active?'⏳ All ('+Math.ceil(remaining/1000)+'s)':paid?'🔒 Lock All · Free':'🔒 Lock All · 1k';
+  perfText(b,label);b.disabled=active||!affordable;
+  const title=active?'Locks temporarily disabled after an office referral.':(paid?'Lock All unlocked for this round. Repeat uses are free.':(!affordable?'Not enough coins. ':'')+'Lock All costs 1,000 coins once per round.')+' Balance: '+eco.coins.toLocaleString()+' coins. Unfair locks still count as misconduct.';
+  if(b.title!==title){b.title=title;b.setAttribute('aria-label',label+'. '+title);}
+}
+function chargeLockAll(){if(!running||!ecoRound||ecoRound.id!==roundId||ecoRound.role!=='teacher')return false;if(lockAllPaid())return true;if(eco.coins<LOCK_ALL_PRICE)return false;eco.coins-=LOCK_ALL_PRICE;eco.stats.spent+=LOCK_ALL_PRICE;ecoRound.lockAllPaid=true;ecoSave();toast('Lock All unlocked this round: −1,000 coins');return true;}
+function ecoRefresh(){refreshLockAllButton();perfText($('eco-menu-coins'),'🪙 '+eco.coins.toLocaleString());perfText($('eco-store-coins'),'🪙 '+eco.coins.toLocaleString());const n=ecoRound?ecoRound.slots.filter(id=>!ecoRound.used.has(id)).length:0;const b=$('eco-ability-btn');b.hidden=!running||n===0;perfText(b,'🎒 '+n);b.title='Round abilities ('+n+' ready)';perfText($('eco-save-note'),ecoStorageOK?'Saved on this browser · No real money':'Browser storage is unavailable. Progress may be lost on refresh.');if($('eco-store').open)ecoRenderStore();if($('eco-abilities').open)ecoRenderAbilities();}
 function ecoApplyTheme(){const t=ecoThemes.find(x=>x.id===eco.theme)||ecoThemes[0];const root=document.documentElement;root.dataset.economyTheme=t.id;for(const k of ['bg','panel','accent','line'])root.style.setProperty('--eco-'+k,t[k]);}
 function ecoBuy(id){if(running)return;const i=ecoItems.find(x=>x.id===id);if(!i||eco.coins<i.price)return;eco.coins-=i.price;eco.stats.spent+=i.price;eco.inventory[id]=(eco.inventory[id]||0)+1;ecoMessage=i.name+' purchased. Equip it to use next round.';ecoSave();}
 function ecoToggleEquip(id){if(running)return;const i=ecoItems.find(x=>x.id===id);if(!i||!eco.inventory[id])return;const a=eco.equipped[i.role];if(a.includes(id)){eco.equipped[i.role]=a.filter(x=>x!==id);ecoMessage=i.name+' unequipped.';}else if(a.length<3){a.push(id);ecoMessage=i.name+' equipped.';}else{ecoMessage='All three slots are full. Unequip another ability first.';}ecoSave();}
@@ -2055,9 +2065,9 @@ function ecoSetTab(tab){if(!['teacher','student','themes','stats'].includes(tab)
 function ecoRenderStore(){const a=eco.equipped[ecoTab]||[];document.querySelectorAll('[data-eco-tab]').forEach(b=>{const on=b.dataset.ecoTab===ecoTab;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on));});perfText($('eco-store-coins'),'🪙 '+eco.coins.toLocaleString());perfText($('eco-store-status'),ecoMessage);perfText($('eco-loadout'),ecoTab==='teacher'||ecoTab==='student'?'Loadout: '+a.length+'/3 · Equip one charge of each ability per round.':ecoTab==='themes'?'Purchase once. Switch themes anytime in the menu.':'Coins and lifetime statistics are saved in this browser.');
  const el=$('eco-products');if(ecoTab==='teacher'||ecoTab==='student')el.innerHTML=ecoItems.filter(i=>i.role===ecoTab).map(i=>{const count=eco.inventory[i.id]||0,on=a.includes(i.id);return `<article class="eco-product"><div class="eco-product-head"><span class="eco-icon">${i.icon}</span><div><h3>${i.name}</h3><small>${i.trigger==='auto'?'AUTO TRIGGER':'MANUAL'} · Owned: ${count}</small></div></div><p>${i.desc}</p><div class="eco-product-actions"><button onclick="ecoBuy('${i.id}')" ${eco.coins<i.price?'disabled':''}>Buy · 🪙 ${i.price}</button><button class="eco-secondary ${on?'equipped':''}" onclick="ecoToggleEquip('${i.id}')" ${!count||(!on&&a.length>=3)?'disabled':''}>${on?'✓ Unequip':'Equip'}</button></div></article>`;}).join('');
  else if(ecoTab==='themes')el.innerHTML=ecoThemes.map(t=>{const owned=eco.themes.includes(t.id),on=eco.theme===t.id;return `<article class="eco-product"><div class="eco-swatch ${t.id==='rgb'?'eco-rgb':''}" style="--sw-bg:${t.bg};--sw-panel:${t.panel};--sw-accent:${t.accent};--sw-line:${t.line}"><span></span><div>${'<i></i>'.repeat(8)}</div></div><h3>${t.name}</h3><small>${on?'EQUIPPED':owned?'OWNED':'PERMANENT THEME'}</small><button ${on||(!owned&&eco.coins<t.price)?'disabled':''} onclick="${owned?'ecoEquipTheme':'ecoBuyTheme'}('${t.id}')">${on?'✓ Equipped':owned?'Equip':'Buy · 🪙 '+t.price}</button></article>`;}).join('');
- else el.innerHTML=`<div class="eco-stats">${[['Coins earned',eco.stats.earned],['Coins spent',eco.stats.spent],['Rounds finished',eco.stats.rounds],['Timed wins',eco.stats.wins],['Play time',endlessTime(eco.stats.seconds)],['Hacks stopped',eco.stats.hacks],['Inspections passed',eco.stats.inspections],['Abilities used',eco.stats.used]].map(([k,v])=>`<div><small>${k}</small><b>${typeof v==='number'?v.toLocaleString():v}</b></div>`).join('')}</div><div class="eco-earn"><h3>How to earn coins</h3><p>Quick win +25 · Standard win +60 · Chaos win +50 · Nightmare win +100 · Completed Endless minute +30 · Stop Matthew +75 · Pass inspection +50 · Strike-free timed win +100. No completion reward for a loss or abandoned round. Event and minute rewards are earned when achieved.</p></div>`;
+ else el.innerHTML=`<div class="eco-stats">${[['Coins earned',eco.stats.earned],['Coins spent',eco.stats.spent],['Rounds finished',eco.stats.rounds],['Timed wins',eco.stats.wins],['Play time',endlessTime(eco.stats.seconds)],['Hacks stopped',eco.stats.hacks],['Inspections passed',eco.stats.inspections],['Abilities used',eco.stats.used]].map(([k,v])=>`<div><small>${k}</small><b>${typeof v==='number'?v.toLocaleString():v}</b></div>`).join('')}</div><div class="eco-earn"><h3>How to earn coins</h3><p>Quick win +25 · Standard win +60 · Chaos win +50 · Nightmare win +100 · Completed Endless minute +30 · Stop Matthew +75 · Pass inspection +50 · Strike-free timed win +100. No completion reward for a loss or abandoned round. Event and minute rewards are earned when achieved. Lock All costs 1,000 coins once per round; repeat uses in that round and individual locks are free.</p></div>`;
 }
-function ecoBeginRound(){const role=mode==='student'?'student':'teacher';ecoRound={id:roundId,role,slots:eco.equipped[role].filter(id=>eco.inventory[id]>0).slice(0,3),used:new Set(),hadStrike:false,earned:0,minutes:0,started:gameNow(),duration:menuDuration,diff:activeDiff};ecoDoubleUntil=0;ecoRefresh();}
+function ecoBeginRound(){const role=mode==='student'?'student':'teacher';ecoRound={id:roundId,role,slots:eco.equipped[role].filter(id=>eco.inventory[id]>0).slice(0,3),used:new Set(),lockAllPaid:false,hadStrike:false,earned:0,minutes:0,started:gameNow(),duration:menuDuration,diff:activeDiff};ecoDoubleUntil=0;ecoRefresh();}
 function ecoMarkStrike(){if(ecoRound&&ecoRound.id===roundId)ecoRound.hadStrike=true;}
 function ecoReady(id){return !!(running&&ecoRound&&ecoRound.id===roundId&&ecoRound.slots.includes(id)&&!ecoRound.used.has(id)&&eco.inventory[id]>0);}
 function ecoConsume(id){if(!ecoReady(id))return false;ecoRound.used.add(id);eco.inventory[id]--;eco.stats.used++;if(!eco.inventory[id])eco.equipped[ecoRound.role]=eco.equipped[ecoRound.role].filter(x=>x!==id);ecoSave();toast(ecoItems.find(x=>x.id===id).name+' used!','good');return true;}
