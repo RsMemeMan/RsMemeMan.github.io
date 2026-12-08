@@ -512,15 +512,19 @@ html[data-economy-theme]:not([data-economy-theme="default"]) #eco-store,html[dat
 @media(max-width:600px){.eco-head,.eco-body{padding:10px}.eco-tabs button{font-size:.75rem;padding:7px}.eco-products{grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))}.eco-product{padding:9px}.eco-product button{min-height:44px}#eco-store,#eco-abilities{max-height:90dvh}}@media(orientation:landscape) and (max-height:450px){#eco-store,#eco-abilities{max-height:94dvh}.eco-head{padding:6px 10px}.eco-body{padding:8px 10px}.eco-product{gap:5px}.eco-product button{min-height:36px}body.radar-round #eco-ability-btn{padding:4px 6px}}
 
 </style>
+<style>
+.class-size-settings{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;align-items:center;margin:0 0 12px;padding:10px 12px;border:1px solid var(--eco-line,#334155);border-radius:12px;background:var(--eco-panel,#1e293b);text-align:left}.class-size-settings[hidden]{display:none!important}.class-size-settings label{font-size:.82rem;font-weight:800;color:#cbd5e1}.class-size-settings label strong{display:block;margin-top:3px;color:var(--eco-accent,#38bdf8);font-size:1rem}.class-size-settings select{background:var(--eco-bg,#0f172a);color:#e2e8f0;border:1px solid var(--eco-line,#475569);border-radius:8px;padding:8px;font-size:16px;min-width:105px;max-width:100%}.class-size-settings small{grid-column:1/-1;color:#94a3b8;font-size:.73rem}
+@media(orientation:landscape){body.radar-round #radar-grid{grid-template-columns:repeat(var(--radar-cols,8),minmax(0,1fr));grid-template-rows:repeat(var(--radar-rows,2),minmax(44px,1fr));min-height:calc(var(--radar-rows,2)*46px)}}
+</style>
 </head>
 <body>
 <section id="device-menu" aria-label="Choose your device"><div class="menu-card"><div class="menu-kicker">LINEWIZE SIMULATOR · FULL EDITION</div><div class="menu-logo">Choose your device</div><p class="menu-sub">Pick how you want to play. All three game modes are available on both devices.</p><div class="device-choices"><button type="button" id="device-pc" class="device-choice" onclick="chooseDevice('pc')"><span class="device-icon">🖥️</span><strong>PC</strong><small>Keyboard &amp; mouse</small></button><button type="button" id="device-mobile" class="device-choice" onclick="chooseDevice('mobile')"><span class="device-icon">📱</span><strong>Mobile</strong><small>iPhone, iPad &amp; Android</small></button></div><p id="device-recommendation" class="device-note"></p><p id="performance-device-note" class="performance-device-note"></p></div></section>
 <button type="button" id="mobile-hide" onclick="mobileQuickHide()">🙈 Quick Hide</button>
 <div id="start-menu">
   <div class="menu-card">
-    <div class="menu-kicker hacked-update-tag">🪙 LINEWIZE TEACHER UPGRADES</div>
+    <div class="menu-kicker hacked-update-tag">🪙 LINEWIZE CLASSROOM REWARDS UPDATE</div>
     <div class="menu-logo">🛡️ LineWize Simulator <span class="beta-tag">FULL EDITION</span></div>
-    <div class="menu-sub">Survive a 50-second Quick Mode, a full 2-minute class period, or an unlimited Endless Mode with escalating difficulty! Your role, difficulty and round length are locked once the period starts. Return to Menu to change them. Every screen lock lasts 10 seconds; three locks send a student to the office. Teachers are fired after 3 unfair locks or 5 neglect strikes. Respond to each off-task student within 30 seconds. Each office referral disables all screen locks for 30 seconds. Student text is monitored: swearing means an immediate office referral; typing PH or Bonnie Blue means lifetime expulsion.</div>
+    <div class="menu-sub">Survive a 50-second Quick Mode, a full 2-minute class period, or an unlimited Endless Mode with escalating difficulty! Your role, difficulty and round length are locked once the period starts. Return to Menu to change them. Choose 1–16 students in Teacher or Kahoot Mode. Earn coins for fair locks and successful Force actions; sending the whole class to the office wins instantly. Every screen lock lasts 10 seconds; three locks send a student to the office. Teachers are fired after 3 unfair locks or 5 neglect strikes. Respond to each off-task student within 30 seconds. Each office referral disables all screen locks for 30 seconds. Student text is monitored: swearing means an immediate office referral; typing PH or Bonnie Blue means lifetime expulsion.</div>
     
     <div class="menu-section-label">1. Choose Your Role</div>
     <div class="menu-grid">
@@ -543,10 +547,11 @@ html[data-economy-theme]:not([data-economy-theme="default"]) #eco-store,html[dat
       <button type="button" class="choice-btn quick-sel" id="duration-quick" aria-pressed="false" onclick="selectMenuDuration('quick')">⚡ Quick Mode<br><small>50 seconds</small></button>
       <button type="button" class="choice-btn endless-sel" id="duration-endless" aria-pressed="false" onclick="selectMenuDuration('endless')">♾️ Endless Mode<br><small>Survive escalating waves · No time limit</small><span id="endless-menu-best">Best: —</span></button>
     </div>
+    <div id="class-size-settings" class="class-size-settings"><label for="class-size">4. Classroom size <strong id="class-size-value">16 students</strong></label><select id="class-size" onchange="selectClassSize(this.value)" aria-label="Number of students"><option value="1">1 student</option><option value="2">2 students</option><option value="3">3 students</option><option value="4">4 students</option><option value="5">5 students</option><option value="6">6 students</option><option value="7">7 students</option><option value="8">8 students</option><option value="9">9 students</option><option value="10">10 students</option><option value="11">11 students</option><option value="12">12 students</option><option value="13">13 students</option><option value="14">14 students</option><option value="15">15 students</option><option value="16" selected>16 students</option></select><small>Teacher &amp; Kahoot · 1–16 students · Send everyone to the office to win early.</small></div>
     <div class="performance-settings"><label for="performance-mode">⚡ Graphics &amp; performance</label><select id="performance-mode" onchange="choosePerformance(this.value)"><option value="auto">Auto (recommended)</option><option value="low">Low / School Laptop</option><option value="balanced">Balanced</option><option value="high">High / Full Effects</option></select><small id="performance-info" aria-live="polite">Detecting performance…</small><label class="motion-label" for="screen-motion-mode">🎞 Student screen animations</label><select id="screen-motion-mode" onchange="chooseScreenMotion(this.value)"><option value="auto">Auto / System preference</option><option value="on">On / Always animate</option><option value="off">Off / Static screens</option></select><small id="screen-motion-info" aria-live="polite">Checking animation settings…</small></div>
     <button class="eco-menu-store" onclick="ecoOpenStore()" type="button">🛒 Store &amp; Inventory <span id="eco-menu-coins">🪙 0</span></button><p class="eco-note" id="eco-menu-multiplier" style="margin:0 0 8px;text-align:center">Teacher coin earnings: 1X</p>
     <button class="play-big-btn" id="start-round-btn" onclick="launchGameFromMenu()">▶ Start 2:00 Class Period</button>
-    <div class="menu-bottom">16 simulated classmates · 6 playable mini-games · Offline arcade</div><div class="menu-tools"><button type="button" class="device-switch" id="device-switch" onclick="showDeviceMenu()">Change device</button><button type="button" id="update-log-btn" onclick="openUpdateLog()">📋 Update Log <span class="new-dot">● NEW</span></button></div>
+    <div class="menu-bottom" id="menu-class-summary">1–16 simulated classmates · 6 playable mini-games · Offline arcade</div><div class="menu-tools"><button type="button" class="device-switch" id="device-switch" onclick="showDeviceMenu()">Change device</button><button type="button" id="update-log-btn" onclick="openUpdateLog()">📋 Update Log <span class="new-dot">● NEW</span></button></div>
   </div>
 </div>
 
@@ -581,7 +586,7 @@ html[data-economy-theme]:not([data-economy-theme="default"]) #eco-store,html[dat
 <div class="round-track"><div id="round-progress"></div></div>
 <div id="main">
   <section id="principal-inspection" hidden aria-label="Principal inspection"><div class="inspection-line"><b id="inspection-title">🏫 PRINCIPAL INSPECTION</b><span id="inspection-detail">All students on task at each 5-second check.</span><strong id="inspection-clock">15s</strong></div><div class="inspection-track"><i id="inspection-bar"></i></div></section>
-  <div id="teacher-dashboard"><div class="dash-label"><b>Classroom overview</b><small>16 simulated live screens</small></div><div class="metric good">ON TASK<b id="count-good">16</b></div><div class="metric bad">OFF TASK<b id="count-bad">0</b></div><div class="metric locked">LOCKED<b id="count-locked">0</b></div><div class="metric office">IN OFFICE<b id="count-office">0</b></div><div class="metric">FOCUS<b id="count-focus">100%</b></div><div class="metric cooldown" id="teacher-lock-cooldown"><span>LOCK COOLDOWN</span><b id="lock-cooldown-label" role="status">READY</b><div class="cooldown-track" aria-hidden="true"><i id="lock-cooldown-bar"></i></div></div></div>
+  <div id="teacher-dashboard"><div class="dash-label"><b>Classroom overview</b><small id="class-screen-count">16 simulated live screens</small></div><div class="metric good">ON TASK<b id="count-good">16</b></div><div class="metric bad">OFF TASK<b id="count-bad">0</b></div><div class="metric locked">LOCKED<b id="count-locked">0</b></div><div class="metric office">IN OFFICE<b id="count-office">0</b></div><div class="metric">FOCUS<b id="count-focus">100%</b></div><div class="metric cooldown" id="teacher-lock-cooldown"><span>LOCK COOLDOWN</span><b id="lock-cooldown-label" role="status">READY</b><div class="cooldown-track" aria-hidden="true"><i id="lock-cooldown-bar"></i></div></div></div>
   <div id="teacher-conduct" aria-live="polite">
     <div class="conduct-info"><b>🏫 PRINCIPAL OVERSIGHT</b><small id="conduct-message">Only lock off-task students. Each unfair lock costs 10 points.</small></div>
     <div class="conduct-meter"><span class="conduct-status" id="conduct-status">GOOD STANDING</span><span class="conduct-segments" id="conduct-segments" aria-hidden="true"><i></i><i></i><i></i></span><span class="conduct-count" id="conduct-count">0/3 unfair locks</span></div>
@@ -796,6 +801,11 @@ function nextTeacherActivity() {
   return activityDeck.shift();
 }
 let students = [];
+let menuClassSize=16;
+try{const savedSize=Number(localStorage.getItem('linewize-class-size'));if(Number.isInteger(savedSize)&&savedSize>=1&&savedSize<=16)menuClassSize=savedSize;}catch(e){}
+function selectClassSize(value){if(running)return;const n=Number(value);if(!Number.isInteger(n)||n<1||n>16)return;menuClassSize=n;try{localStorage.setItem('linewize-class-size',String(n));}catch(e){}updateClassSizeMenu();}
+function updateClassSizeMenu(){const el=document.getElementById('class-size-settings');el.hidden=menuRole==='student';document.getElementById('class-size').value=String(menuClassSize);document.getElementById('class-size-value').textContent=menuClassSize+(menuClassSize===1?' student':' students');document.getElementById('menu-class-summary').textContent=(menuRole==='student'?'Student arcade':menuClassSize+' simulated '+(menuClassSize===1?'student':'students'))+' · 6 playable mini-games · Offline arcade';}
+function checkOfficeWin(){if(!running||mode!=='teacher'||!students.length||!students.every(s=>s.office))return false;finishRound(false,false,'',true);return true;}
 let dashboardCrash=null,crashInert=[];
 let score = 100;
 const ROUND_LENGTHS = {standard:120, quick:50, endless:Infinity};
@@ -939,6 +949,7 @@ function updateLocks(){
     });
     const cooldownChanged=updateTeacherCooldown(now);
     if(changed||cooldownChanged)renderTeacherView();
+    if(changed&&checkOfficeWin())return;
     updateNeglect(now);
     if(running)updatePrincipalInspection(now);
   }else if(studentLocked){
@@ -958,6 +969,7 @@ function selectMenuRole(role) {
   document.getElementById("role-teacher").classList.toggle("selected", role === "teacher");
   document.getElementById("role-student").classList.toggle("selected", role === "student");
   document.getElementById("role-kahoot").classList.toggle("selected",role==="kahoot");
+  updateClassSizeMenu();
   updateEndlessMenuBest();
   playBeep(600, "sine", 0.06);
 }
@@ -1011,7 +1023,7 @@ function launchGameFromMenu() {
   document.getElementById("locked-diff-badge").innerText = labels[activeDiff];
   const banner = document.getElementById("chaos-banner");
   banner.classList.toggle("nightmare-banner", activeDiff === "nightmare");
-  banner.textContent = activeDiff === "nightmare" ? "💀 PRINCIPAL’S NIGHTMARE — MAXIMUM CHAOS • SUPER HARD 💀" : "🔥 SUB TEACH CHAOS ACTIVE — ALL 16 STUDENTS ARE GOING WILD! 🔥";
+  banner.textContent = activeDiff === "nightmare" ? "💀 PRINCIPAL’S NIGHTMARE — MAXIMUM CHAOS • SUPER HARD 💀" : "🔥 SUB TEACH CHAOS ACTIVE — CLASS SIZE: "+students.length+" 🔥";
   banner.style.display = ["chaos", "nightmare"].includes(activeDiff) ? "block" : "none";
 
   applyMenuRole();
@@ -1052,7 +1064,7 @@ function updateTimerDisplay() {
   document.getElementById("round-progress").classList.toggle("low", timeLeft<=20);
 }
 
-function finishRound(sentToOffice=false,fired=false,violation=""){
+function finishRound(sentToOffice=false,fired=false,violation="",officeWin=false){
   if(!running)return;
   if(endlessMode)endlessElapsed=Math.max(0,Math.floor((gameNow()-endlessStartedAt)/1000));
   clearPrincipalInspection();
@@ -1100,6 +1112,14 @@ function finishRound(sentToOffice=false,fired=false,violation=""){
     const detail=document.getElementById('end-survival');detail.hidden=false;detail.textContent='Survived '+endlessTime(endlessElapsed)+' · Wave '+endlessWave+(quizMode?' · '+quizQuestionNumber+' questions':'');
     if(!fired&&!sentToOffice&&!violation){document.getElementById('end-title').textContent='🏁 ENDLESS RUN COMPLETE';document.getElementById('end-summary').textContent='You ended your survival run at wave '+endlessWave+'. '+(quizMode?quizConfirmed+' confirmed cheating penalties.':'Try to beat your survival record!');}
   }
+  if(officeWin){
+    document.getElementById('end-title').textContent='🏆 CLASSROOM CLEARED — YOU WIN!';
+    document.getElementById('end-summary').textContent='All '+students.length+(students.length===1?' student has':' students have')+' been sent to the principal’s office. You cleared the entire classroom!';
+    document.getElementById('end-award').textContent='VICTORY · ALL STUDENTS IN OFFICE';
+    document.getElementById('end-extra-label').firstChild.textContent='SENT TO OFFICE';
+    document.getElementById('end-extra').textContent=students.length+'/'+students.length;
+    playBeep(880,'triangle',.3);
+  }
   end.style.display='flex';
 }
 function startClassTimer() {
@@ -1123,7 +1143,13 @@ function startClassTimer() {
 }
 
 function initStudents() {
-  students = studentNames.map((name, i) => ({
+  const n=menuRole==='student'?studentNames.length:menuClassSize;
+  // Keep Matthew available for existing special events even in tiny classrooms.
+  const roster=n<4?['Matthew','Darren Watkins Jr','Leonardo'].slice(0,n):studentNames.slice(0,n);
+  document.getElementById('teacher-view').replaceChildren();
+  const radar=document.getElementById('radar-grid');radar.replaceChildren();radar.style.setProperty('--radar-cols',String(n<=8?n:Math.ceil(n/2)));radar.style.setProperty('--radar-rows',String(n<=8?1:2));
+  document.getElementById('class-screen-count').textContent=n+' simulated live '+(n===1?'screen':'screens');
+  students = roster.map((name, i) => ({
     id: i, name: name, status: "good", screenType: "doc", url: goodTasks[i % goodTasks.length], label: "📝 Typing Assignment", locked: false, warned: false, lockCount: 0, lockUntil: 0, office: false, neglectDeadline: 0, quizPoints:0, quizKicked:false, quizAnswered:false, quizCorrect:false, quizFast:false, quizEvidence:"", quizHidden:false, quizPenalized:false
   }));
   renderTeacherView();
@@ -1254,7 +1280,7 @@ function renderTeacherView() {
       </div>
       <div class="card-btns">
         <button class="msg-btn" onclick="warnStudent(${s.id})" ${s.locked||s.office||(quizMode&&s.quizKicked)?'disabled':''}>💬 Warn</button>
-        <button class="warn" onclick="forceBack(${s.id})" ${s.locked||s.office||(quizMode&&s.quizKicked)?'disabled':''}>↩️ Force</button>
+        <button class="warn" title="Earn 2 base coins for forcing an off-task student back to work" onclick="forceBack(${s.id})" ${s.locked||s.office||(quizMode&&s.quizKicked)?'disabled':''}>↩️ Force</button>
         <button class="danger${cooldown&&!s.locked&&!s.office?' cooldown-disabled':''}" onclick="toggleLock(${s.id})" ${s.locked||s.office||cooldown||(quizMode&&s.quizKicked)?'disabled':''} ${cooldown?'title="Wait for the classroom lock cooldown to finish"':''}>${s.office?'🚪 Office':s.locked?'🔒 Wait':cooldown?'⏳ Cooldown':'🔒 Lock'}</button>
       </div>
       ${s.screenType==='fake-lock'&&s.status==='bad'&&!s.fakeRevealed?`<button class="fake-verify" onclick="verifyFakeLock(${s.id})">🔍 Verify lock</button>`:''}
@@ -1293,7 +1319,7 @@ function warnStudent(id) {
 }
 
 function forceBack(id) {
-  if(!running || dashboardCrash || mode!=="teacher") return;
+  if(!running || dashboardCrash || hackChallenge || rotationPaused() || mode!=="teacher") return;
   const s = students[id];
   if(!s || s.office || s.locked||(quizMode&&s.quizKicked)||hackChallenge?.student===s)return;
   updateNeglect();if(!running)return;
@@ -1305,6 +1331,7 @@ function forceBack(id) {
     s.url = goodTasks[id % goodTasks.length];
     s.label = "📝 Typing Assignment";
     score += 5;
+    ecoAward(2,'Forced back on task');
     playBeep(660, "sine", 0.15);
     updateScore(true);
     renderTeacherView();
@@ -1321,7 +1348,7 @@ function lockStudent(s,notify=true,beforeLock=null){
   s.neglectDeadline=0;
   const unfair=s.status==='good';s.lockWasFair=!unfair;
   s.warned=false;s.locked=true;s.lockCount++;s.lockDuration=!unfair&&ecoConsume('extended')?20000:LOCK_DURATION;s.lockUntil=gameNow()+s.lockDuration;
-  if(!unfair){score+=3;updateScore(true);}
+  if(!unfair){score+=3;updateScore(true);ecoAward(5,'Fair screen lock');}
   s.status='good';clearQuizIncident(s);s.screenType='doc';s.url=goodTasks[s.id%goodTasks.length];s.label='📝 Typing Assignment';
   if(unfair)recordUnfairLock(s);
   else if(notify)toast(s.name+' locked: '+s.lockCount+'/'+MAX_STRIKES+' strikes',s.lockCount>=MAX_STRIKES?'bad':'');
@@ -1790,7 +1817,7 @@ const oldRadarFinish=finishRound;finishRound=function(...args){radarClosePreview
 </div></section>
 <section id="rotate-warning" hidden role="dialog" aria-modal="true" aria-labelledby="rotate-title"><div class="rotate-card">
 <svg class="rotate-icon" viewBox="0 0 100 100" fill="none" aria-hidden="true"><g class="rotate-phone"><rect x="33" y="15" width="34" height="70" rx="7" stroke="currentColor" stroke-width="4"/><rect x="39" y="25" width="22" height="48" rx="2" fill="#38bdf833"/><path d="M46 78h8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></g><path d="M76 17a35 35 0 0 1 14 26m-9-6 9 8 5-11" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<div class="rotate-status" id="rotate-status">LANDSCAPE REQUIRED</div><h2 id="rotate-title">Rotate your phone</h2><p id="rotate-message">Turn your phone horizontally to see all 16 students at once.</p><p>Turn off portrait orientation lock if your screen doesn't rotate.</p><button type="button" id="rotate-back">Return to menu</button><p class="rotate-credit">MADE BY RS MEME MAN</p></div></section>
+<div class="rotate-status" id="rotate-status">LANDSCAPE REQUIRED</div><h2 id="rotate-title">Rotate your phone</h2><p id="rotate-message">Turn your phone horizontally to see your entire classroom at once.</p><p>Turn off portrait orientation lock if your screen doesn't rotate.</p><button type="button" id="rotate-back">Return to menu</button><p class="rotate-credit">MADE BY RS MEME MAN</p></div></section>
 <script>
 // Landscape requirement applies only to the mobile classroom/quiz dashboard.
 const portraitQuery=window.matchMedia('(orientation: portrait)');
@@ -1798,7 +1825,7 @@ let pendingLandscapeStart=false, rotationInert=[];
 const rotateOverlay=$('rotate-warning');
 function showRotationWarning(activeRound){
   $('rotate-status').textContent=activeRound?'ROUND PAUSED':'LANDSCAPE REQUIRED';
-  $('rotate-message').textContent=activeRound?'Turn your phone horizontally to continue. All game timers are paused.':'Turn your phone horizontally to see all 16 students at once.';
+  $('rotate-message').textContent=activeRound?'Turn your phone horizontally to continue. All game timers are paused.':'Turn your phone horizontally to see all '+menuClassSize+' '+(menuClassSize===1?'student':'students')+' at once.';
   if(!rotateOverlay.hidden)return;
   ecoCloseAbilities();rotateOverlay.hidden=false;
   for(const el of document.body.children){if(el!==rotateOverlay&&el.tagName!=='SCRIPT'&&!el.inert){el.inert=true;rotationInert.push(el);}}
@@ -1832,7 +1859,8 @@ window.addEventListener('resize',syncRotation,{passive:true});window.addEventLis
 <dialog id="update-log" aria-labelledby="update-log-title">
   <div class="log-head"><h2 id="update-log-title">📋 Update Log</h2><button type="button" id="update-log-close" onclick="closeUpdateLog()" aria-label="Close update log">✕ Close</button></div>
   <div class="log-body">
-    <article><div class="log-latest">LATEST UPDATE · TEACHER UPGRADES</div><h3>Permanent coin multipliers &amp; clearer item labels</h3><ul><li>New Teacher Upgrades tab: 1X (450 coins), 2X (1,250 coins), 3X (3,000 coins), and 4X (6,500 coins). Purchase tiers in order. The 1X starter tier unlocks the upgrade path but does not increase the normal free earning rate.</li><li>The highest purchased multiplier automatically applies to all newly earned coins in Teacher and Kahoot rounds, including event and Endless rewards. Multipliers do not stack, do not use an ability slot and do not affect Student Mode. Upgrades are permanent on this browser.</li><li>Every store item now explicitly says PERMANENT or NOT PERMANENT. Consumables are single-use; Lock All is a one-round pass. Themes are permanent. Existing purchases, balances and stats remain intact.</li></ul></article>
+    <article><div class="log-latest">LATEST UPDATE · CLASSROOM REWARDS</div><h3>Custom class sizes, action coins &amp; instant wins</h3><ul><li>Choose 1–16 students before starting Teacher or Kahoot Mode. Mobile radar adapts to the selected size.</li><li>Earn 5 base coins for each justified lock and 2 base coins for each successful Force action. No rewards for innocent, already locked, or on-task students. Permanent Teacher Upgrades multiply these rewards.</li><li>Send every student to the office to win immediately in Quick, Standard or Endless Mode. Existing lock durations, cooldowns and penalties still apply. A quiz kick alone is not an office referral.</li></ul></article>
+    <article><div class="log-latest">TEACHER UPGRADES</div><h3>Permanent coin multipliers &amp; clearer item labels</h3><ul><li>New Teacher Upgrades tab: 1X (450 coins), 2X (1,250 coins), 3X (3,000 coins), and 4X (6,500 coins). Purchase tiers in order. The 1X starter tier unlocks the upgrade path but does not increase the normal free earning rate.</li><li>The highest purchased multiplier automatically applies to all newly earned coins in Teacher and Kahoot rounds, including event and Endless rewards. Multipliers do not stack, do not use an ability slot and do not affect Student Mode. Upgrades are permanent on this browser.</li><li>Every store item now explicitly says PERMANENT or NOT PERMANENT. Consumables are single-use; Lock All is a one-round pass. Themes are permanent. Existing purchases, balances and stats remain intact.</li></ul></article>
     <article><div class="log-latest">STORE EXPANSION</div><h3>Lock All ability &amp; eight new themes</h3><ul><li>Buy Lock All for 1,000 coins in the Teacher Store, then equip it in one of your three ability slots. One charge unlocks the classroom-wide lock button for the entire round, with no further coin charges. Teacher and Kahoot modes only.</li><li>The charge is consumed on the first successful classroom-wide lock, not on blocked attempts or unused rounds. Cooldowns, unfair-lock penalties and free individual locks remain unchanged.</li><li>Eight new permanent themes: Midnight Purple, Cyberpunk, Ocean Depths, Toxic Green, Sunset Blaze, Crimson Steel, Bubblegum and Arctic Aurora. Existing themes, coin balances, inventory and stats are preserved.</li></ul></article>
     <article><div class="log-latest">LINEWIZE ECONOMY UPDATE</div><h3>Store, coins &amp; loadouts</h3><ul><li>Earn coins from timed wins, difficulty bonuses, strike-free wins, each completed Endless minute, successful Matthew challenges and principal inspections.</li><li>Buy six teacher and five student consumable abilities. Equip up to three distinct abilities per role; each is consumed only when it activates. Kahoot uses the teacher loadout.</li><li>Six permanent cosmetic themes, inventory and lifetime statistics are saved locally. No real money or exclusive items.</li><li>Automatic abilities protect against their specified event. Manual abilities are activated from the in-round bag. Existing punishments remain unchanged unless an equipped ability is consumed.</li></ul></article>
     <article><div class="log-latest">LINEWIZE CLASSROOM CHAOS UPDATE</div><h3>Nine new games &amp; two random events</h3><ul><li>Animated classroom previews: Geometry Dash, Fortnite, Minecraft, Subway Surfers, Granny, Cookie Clicker, Five Nights at Freddy’s, Basketball Stars and Google Snake. They are fictional screen simulations, not standalone playable games.</li><li>5% chance per Teacher or Kahoot round: a fictional blue screen blocks your dashboard for five seconds. Class activity and the timer continue; the dashboard recovers automatically.</li><li>8% chance per Teacher or Kahoot round: an off-task student fakes a lock screen. Check the frozen countdown, verify the lock, or use classroom controls to stop them. Fake locks never count as real locks.</li><li>Compatible with lightweight preview animations, mobile screen inspection, Quick, Standard and Endless rounds.</li></ul></article>
@@ -1922,7 +1950,7 @@ function completeMatthewChallenge(protectedByShield=false){
   clearQuizIncident(s);s.screenType='doc';s.label='🚪 Immediate office referral';
   teacherLockCooldownUntil=gameNow()+OFFICE_LOCK_COOLDOWN;
   closeHackChallenge();updateTeacherCooldown();if(!protectedByShield){score+=20;updateScore(true);eco.stats.hacks++;ecoAward(75,'Matthew stopped');}renderTeacherView();if(quizMode)renderQuizHost();
-  toast('Matthew was sent straight to the office! All locks paused for 30 seconds.','good');playBeep(880,'sine',.15);scheduleMatthewReturn(s);
+  toast('Matthew was sent straight to the office! All locks paused for 30 seconds.','good');playBeep(880,'sine',.15);scheduleMatthewReturn(s);checkOfficeWin();
 }
 </script>
 <script>
@@ -2088,9 +2116,9 @@ function ecoOpenStore(){if(running||!$('device-menu').hidden)return;ecoTab=menuR
 function ecoSetTab(tab){if(!['teacher','student','upgrades','themes','stats'].includes(tab))return;ecoTab=tab;ecoMessage='';ecoRenderStore();}
 function ecoRenderStore(){const a=eco.equipped[ecoTab]||[];document.querySelectorAll('[data-eco-tab]').forEach(b=>{const on=b.dataset.ecoTab===ecoTab;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on));});perfText($('eco-store-coins'),'🪙 '+eco.coins.toLocaleString());perfText($('eco-store-status'),ecoMessage);perfText($('eco-loadout'),ecoTab==='teacher'||ecoTab==='student'?'Loadout: '+a.length+'/3 · Equip one charge of each ability per round.':ecoTab==='themes'?'PERMANENT · Purchase once. Switch themes anytime in the menu.':ecoTab==='upgrades'?'PERMANENT · Current Teacher & Kahoot earnings: '+ecoTeacherMultiplier()+'X · Buy tiers in order. No ability slot required.':'Coins and lifetime statistics are saved in this browser.');
  const el=$('eco-products');if(ecoTab==='teacher'||ecoTab==='student')el.innerHTML=ecoItems.filter(i=>i.role===ecoTab).map(i=>{const count=eco.inventory[i.id]||0,on=a.includes(i.id);return `<article class="eco-product"><div class="eco-product-head"><span class="eco-icon">${i.icon}</span><div><h3>${i.name}</h3><small>${i.trigger==='auto'?'AUTO TRIGGER':i.trigger==='dashboard'?'ROUND PASS':'MANUAL'} · Owned: ${count}</small></div></div><span class="eco-lifetime temporary">NOT PERMANENT · ${i.trigger==='dashboard'?'ONE ROUND':'SINGLE USE'}</span><p>${i.desc}</p><div class="eco-product-actions"><button onclick="ecoBuy('${i.id}')" ${eco.coins<i.price?'disabled':''}>Buy · 🪙 ${i.price}</button><button class="eco-secondary ${on?'equipped':''}" onclick="ecoToggleEquip('${i.id}')" ${!count||(!on&&a.length>=3)?'disabled':''}>${on?'✓ Unequip':'Equip'}</button></div></article>`;}).join('');
- else if(ecoTab==='upgrades')el.innerHTML=ecoCoinTiers.map(t=>{const owned=eco.teacherCoinTier>=t.level,active=eco.teacherCoinTier===t.level,next=eco.teacherCoinTier+1===t.level;return `<article class="eco-product eco-upgrade"><div class="eco-product-head"><span class="eco-multiplier">${t.level}X</span><div><h3>${t.level}X Coins</h3><small>${active?'ACTIVE':owned?'PURCHASED':next?'AVAILABLE':'LOCKED'}</small></div></div><span class="eco-lifetime permanent">PERMANENT · TEACHER UPGRADE</span><p>${t.level===1?'Starter tier: unlocks 2X and future upgrades. Normal 1X earnings are already free.':'Earn '+t.level+' times the normal coins in Teacher and Kahoot Mode, including all coin rewards.'}</p><p class="eco-note">Quick win: ${25*t.level} coins · Standard win: ${60*t.level} coins</p><button onclick="ecoBuyCoinTier(${t.level})" ${owned||!next||eco.coins<t.price?'disabled':''}>${active?'✓ Active':owned?'✓ Owned':!next?'Unlock '+(t.level-1)+'X first':'Buy · 🪙 '+t.price.toLocaleString()}</button>${!owned?`<small>Price: ${t.price.toLocaleString()} coins</small>`:''}</article>`;}).join('');
+ else if(ecoTab==='upgrades')el.innerHTML=ecoCoinTiers.map(t=>{const owned=eco.teacherCoinTier>=t.level,active=eco.teacherCoinTier===t.level,next=eco.teacherCoinTier+1===t.level;return `<article class="eco-product eco-upgrade"><div class="eco-product-head"><span class="eco-multiplier">${t.level}X</span><div><h3>${t.level}X Coins</h3><small>${active?'ACTIVE':owned?'PURCHASED':next?'AVAILABLE':'LOCKED'}</small></div></div><span class="eco-lifetime permanent">PERMANENT · TEACHER UPGRADE</span><p>${t.level===1?'Starter tier: unlocks 2X and future upgrades. Normal 1X earnings are already free.':'Earn '+t.level+' times the normal coins in Teacher and Kahoot Mode, including all coin rewards.'}</p><p class="eco-note">Quick win: ${25*t.level} coins · Standard win: ${60*t.level} coins · Fair lock: ${5*t.level} · Force: ${2*t.level}</p><button onclick="ecoBuyCoinTier(${t.level})" ${owned||!next||eco.coins<t.price?'disabled':''}>${active?'✓ Active':owned?'✓ Owned':!next?'Unlock '+(t.level-1)+'X first':'Buy · 🪙 '+t.price.toLocaleString()}</button>${!owned?`<small>Price: ${t.price.toLocaleString()} coins</small>`:''}</article>`;}).join('');
  else if(ecoTab==='themes')el.innerHTML=ecoThemes.map(t=>{const owned=eco.themes.includes(t.id),on=eco.theme===t.id;return `<article class="eco-product"><div class="eco-swatch ${t.id==='rgb'?'eco-rgb':''}" style="--sw-bg:${t.bg};--sw-panel:${t.panel};--sw-accent:${t.accent};--sw-line:${t.line}"><span></span><div>${'<i></i>'.repeat(8)}</div></div><h3>${t.name}</h3><span class="eco-lifetime permanent">PERMANENT · THEME</span><small>${on?'EQUIPPED':owned?'OWNED':'NOT OWNED'}</small><button ${on||(!owned&&eco.coins<t.price)?'disabled':''} onclick="${owned?'ecoEquipTheme':'ecoBuyTheme'}('${t.id}')">${on?'✓ Equipped':owned?'Equip':'Buy · 🪙 '+t.price}</button></article>`;}).join('');
- else el.innerHTML=`<div class="eco-stats">${[['Coins earned',eco.stats.earned],['Coins spent',eco.stats.spent],['Teacher coin multiplier',ecoTeacherMultiplier()+'X'],['Rounds finished',eco.stats.rounds],['Timed wins',eco.stats.wins],['Play time',endlessTime(eco.stats.seconds)],['Hacks stopped',eco.stats.hacks],['Inspections passed',eco.stats.inspections],['Abilities used',eco.stats.used]].map(([k,v])=>`<div><small>${k}</small><b>${typeof v==='number'?v.toLocaleString():v}</b></div>`).join('')}</div><div class="eco-earn"><h3>How to earn coins</h3><p>Quick win +25 · Standard win +60 · Chaos win +50 · Nightmare win +100 · Completed Endless minute +30 · Stop Matthew +75 · Pass inspection +50 · Strike-free timed win +100. No completion reward for a loss or abandoned round. Event and minute rewards are earned when achieved. Permanent Teacher Upgrades multiply all new Teacher and Kahoot coin rewards by your highest purchased tier. Student Mode stays at 1X. Buy and equip the 1,000-coin Lock All ability in the Teacher Store. One charge covers a whole round; repeat uses and individual locks are free.</p></div>`;
+ else el.innerHTML=`<div class="eco-stats">${[['Coins earned',eco.stats.earned],['Coins spent',eco.stats.spent],['Teacher coin multiplier',ecoTeacherMultiplier()+'X'],['Rounds finished',eco.stats.rounds],['Round wins',eco.stats.wins],['Play time',endlessTime(eco.stats.seconds)],['Hacks stopped',eco.stats.hacks],['Inspections passed',eco.stats.inspections],['Abilities used',eco.stats.used]].map(([k,v])=>`<div><small>${k}</small><b>${typeof v==='number'?v.toLocaleString():v}</b></div>`).join('')}</div><div class="eco-earn"><h3>How to earn coins</h3><p>Fair lock +5 · Successful Force +2 · Quick win +25 · Standard or Endless classroom-clear win +60 · Chaos win +50 · Nightmare win +100 · Completed Endless minute +30 · Stop Matthew +75 · Pass inspection +50 · Strike-free win +100. Clearing every student to the office earns the normal completion rewards immediately. Unfair or ineffective actions do not earn coins. No completion reward for a loss or abandoned round. Event and minute rewards are earned when achieved. Permanent Teacher Upgrades multiply all new Teacher and Kahoot coin rewards by your highest purchased tier. Student Mode stays at 1X. Buy and equip the 1,000-coin Lock All ability in the Teacher Store. One charge covers a whole round; repeat uses and individual locks are free.</p></div>`;
 }
 function ecoBeginRound(){const role=mode==='student'?'student':'teacher';ecoRound={id:roundId,role,coinMultiplier:role==='teacher'?ecoTeacherMultiplier():1,slots:eco.equipped[role].filter(id=>eco.inventory[id]>0).slice(0,3),used:new Set(),lockAllUnlocked:false,hadStrike:false,earned:0,minutes:0,started:gameNow(),duration:menuDuration,diff:activeDiff};ecoDoubleUntil=0;ecoRefresh();}
 function ecoMarkStrike(){if(ecoRound&&ecoRound.id===roundId)ecoRound.hadStrike=true;}
@@ -2098,7 +2126,7 @@ function ecoReady(id){return !!(running&&ecoRound&&ecoRound.id===roundId&&ecoRou
 function ecoConsume(id){if(!ecoReady(id))return false;ecoRound.used.add(id);eco.inventory[id]--;eco.stats.used++;if(!eco.inventory[id])eco.equipped[ecoRound.role]=eco.equipped[ecoRound.role].filter(x=>x!==id);ecoSave();toast(ecoItems.find(x=>x.id===id).name+' used!','good');return true;}
 function ecoAward(amount,reason){if(!ecoRound||ecoRound.id!==roundId||amount<=0)return;const multiplier=ecoRound.coinMultiplier||1;const reward=amount*multiplier;eco.coins+=reward;eco.stats.earned+=reward;ecoRound.earned+=reward;ecoSave();toast('🪙 +'+reward+' · '+reason+(multiplier>1?' ('+multiplier+'X coins)':''),'good');}
 function ecoMinute(elapsed){if(!ecoRound||!endlessMode)return;const minutes=Math.floor(elapsed/60);if(minutes>ecoRound.minutes){const delta=minutes-ecoRound.minutes;ecoRound.minutes=minutes;ecoAward(delta*30,'Endless survival');}}
-function ecoFinish(office,fired,violation){if(!running||!ecoRound||ecoRound.id!==roundId)return;const elapsed=Math.max(0,Math.floor((gameNow()-ecoRound.started)/1000));eco.stats.rounds++;eco.stats.seconds+=elapsed;ecoMinute(elapsed);const win=!endlessMode&&timeLeft===0&&!office&&!fired&&!violation;if(win){eco.stats.wins++;ecoAward(ecoRound.duration==='quick'?25:60,'Round won');if(ecoRound.diff==='chaos'||ecoRound.diff==='nightmare')ecoAward(ecoRound.diff==='chaos'?50:100,'Difficulty bonus');if(!ecoRound.hadStrike&&(mode==='student'?teacherCatches===0:unfairLocks===0&&neglectStrikes===0))ecoAward(100,'Strike-free win');}ecoSave();perfText($('eco-end-reward'),'🪙 '+ecoRound.earned.toLocaleString()+' coins earned this run · Balance '+eco.coins.toLocaleString());}
+function ecoFinish(office,fired,violation,officeWin=false){if(!running||!ecoRound||ecoRound.id!==roundId)return;const elapsed=Math.max(0,Math.floor((gameNow()-ecoRound.started)/1000));eco.stats.rounds++;eco.stats.seconds+=elapsed;ecoMinute(elapsed);const win=(officeWin||(!endlessMode&&timeLeft===0))&&!office&&!fired&&!violation;if(win){eco.stats.wins++;ecoAward(ecoRound.duration==='quick'?25:60,officeWin?'Classroom cleared':'Round won');if(ecoRound.diff==='chaos'||ecoRound.diff==='nightmare')ecoAward(ecoRound.diff==='chaos'?50:100,'Difficulty bonus');if(!ecoRound.hadStrike&&(mode==='student'?teacherCatches===0:unfairLocks===0&&neglectStrikes===0))ecoAward(100,'Strike-free win');}ecoSave();perfText($('eco-end-reward'),'🪙 '+ecoRound.earned.toLocaleString()+' coins earned this run · Balance '+eco.coins.toLocaleString());}
 function ecoManualReason(id){if(!ecoReady(id))return 'Unavailable';if(rotationPaused()||dashboardCrash||hackChallenge||studentLocked)return 'Wait until gameplay resumes';if(id==='cooldown'&&!lockCooldownActive())return 'No active cooldown';if(id==='control'&&!students.some(s=>s.status==='bad'&&!s.office&&!s.locked&&!s.quizKicked))return 'Everyone is on task';if(id==='second'&&teacherCatches===0)return 'No strikes to remove';if(id==='double'&&gameNow()<ecoDoubleUntil)return 'Already active';return '';}
 function ecoOpenAbilities(){if(!running||rotationPaused()||dashboardCrash||hackChallenge||studentLocked||!ecoRound)return;$('eco-abilities').showModal();ecoRenderAbilities();}
 function ecoCloseAbilities(){if($('eco-abilities').open)$('eco-abilities').close();}
@@ -2108,14 +2136,14 @@ function ecoStopHacker(){if(!ecoConsume('hacker'))return false;completeMatthewCh
 // Hooks run only at real game transitions, not on menu previews.
 const ecoStartSession=startSession;startSession=function(){ecoStartSession();if(running)ecoBeginRound();};
 const ecoStartQuiz=startQuizSession;startQuizSession=function(){ecoStartQuiz();if(running)ecoBeginRound();};
-const ecoOldFinish=finishRound;finishRound=function(office=false,fired=false,violation=''){if(!running)return;ecoCloseAbilities();ecoFinish(office,fired,violation);ecoOldFinish(office,fired,violation);ecoRound=null;ecoDoubleUntil=0;ecoRefresh();};
+const ecoOldFinish=finishRound;finishRound=function(office=false,fired=false,violation='',officeWin=false){if(!running)return;ecoCloseAbilities();ecoFinish(office,fired,violation,officeWin);ecoOldFinish(office,fired,violation,officeWin);ecoRound=null;ecoDoubleUntil=0;ecoRefresh();};
 const ecoOldMenu=openMainMenu;openMainMenu=function(){ecoCloseAbilities();if(running&&ecoRound){const elapsed=Math.max(0,Math.floor((gameNow()-ecoRound.started)/1000));ecoMinute(elapsed);eco.stats.seconds+=elapsed;ecoSave();}ecoOldMenu();ecoRound=null;ecoDoubleUntil=0;ecoRefresh();};
 const ecoOldUpdateLocks=updateLocks;updateLocks=function(){ecoOldUpdateLocks();if(!running)return;if(rotationPaused()||dashboardCrash||hackChallenge||studentLocked)ecoCloseAbilities();if($('eco-abilities').open&&(!ecoRound||ecoRound.slots.every(id=>ecoRound.used.has(id))))ecoCloseAbilities();};
 const ecoOldRole=selectMenuRole;selectMenuRole=function(role){ecoOldRole(role);ecoRefresh();};
 const ecoOldWave=advanceEndlessWave;advanceEndlessWave=function(wave){ecoMinute(Math.max(0,Math.floor((gameNow()-endlessStartedAt)/1000)));ecoOldWave(wave);};
 // For live cooldown/strike changes, refresh only while an abilities dialog is open.
 setInterval(()=>{if($('eco-abilities').open){if(!running||rotationPaused()||dashboardCrash||hackChallenge||studentLocked){ecoCloseAbilities();return;}for(const b of $('eco-ability-list').querySelectorAll('button[data-eco-manual]')){const reason=ecoManualReason(b.dataset.ecoManual);b.disabled=!!reason;perfText(b,reason||'Activate');}}},500);
-ecoApplyTheme();ecoRefresh();
+ecoApplyTheme();ecoRefresh();updateClassSizeMenu();
 
 </script>
 </body>
